@@ -19,16 +19,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
 
     private PlayerInput _InputComponent;
     private KinematicCharacterMotor _Motor;
-    //private PlayerHud _Hud;
-    //private Setting _Setting;
-
-    // Swtich out the camera with cinemachine
-
     public GameObject PlayerCamera;
-    public GameObject ProjectilePrefab;
-    public Animator WeaponAnimator;
-    public MeshRenderer ArrowMesh;
-    //public CinemachineImpulseSource CameraShakeSource;
 
     public float MaxHealth = 10.0f;
     public float Health = 10.0f;
@@ -39,47 +30,29 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private Vector3 _PendingVelocity = Vector3.zero;
     private Vector3 _JumpForce = Vector3.zero;
 
-
     private Vector3 _VelocityLastFrame = Vector3.zero;
-    private Vector3 _ForceLastFrame = Vector3.zero;
-    private Vector3 _JumpAcceleration = Vector3.zero;
 
     private float AirTime = 0f;
 
-    public float AirAcceleration = 1.0f;
+    [Header("Movement")]
+    public float MoveSpeed = 200.0f;
     public float Deceleration = 0.5f;
-    public float FallAcceleration = 18.0f;
-    public float Gravity = 180.0f;
 
-    public float Speed = 200.0f;
     public float JumpForce = 30.0f;
-
-    public float DashForce = 100.0f;
-    public float DashCoolDownTime = 0.25f;
-    private bool _IsDashOnCD = false;
-
+    public float FallAcceleration = 18.0f;
+    public float AirAcceleration = 1.0f;
+    public float Gravity = 180.0f;
     private bool _IsJumping = false;
 
+    [Header("Camera")]
+    [SerializeField]
     private Vector2 _MouseSensitivity = new Vector2(10.0f, 10.0f);
-
-    public float MeleeDamage = 10.0f;
-    public float MeleeRange = 100.0f;
-    public float MeleeDetectionRadius = 5.0f;
 
     public float CameraTiltAngle = 0.25f;
     public float CameraTiltSpeed = 20.0f;
     private float _LastCameraTilt;
 
-
-    public float AttackCoolDownTime = 0.5f;
-
-    private bool _IsAttackOnCD = false;
-    private bool _IsAttackButtonDown = false;
-
-    public float MaxAttackChargeTime = 1.0f;
-    private float _CurrentChargeTimer;
-    private bool _IsChargingAttack = false;
-
+    [Header("Entity")]
     private bool _CanTakeDamage = true;
     public float IFrame = 0.05f;
 
@@ -112,7 +85,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         //    return;
         //}
 
-
         //PlayerHud.OnGamePause += OnPauseGame;
         //PlayerHud.OnGameUnpause += OnUnpauseGame;
         BindInput();
@@ -132,8 +104,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
             AirTime += Time.deltaTime;
     }
 
-
-
     #region Input Functions
 
     private void BindInput()
@@ -148,12 +118,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
 
         actionMap["Jump"].performed += StartJump;
         actionMap["Jump"].canceled += StopJump;
-
-        //actionMap["Attack"].performed += StartChargingAttack;
-        //actionMap["Attack"].canceled += Attack;
-
-        //actionMap["Dash"].performed += Dash;
-        //actionMap["MeleeAttack"].performed += MeleeAttack;
 
         //actionMap["Pause"].performed += Pause;
     }
@@ -170,12 +134,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
 
         actionMap["Jump"].performed -= StartJump;
         actionMap["Jump"].canceled += StopJump;
-
-        //actionMap["Attack"].performed -= StartChargingAttack;
-        //actionMap["Attack"].canceled -= Attack;
-
-        //actionMap["Dash"].performed -= Dash;
-        //actionMap["MeleeAttack"].performed -= MeleeAttack;
 
         //actionMap["Pause"].performed -= Pause;
     }
@@ -225,170 +183,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         while (_IsJumping);
     }
 
-    //private void StartChargingAttack(InputAction.CallbackContext ctx)
-    //{
-    //    _IsAttackButtonDown = true;
-    //    if (_IsAttackOnCD)
-    //    {
-    //        StartCoroutine(AttackButtonDown());
-    //        return;
-    //    }
-
-    //    StartChargingAttack();
-    //}
-
-    //private void StartChargingAttack()
-    //{
-    //    if (_IsAttackOnCD || _IsChargingAttack)
-    //        return;
-
-    //    _IsChargingAttack = true;
-    //    WeaponAnimator.SetBool("Shooting", false);
-    //    WeaponAnimator.SetBool("Drawing", true);
-
-    //    StartCoroutine(ChargeAttack());
-    //}
-
-    //private void Attack(InputAction.CallbackContext ctx)
-    //{
-    //    _IsAttackButtonDown = false;
-    //    if (_IsAttackOnCD || !_IsChargingAttack)
-    //        return;
-
-    //    _IsChargingAttack = false;
-    //    WeaponAnimator.SetBool("Shooting", true);
-    //    WeaponAnimator.SetBool("Drawing", false);
-    //    //print("SHOOT");
-
-    //    GameObject newProjectile;
-    //    if (GameManager.Instance != null && GameManager.Instance.CurrentLevel)
-    //    {
-    //        newProjectile = Instantiate(
-    //            ProjectilePrefab,
-    //            PlayerCamera.transform.position,
-    //            PlayerCamera.transform.rotation,
-    //            GameManager.Instance.CurrentLevel.transform);
-    //    }
-    //    else
-    //    {
-    //        newProjectile = Instantiate(
-    //            ProjectilePrefab,
-    //            PlayerCamera.transform.position,
-    //            PlayerCamera.transform.rotation);
-
-    //    }
-
-
-    //    if (newProjectile.TryGetComponent<Projectile>(out Projectile projectileRef))
-    //    {
-    //        projectileRef.ActiveProjectile(3.0f * GetChargeAttackPercentage(), 50.0f * GetChargeAttackPercentage(), gameObject);
-    //    }
-
-    //    StartCoroutine(AttackCoolDown());
-    //}
-
-    //private IEnumerator ChargeAttack()
-    //{
-    //    float defualtRevelAmount = 0.5f;
-    //    float defaultAlphaClipping = 0.3f;
-
-    //    WeaponAnimator.SetFloat("DrawPercentage", 0);
-    //    _Hud.ActivateWeaponChargeBar(true);
-    //    ArrowMesh.material.SetFloat("_RevealAmount", 0.5f);
-    //    _CurrentChargeTimer = 0;
-    //    do
-    //    {
-    //        yield return new WaitForEndOfFrame();
-    //        _CurrentChargeTimer += Time.deltaTime;
-    //        var percentage = GetChargeAttackPercentage();
-
-    //        ArrowMesh.material.SetFloat("_RevealAmount", Mathf.Lerp(defualtRevelAmount, 1.0f, percentage));
-    //        ArrowMesh.material.SetFloat("_AlphaClipping", Mathf.Lerp(defaultAlphaClipping, 0.0f, percentage));
-
-
-    //       WeaponAnimator.SetFloat("DrawPercentage", percentage);
-    //        _Hud.UpdateWeaponChargeBar(percentage);
-    //    }
-    //    while (_IsChargingAttack);
-
-    //    ArrowMesh.material.SetFloat("_AlphaClipping", defaultAlphaClipping);
-    //    ArrowMesh.material.SetFloat("_RevealAmount", 0);
-    //    _Hud.ActivateWeaponChargeBar(false);
-    //    _Hud.UpdateWeaponChargeBar(0);
-    //    WeaponAnimator.SetFloat("DrawPercentage", 0);
-    //}
-
-    //private IEnumerator AttackCoolDown()
-    //{
-    //    print("Starting CD");
-    //    _IsAttackOnCD = true;
-    //    yield return new WaitForSeconds(AttackCoolDownTime);
-    //    _IsAttackOnCD = false;
-    //    ArrowMesh.material.SetFloat("_RevealAmount", 0.5f);
-    //    print("Finish CD");
-    //}
-
-    //private IEnumerator AttackButtonDown()
-    //{
-    //    while(_IsAttackButtonDown && !_IsChargingAttack)
-    //    {
-    //        StartChargingAttack();
-    //        yield return new WaitForEndOfFrame();
-    //    }
-    //}
-
-    //public float GetChargeAttackPercentage()
-    //{
-    //    return Mathf.Clamp(_CurrentChargeTimer, 0, MaxAttackChargeTime) / MaxAttackChargeTime;
-    //}
-
-
-    //private void MeleeAttack(InputAction.CallbackContext ctx)
-    //{
-    //    var result = Physics.SphereCastAll(PlayerCamera.transform.position, MeleeDetectionRadius, PlayerCamera.transform.forward, MeleeRange);
-    //    foreach (var hit in result)
-    //    {
-    //        var hitObject = hit.collider.gameObject;
-    //        if (hitObject != gameObject && hitObject.TryGetComponent<IEntity>(out IEntity entityRef))
-    //        {
-    //            Vector3 entityDir = (transform.position - entityRef.Transform.position).normalized;
-    //            entityRef.ApplyDamage(MeleeDamage, entityDir * 5, IEntity.DamageType.Melee);
-    //        }
-    //    }
-    //}
-
-    //private void Dash(InputAction.CallbackContext ctx)
-    //{
-
-    //    if (_IsDashOnCD)
-    //        return;
-
-    //    var moveVector = new Vector3(_MovementVector.x, 0, _MovementVector.y);
-
-    //    Vector3 dashDirection;
-
-    //    if (_MovementVector == Vector3.zero)
-    //    {
-    //        dashDirection = transform.forward;
-    //    }
-    //    else
-    //    {
-    //        var vel = _VelocityLastFrame;
-    //        vel.y = 0;
-    //        dashDirection = vel.normalized;
-    //    }
-
-    //    _PendingVelocity = dashDirection * DashForce;
-    //    _IsDashOnCD = true;
-    //    StartCoroutine(DashCoolDown());
-    //}
-
-    //private IEnumerator DashCoolDown()
-    //{
-    //    yield return new WaitForSeconds(DashCoolDownTime);
-    //    _IsDashOnCD = false;
-    //}
-
     //private void Pause(InputAction.CallbackContext ctx)
     //{
     //    _Hud.ActivatePauseScreen();
@@ -414,7 +208,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         {
             return;
         }
-
     }
 
     public void BeforeCharacterUpdate(float deltaTime)
@@ -423,40 +216,25 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         {
             return;
         }
-
     }
 
     public bool IsColliderValidForCollisions(Collider coll)
     {
-        //throw new System.NotImplementedException();
         return true;
     }
 
-    public void OnDiscreteCollisionDetected(Collider hitCollider)
-    {
-        //throw new System.NotImplementedException();
-    }
+    public void OnDiscreteCollisionDetected(Collider hitCollider) { }
 
     public void OnGroundHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, ref HitStabilityReport hitStabilityReport)
     {
-        //throw new System.NotImplementedException();
         AirTime = 0;
     }
 
-    public void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, ref HitStabilityReport hitStabilityReport)
-    {
-        //throw new System.NotImplementedException();
-    }
+    public void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, ref HitStabilityReport hitStabilityReport){ }
 
-    public void PostGroundingUpdate(float deltaTime)
-    {
-        //throw new System.NotImplementedException();
-    }
+    public void PostGroundingUpdate(float deltaTime) { }
 
-    public void ProcessHitStabilityReport(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, Vector3 atCharacterPosition, Quaternion atCharacterRotation, ref HitStabilityReport hitStabilityReport)
-    {
-        //throw new System.NotImplementedException();
-    }
+    public void ProcessHitStabilityReport(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, Vector3 atCharacterPosition, Quaternion atCharacterRotation, ref HitStabilityReport hitStabilityReport) { }
 
     public void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
     {
@@ -483,16 +261,20 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         lookDirection.x = Mathf.Clamp(lookDirection.x, -80.0f, 80.0f);
 
         // Apply camera tilt
-        var moveDirection = _VelocityLastFrame;
-        moveDirection.y = 0;
-        moveDirection.Normalize();
-        var cameraTilt = Vector3.Cross(transform.forward, moveDirection).y;
-        var newCameraTilt = Mathf.Lerp(_LastCameraTilt, cameraTilt, CameraTiltSpeed * deltaTime);
-        //print(newCameraTilt);
-        var targetCameraTiltAngle = -(newCameraTilt) * CameraTiltAngle;
-        var cameraRotation = Quaternion.Euler(lookDirection.x, 0, targetCameraTiltAngle);
+        //var moveDirection = _VelocityLastFrame;
+        //moveDirection.y = 0;
+        //moveDirection.Normalize();
+        //var cameraTilt = Vector3.Cross(transform.forward, moveDirection).y;
+        //var newCameraTilt = Mathf.Lerp(_LastCameraTilt, cameraTilt, CameraTiltSpeed * deltaTime);
+        //var targetCameraTiltAngle = -(newCameraTilt) * CameraTiltAngle;
+        //_LastCameraTilt = newCameraTilt;
+
+        // Uncomment this to use camera title
+        //var cameraRotation = Quaternion.Euler(lookDirection.x, 0, targetCameraTiltAngle);
+
+        var cameraRotation = Quaternion.Euler(lookDirection.x, 0, lookDirection.y);
         PlayerCamera.transform.localRotation = cameraRotation;
-        _LastCameraTilt = newCameraTilt;
+
 
 
         // Rotate the player character
@@ -518,13 +300,13 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         // Apply input movement
         if (_Motor.GroundingStatus.IsStableOnGround)
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * Speed * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * Speed * deltaTime;
+            _PendingVelocity += transform.forward * _MovementVector.x * MoveSpeed * deltaTime;
+            _PendingVelocity += transform.right * _MovementVector.z * MoveSpeed * deltaTime;
         }
         else
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * Speed * AirAcceleration * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * Speed * AirAcceleration * deltaTime;
+            _PendingVelocity += transform.forward * _MovementVector.x * MoveSpeed * AirAcceleration * deltaTime;
+            _PendingVelocity += transform.right * _MovementVector.z * MoveSpeed * AirAcceleration * deltaTime;
         }
 
         // Apply gravity
@@ -532,11 +314,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
 
         currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.9f);
 
-
-
         // I dont know how this work but it feels ok so i am not touching it
-
-        //18
         _JumpForce = Vector3.Lerp(_JumpForce, (new Vector3(0, -(FallAcceleration), 0) * AirTime), Deceleration);
         _PendingVelocity += _JumpForce;
 
@@ -566,12 +344,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         //CameraShakeSource.GenerateImpulse();
         StartCoroutine(IFrameCD());
         Health -= damage;
-        //_Hud.UpdateHealthValue(Health, MaxHealth);
-        //_Hud.ApplyDamageFlash();
-        //print("Hurt");
         if (Health <= 0)
         {
-            //print("dead");
             Die();
         }
     }

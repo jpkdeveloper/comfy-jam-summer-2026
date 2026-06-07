@@ -152,6 +152,8 @@ namespace KinematicCharacterController
             Rigidbody.maxDepenetrationVelocity = Mathf.Infinity;
             Rigidbody.isKinematic = true;
             Rigidbody.interpolation = RigidbodyInterpolation.None;
+
+            //MoverController = gameObject.GetComponent<IMoverController>();
         }
 
         private void OnEnable()
