@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10ede25ccd6fd4e8e98a828e1f7c552d, type: 3}
+  m_Name: Meadows
+  m_EditorClassIdentifier: 
+  contentType: 0
+  author: Rowlan
+  packName: Meadows [2024]
+  id: https://assetstore.unity.com/packages/slug/251771
+  renderPipeline: 0
+  previewGradient: {fileID: 0}
+  contents:
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 62234082b75cda64f99df820501d56ff
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 4d825879bcf535141a3b46b1b0a3ddb8
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 3cd96f9e248c83c4b9b20c3e30e5ec96
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: a6dec5508bdc6be45ae9bae0adeecc78
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 51e13cd97287f5c47a69e15407615d9f
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 7928c656eb1517d42908a2c3d909a0fe
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: a9262427d61f6ac4d8f015a59bd9f246
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 5ba359eb90d0dbd4e8f1a1d1bceb6b73
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 07617f3f1c540e249afff21445586bad
+    previewGradient: {fileID: 0}
+    description: 
+  - prefab: {fileID: 0}
+    childPrefab: {fileID: 0}
+    previewImage: {fileID: 0}
+    previewAsset: {fileID: 0}
+    stamp: 929c8607a896392499572a8c8b1026af
+    previewGradient: {fileID: 0}
+    description: 
+  systemConfig: {fileID: 0}
