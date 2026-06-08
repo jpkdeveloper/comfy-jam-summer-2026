@@ -42232,7 +42232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4090940466276923391, guid: 9c7dd8afb0950ad4793e83f44beb79bd, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4238626211343689266, guid: 9c7dd8afb0950ad4793e83f44beb79bd, type: 3}
       propertyPath: m_IsActive
@@ -42352,7 +42352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9212955288781751033, guid: 9c7dd8afb0950ad4793e83f44beb79bd, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
