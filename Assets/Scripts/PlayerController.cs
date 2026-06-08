@@ -48,9 +48,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     [SerializeField]
     private Vector2 _MouseSensitivity = new Vector2(10.0f, 10.0f);
 
-    public float CameraTiltAngle = 0.25f;
-    public float CameraTiltSpeed = 20.0f;
-    private float _LastCameraTilt;
+    //public float CameraTiltAngle = 0.25f;
+    //public float CameraTiltSpeed = 20.0f;
+    //private float _LastCameraTilt;
 
     [Header("Entity")]
     private bool _CanTakeDamage = true;
