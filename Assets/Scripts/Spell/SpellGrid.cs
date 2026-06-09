@@ -49,10 +49,10 @@ public class SpellGrid : MonoBehaviour
     private bool InBounds(int x, int y) =>
         x >= 0 && x < width && y >= 0 && y < height;
 
-    public Spell Resolve()
+    public bool TryResolve(out Spell spell)
     {
-        Element[] pattern = BuildPattern();
-        return SpellRegistry.Instance.Resolve(pattern, width, height);
+        spell = SpellRegistry.Instance.Resolve(BuildPattern(), width, height);
+        return spell != null;
     }
 
     private Element[] BuildPattern()

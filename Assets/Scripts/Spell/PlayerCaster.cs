@@ -1,18 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public interface ICaster
-{
-    
-}
+public interface ICaster { }
 
 public class PlayerCaster : MonoBehaviour, ICaster
 {
     [SerializeField] private Transform castOrigin;
+    [SerializeField] private Animator castingHand;
     [SerializeField] private SpellBook spellBook;
 
+    private static readonly int CastHash = Animator.StringToHash("Cast");
+
     private Spell activeSpell;
-    private float _lastCastTime = -Mathf.Infinity;
 
     private void Update()
     {
@@ -20,16 +19,12 @@ public class PlayerCaster : MonoBehaviour, ICaster
             TryCast();
     }
 
-    public Spell ActiveSpell => activeSpell;
-    public bool HasActiveSpell => activeSpell != null;
-
     private void TryCast()
     {
-        activeSpell = spellBook.SpellGrid.Resolve();
-        if (!HasActiveSpell) return;
+        if (!spellBook.SpellGrid.TryResolve(out activeSpell)) return;
 
         Spell instance = Instantiate(activeSpell, castOrigin.position, castOrigin.rotation);
         instance.Init(this);
-        _lastCastTime = Time.time;
+        castingHand.SetTrigger(CastHash);
     }
 }
