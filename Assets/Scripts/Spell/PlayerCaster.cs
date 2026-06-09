@@ -9,7 +9,7 @@ public interface ICaster
 public class PlayerCaster : MonoBehaviour, ICaster
 {
     [SerializeField] private Transform castOrigin;
-    [SerializeField] private SpellGrid spellGrid;
+    [SerializeField] private SpellBook spellBook;
 
     private Spell activeSpell;
     private float _lastCastTime = -Mathf.Infinity;
@@ -25,7 +25,7 @@ public class PlayerCaster : MonoBehaviour, ICaster
 
     private void TryCast()
     {
-        activeSpell = spellGrid.Resolve();
+        activeSpell = spellBook.SpellGrid.Resolve();
         if (!HasActiveSpell) return;
 
         Spell instance = Instantiate(activeSpell, castOrigin.position, castOrigin.rotation);
