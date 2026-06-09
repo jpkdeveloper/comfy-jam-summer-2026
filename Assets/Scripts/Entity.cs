@@ -11,5 +11,7 @@ public interface IEntity
         Melee = 2
     }
 
+    public StatusEffectManager StatusEffectsManager { get; }
+
     public void ApplyDamage(float damage, Vector3 knockbackVelocity, DamageType damageType = DamageType.None);
 }

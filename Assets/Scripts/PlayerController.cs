@@ -15,11 +15,14 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     public static UnityAction OnPlayerDeath;
     public Transform Transform => transform;
 
+    public StatusEffectManager StatusEffectsManager => StatusManager;
+
     private PlayerInput _InputComponent;
     private KinematicCharacterMotor _Motor;
     public GameObject PlayerCamera;
 
     public SpellBook SpellBook;
+    public StatusEffectManager StatusManager;
 
     public GameObject Book;
     public Transform BookPosition1;

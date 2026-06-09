@@ -9,6 +9,9 @@ public class Spell : MonoBehaviour
     [field: SerializeField] [TextArea] public string Description { get; private set; }
     [field: SerializeField] public Sprite Icon { get; private set; }
 
+    [Header("Attributes")]
+    [field: SerializeField] public float Duration { get; private set; }
+
     [Header("Offset")]
     [field: SerializeField] public Vector3 LocalOffset { get; private set; }
 
