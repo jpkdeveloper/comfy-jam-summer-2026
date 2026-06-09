@@ -21,10 +21,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private KinematicCharacterMotor _Motor;
     public GameObject PlayerCamera;
 
-    public SpellBook SpellBook;
     public StatusEffectManager StatusManager;
+    [SerializeField] private PlayerCaster _playerCaster;
 
-    public GameObject Book;
     public Transform BookPosition1;
     public Transform BookPosition2;
     private Coroutine _BookUpdateHandle;
@@ -135,6 +134,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         actionMap["Jump"].canceled += StopJump;
 
         actionMap["ToggleCraftingMenu"].performed += ToggleCraftingMenu;
+        actionMap["Attack"].performed += Attack;
         //actionMap["Pause"].performed += Pause;
     }
 
@@ -152,6 +152,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         actionMap["Jump"].canceled += StopJump;
 
         actionMap["ToggleCraftingMenu"].canceled -= StopJump;
+        actionMap["Attack"].performed -= Attack;
         //actionMap["Pause"].performed -= Pause;
     }
 
@@ -200,10 +201,16 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         while (_IsJumping);
     }
 
+    private void Attack(InputAction.CallbackContext ctx)
+    {
+        if (_IsCrafting) return;
+        _playerCaster.TryCast();
+    }
+
     private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
     {
         _IsCrafting = !_IsCrafting;
-        SpellBook.ToggleOpen();
+        _playerCaster.SpellBook.ToggleOpen();
 
         if(_BookUpdateHandle != null)
             StopCoroutine(_BookUpdateHandle);
@@ -419,7 +426,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private IEnumerator UpdateBookPosition(Transform targetTransform, float duration)
     {
         float timeElapse = 0;
-        Transform startingTransform = Book.transform;
+        Transform startingTransform = _playerCaster.SpellBook.transform;
         do
         {
             yield return new WaitForFixedUpdate();
@@ -428,8 +435,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
             var newPosition = Vector3.Lerp(startingTransform.position, targetTransform.position, timeElapse / duration);
             var newRotation = Quaternion.Lerp(startingTransform.rotation, targetTransform.rotation, timeElapse / duration);
 
-            Book.transform.position = newPosition;
-            Book.transform.rotation = newRotation;
+            _playerCaster.SpellBook.transform.position = newPosition;
+            _playerCaster.SpellBook.transform.rotation = newRotation;
 
         } while (duration > timeElapse);
     }
