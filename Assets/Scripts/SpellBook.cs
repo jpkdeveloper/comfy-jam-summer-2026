@@ -14,14 +14,13 @@ public class SpellBook : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        closed = false;
+        animator.SetBool(OpenHash, closed);
     }
 
-    private void Update()
+    public void ToggleOpen()
     {
-        if (Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            closed = !closed;
-            animator.SetBool(OpenHash, closed);
-        }
+        closed = !closed;
+        animator.SetBool(OpenHash, closed);
     }
 }

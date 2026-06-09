@@ -19,8 +19,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private KinematicCharacterMotor _Motor;
     public GameObject PlayerCamera;
 
+    public SpellBook SpellBook;
+
     public GameObject Book;
-    public GameObject Page;
     public Transform BookPosition1;
     public Transform BookPosition2;
     private Coroutine _BookUpdateHandle;
@@ -79,6 +80,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
             return;
         }
         _Motor.CharacterController = this;
+
+        _StoreCursorPositon = Camera.main.pixelRect.size / 2;
     }
 
 
@@ -197,23 +200,25 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
     {
         _IsCrafting = !_IsCrafting;
+        SpellBook.ToggleOpen();
 
-        if (_BookUpdateHandle != null)
+        if(_BookUpdateHandle != null)
             StopCoroutine(_BookUpdateHandle);
 
-        Page.SetActive(_IsCrafting);
+        // Restore the mouse positon
         if (_IsCrafting)
         {
-            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.lockState = CursorLockMode.None;
             Mouse.current.WarpCursorPosition(_StoreCursorPositon);
-            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 1.0f));
+            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 0.5f));
+            return;
         }
-        else
-        {
-            _StoreCursorPositon = Mouse.current.position.value;
-            Cursor.lockState = CursorLockMode.Locked;
-            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 1.0f));
-        }
+
+        _StoreCursorPositon = Mouse.current.position.value;
+        Cursor.lockState = CursorLockMode.Locked;
+        _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 0.5f));
+        return;
+
     }
 
     //private void Pause(InputAction.CallbackContext ctx)
@@ -412,7 +417,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     {
         float timeElapse = 0;
         Transform startingTransform = Book.transform;
-
         do
         {
             yield return new WaitForFixedUpdate();
@@ -424,6 +428,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
             Book.transform.position = newPosition;
             Book.transform.rotation = newRotation;
 
-        } while(duration > timeElapse);
+        } while (duration > timeElapse);
     }
 }
