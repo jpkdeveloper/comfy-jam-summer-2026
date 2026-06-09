@@ -16,7 +16,7 @@ public class MovingPlatform : MonoBehaviour, IMoverController
     public enum PathMode
     {
         Stop,       // Stop at the end of the path
-        PingPong,   // Return to the start following the path
+        PingPong,   // Reverse the path
         Return      // Return to the start directly
     }
 

@@ -13,26 +13,21 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
 {
     // Gets call when the player die
     public static UnityAction OnPlayerDeath;
-    public bool IsDead = false;
     public Transform Transform => transform;
-
 
     private PlayerInput _InputComponent;
     private KinematicCharacterMotor _Motor;
     public GameObject PlayerCamera;
 
+    public GameObject Book;
+    public GameObject Page;
+    public Transform BookPosition1;
+    public Transform BookPosition2;
+    private Coroutine _BookUpdateHandle;
+
+    [Header("Attributes")]
     public float MaxHealth = 10.0f;
     public float Health = 10.0f;
-
-    private Vector3 _MovementVector = Vector3.zero;
-    private Vector2 _LookVector = Vector3.zero;
-
-    private Vector3 _PendingVelocity = Vector3.zero;
-    private Vector3 _JumpForce = Vector3.zero;
-
-    private Vector3 _VelocityLastFrame = Vector3.zero;
-
-    private float AirTime = 0f;
 
     [Header("Movement")]
     public float MoveSpeed = 200.0f;
@@ -43,11 +38,19 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     public float AirAcceleration = 1.0f;
     public float Gravity = 180.0f;
     private bool _IsJumping = false;
+    private float AirTime = 0f;
+
+    private Vector3 _MovementVector = Vector3.zero;
+    private Vector2 _LookVector = Vector3.zero;
+    private Vector3 _PendingVelocity = Vector3.zero;
+    private Vector3 _JumpForce = Vector3.zero;
+    private Vector3 _VelocityLastFrame = Vector3.zero;
 
     [Header("Camera")]
     [SerializeField]
     private Vector2 _MouseSensitivity = new Vector2(10.0f, 10.0f);
 
+    private Vector2 _StoreCursorPositon;
     //public float CameraTiltAngle = 0.25f;
     //public float CameraTiltSpeed = 20.0f;
     //private float _LastCameraTilt;
@@ -55,6 +58,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     [Header("Entity")]
     private bool _CanTakeDamage = true;
     public float IFrame = 0.05f;
+
+    [Header("Flag")]
+    public bool IsDead = false;
+
+    [SerializeField]
+    private bool _IsCrafting = false;
 
     private void Awake()
     {
@@ -119,6 +128,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         actionMap["Jump"].performed += StartJump;
         actionMap["Jump"].canceled += StopJump;
 
+        actionMap["ToggleCraftingMenu"].performed += ToggleCraftingMenu;
         //actionMap["Pause"].performed += Pause;
     }
 
@@ -135,6 +145,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         actionMap["Jump"].performed -= StartJump;
         actionMap["Jump"].canceled += StopJump;
 
+        actionMap["ToggleCraftingMenu"].canceled -= StopJump;
         //actionMap["Pause"].performed -= Pause;
     }
 
@@ -181,6 +192,28 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
             yield return new WaitForEndOfFrame();
         }
         while (_IsJumping);
+    }
+
+    private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
+    {
+        _IsCrafting = !_IsCrafting;
+
+        if (_BookUpdateHandle != null)
+            StopCoroutine(_BookUpdateHandle);
+
+        Page.SetActive(_IsCrafting);
+        if (_IsCrafting)
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+            Mouse.current.WarpCursorPosition(_StoreCursorPositon);
+            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 1.0f));
+        }
+        else
+        {
+            _StoreCursorPositon = Mouse.current.position.value;
+            Cursor.lockState = CursorLockMode.Locked;
+            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 1.0f));
+        }
     }
 
     //private void Pause(InputAction.CallbackContext ctx)
@@ -239,7 +272,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     public void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
     {
 
-        if (IsDead)
+        if (IsDead || _IsCrafting)
         {
             return;
         }
@@ -269,12 +302,11 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         //var targetCameraTiltAngle = -(newCameraTilt) * CameraTiltAngle;
         //_LastCameraTilt = newCameraTilt;
 
-        // Uncomment this to use camera title
+        // Uncomment this to use camera tilt
         //var cameraRotation = Quaternion.Euler(lookDirection.x, 0, targetCameraTiltAngle);
 
         var cameraRotation = Quaternion.Euler(lookDirection.x, 0, lookDirection.y);
         PlayerCamera.transform.localRotation = cameraRotation;
-
 
 
         // Rotate the player character
@@ -373,5 +405,25 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     {
         _Motor.SetPosition(worldPosition);
         _Motor.SetRotation(faceRotation);
+    }
+
+    // Play book animation
+    private IEnumerator UpdateBookPosition(Transform targetTransform, float duration)
+    {
+        float timeElapse = 0;
+        Transform startingTransform = Book.transform;
+
+        do
+        {
+            yield return new WaitForFixedUpdate();
+            timeElapse += Time.deltaTime;
+
+            var newPosition = Vector3.Lerp(startingTransform.position, targetTransform.position, timeElapse / duration);
+            var newRotation = Quaternion.Lerp(startingTransform.rotation, targetTransform.rotation, timeElapse / duration);
+
+            Book.transform.position = newPosition;
+            Book.transform.rotation = newRotation;
+
+        } while(duration > timeElapse);
     }
 }
