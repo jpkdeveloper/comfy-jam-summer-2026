@@ -1,42 +1,34 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class SpellRecipe
-{
-    public string label;
-    public Element[] pattern;
-    public Spell result;
-
-    public SpellRecipe()
-    {
-        pattern = new Element[SpellGrid.width * SpellGrid.height];
-    }
-
-    public bool Matches(Element[] candidate, int w, int h)
-    {
-        if (w != SpellGrid.width || h != SpellGrid.height) return false;
-        if (candidate.Length != pattern.Length) return false;
-
-        for (int i = 0; i < pattern.Length; i++)
-            if (candidate[i] != pattern[i]) return false;
-
-        return true;
-    }
-}
-
 public class SpellRegistry : Singleton<SpellRegistry>
 {
-    [SerializeField] private List<SpellRecipe> recipes = new();
+    [SerializeField] private List<Spell> spells = new();
 
-    public Spell Resolve(Element[] pattern, int width, int height)
+    public Spell Resolve(Element[] pattern)
     {
-        foreach (SpellRecipe recipe in recipes)
-            if (recipe.Matches(pattern, width, height))
-                return recipe.result;
-
+        foreach (var spell in spells)
+            if (spell.MatchesRecipe(pattern))
+                return spell;
         return null;
     }
 
-    public List<SpellRecipe> Recipes => recipes;
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        for (int i = 0; i < spells.Count; i++)
+        {
+            if (spells[i] == null) continue;
+            for (int j = i + 1; j < spells.Count; j++)
+            {
+                if (spells[j] == null) continue;
+                if (!spells[i].HasSameRecipeAs(spells[j])) continue;
+
+                Debug.LogWarning($"SpellRegistry: '{spells[j].SpellName}' has the same recipe as '{spells[i].SpellName}' and was not added.", this);
+                spells.RemoveAt(j);
+                j--;
+            }
+        }
+    }
+#endif
 }

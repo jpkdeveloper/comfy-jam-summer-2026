@@ -4,15 +4,23 @@ using UnityEngine;
 public class StatusEffectManager : MonoBehaviour
 {
     public StatusEffectTypes ActiveFlags { get; private set; }
+    public float SpeedMultiplier { get; private set; } = 1f;
 
     private readonly List<StatusEffect> _active = new();
+    private readonly List<float> _speedMultipliers = new();
 
     public void Add(StatusEffect effect)
     {
+        foreach (var active in _active)
+        {
+            if (active.Type != effect.Type) continue;
+            if (active.CanRefresh) active.Refresh();
+            return;
+        }
+
         _active.Add(effect);
         RebuildFlags();
         effect.Apply();
-        RebuildFlags();
     }
 
     public void Remove(StatusEffectTypes type)
@@ -27,6 +35,18 @@ public class StatusEffectManager : MonoBehaviour
     }
 
     public bool Has(StatusEffectTypes type) => (ActiveFlags & type) != 0;
+
+    public void AddSpeedMultiplier(float multiplier)
+    {
+        _speedMultipliers.Add(multiplier);
+        RebuildSpeedMultiplier();
+    }
+
+    public void RemoveSpeedMultiplier(float multiplier)
+    {
+        _speedMultipliers.Remove(multiplier);
+        RebuildSpeedMultiplier();
+    }
 
     private void Update()
     {
@@ -44,5 +64,12 @@ public class StatusEffectManager : MonoBehaviour
         ActiveFlags = StatusEffectTypes.None;
         foreach (var e in _active)
             ActiveFlags |= e.Type;
+    }
+
+    private void RebuildSpeedMultiplier()
+    {
+        SpeedMultiplier = 1f;
+        foreach (var m in _speedMultipliers)
+            SpeedMultiplier *= m;
     }
 }

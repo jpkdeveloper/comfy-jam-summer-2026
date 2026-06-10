@@ -4,12 +4,15 @@ using UnityEngine;
 [Flags]
 public enum StatusEffectTypes
 {
-    None   = 0,
-    Chill  = 1 << 0,
-    Burn   = 1 << 1,
-    Freeze = 1 << 2,
-    Drench = 1 << 3,
-    Poison = 1 << 4,
+    None         = 0,
+    Chill        = 1 << 0,
+    Burn         = 1 << 1,
+    Freeze       = 1 << 2,
+    Drench       = 1 << 3,
+    Poison       = 1 << 4,
+    Regeneration = 1 << 5,
+    Feather      = 1 << 6,
+    Fortified    = 1 << 7,
 }
 
 public abstract class StatusEffect
@@ -18,13 +21,17 @@ public abstract class StatusEffect
     private ParticleSystem particles;
     private float elapsed;
 
+    public virtual bool CanRefresh => true;
+
+    public void Refresh() => elapsed = 0f;
+
     protected StatusEffect(IEntity entity)
     {
         this.entity = entity;
     }
 
-    public abstract StatusEffectTypes Type    { get; }
-    protected abstract float Duration         { get; }
+    public abstract StatusEffectTypes Type { get; }
+    protected abstract float Duration { get; }
     protected abstract ParticleType Particles { get; }
 
     public void Apply()
@@ -40,7 +47,7 @@ public abstract class StatusEffect
         if (particles != null) UnityEngine.Object.Destroy(particles.gameObject);
     }
 
-    protected virtual void OnApply()  { }
+    protected virtual void OnApply() { }
     protected virtual void OnRemove() { }
     protected virtual void OnTick(float dt) { }
 
@@ -67,6 +74,8 @@ public class Chill : StatusEffect
             entity.StatusEffectsManager.Remove(StatusEffectTypes.Burn);
             entity.StatusEffectsManager.Remove(StatusEffectTypes.Chill);
         }
+
+        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
     }
 
     protected override void OnRemove() { }
@@ -75,7 +84,7 @@ public class Chill : StatusEffect
 public class Burn : StatusEffect
 {
     private const float DamageInterval = 0.5f;
-    private const float DamagePerTick  = 5f;
+    private const float DamagePerTick = 5f;
     private float _damageElapsed;
 
     public Burn(IEntity entity) : base(entity) { }
@@ -112,12 +121,14 @@ public class Freeze : StatusEffect
     public Freeze(IEntity entity) : base(entity) { }
 
     public override StatusEffectTypes Type => StatusEffectTypes.Freeze;
+    public override bool CanRefresh => false;
     protected override float Duration => 6f;
     protected override ParticleType Particles => ParticleType.Freeze;
 
     protected override void OnApply()
     {
         entity.StatusEffectsManager.Remove(StatusEffectTypes.Chill);
+        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
     }
 
     protected override void OnRemove() { }
@@ -133,6 +144,12 @@ public class Drench : StatusEffect
 
     protected override void OnApply()
     {
+        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Freeze))
+        {
+            entity.StatusEffectsManager.Remove(StatusEffectTypes.Drench);
+            return;
+        }
+
         entity.StatusEffectsManager.Remove(StatusEffectTypes.Burn);
     }
 
@@ -142,7 +159,7 @@ public class Drench : StatusEffect
 public class Poison : StatusEffect
 {
     private const float DamageInterval = 1f;
-    private const float DamagePerTick  = 3f;
+    private const float DamagePerTick = 3f;
     private float _damageElapsed;
 
     public Poison(IEntity entity) : base(entity) { }
@@ -151,7 +168,13 @@ public class Poison : StatusEffect
     protected override float Duration => 8f;
     protected override ParticleType Particles => ParticleType.Poison;
 
-    protected override void OnApply() { }
+    protected override void OnApply()
+    {
+        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Regeneration))
+        {
+            entity.StatusEffectsManager.Remove(StatusEffectTypes.Poison);
+        }
+    }
 
     protected override void OnTick(float dt)
     {
@@ -163,3 +186,85 @@ public class Poison : StatusEffect
 
     protected override void OnRemove() { }
 }
+
+public class Regeneration : StatusEffect
+{
+    private const float HealInterval = 1f;
+    private const float HealPerTick = 5f;
+    private float _healElapsed;
+
+    public Regeneration(IEntity entity) : base(entity) { }
+
+    public override StatusEffectTypes Type => StatusEffectTypes.Regeneration;
+    protected override float Duration => 8f;
+    protected override ParticleType Particles => ParticleType.Regeneration;
+
+    protected override void OnApply()
+    {
+        entity.StatusEffectsManager.Remove(StatusEffectTypes.Poison);
+    }
+
+    protected override void OnTick(float dt)
+    {
+        _healElapsed += dt;
+        if (_healElapsed < HealInterval) return;
+        _healElapsed = 0f;
+        entity.Heal(HealPerTick);
+    }
+
+    protected override void OnRemove() { }
+}
+
+public class Feather : StatusEffect
+{
+    private const float SpeedMultiplier = 1.5f;
+    private float _originalGravity;
+
+    public Feather(IEntity entity) : base(entity) { }
+
+    public override StatusEffectTypes Type => StatusEffectTypes.Feather;
+    public override bool CanRefresh => false;
+    protected override float Duration => 8f;
+    protected override ParticleType Particles => ParticleType.Feather;
+
+    protected override void OnApply()
+    {
+        entity.StatusEffectsManager.Remove(StatusEffectTypes.Fortified);
+        entity.StatusEffectsManager.AddSpeedMultiplier(SpeedMultiplier);
+        _originalGravity = entity.Gravity;
+        entity.Gravity = 20f;
+    }
+
+    protected override void OnRemove()
+    {
+        entity.StatusEffectsManager.RemoveSpeedMultiplier(SpeedMultiplier);
+        entity.Gravity = _originalGravity;
+    }
+}
+
+public class Fortified : StatusEffect
+{
+    private const float DefenseAmount = 0.5f;
+    private const float SpeedMultiplier = 0.6f;
+
+    public Fortified(IEntity entity) : base(entity) { }
+
+    public override StatusEffectTypes Type => StatusEffectTypes.Fortified;
+    public override bool CanRefresh => false;
+    protected override float Duration => 8f;
+    protected override ParticleType Particles => ParticleType.Fortified;
+
+    protected override void OnApply()
+    {
+        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
+        entity.StatusEffectsManager.AddSpeedMultiplier(SpeedMultiplier);
+        entity.Defense += DefenseAmount;
+    }
+
+    protected override void OnRemove()
+    {
+        entity.StatusEffectsManager.RemoveSpeedMultiplier(SpeedMultiplier);
+        entity.Defense -= DefenseAmount;
+    }
+}
+

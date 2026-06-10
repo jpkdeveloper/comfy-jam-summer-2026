@@ -8,6 +8,9 @@ public enum ParticleType
     Freeze,
     Drench,
     Poison,
+    Regeneration,
+    Feather,
+    Fortified,
 }
 
 public class ParticleTable : Singleton<ParticleTable>
@@ -17,20 +20,26 @@ public class ParticleTable : Singleton<ParticleTable>
     [SerializeField] private ParticleSystem freezeParticles;
     [SerializeField] private ParticleSystem drenchParticles;
     [SerializeField] private ParticleSystem poisonParticles;
+    [SerializeField] private ParticleSystem regenerationParticles;
+    [SerializeField] private ParticleSystem zephyrParticles;
+    [SerializeField] private ParticleSystem fortifiedParticles;
 
     private Dictionary<ParticleType, ParticleSystem> _table;
 
     protected override void Awake()
     {
         base.Awake();
-        
+
         _table = new Dictionary<ParticleType, ParticleSystem>
         {
-            { ParticleType.Chill,  chillParticles  },
-            { ParticleType.Burn,   burnParticles   },
-            { ParticleType.Freeze, freezeParticles },
-            { ParticleType.Drench, drenchParticles },
-            { ParticleType.Poison, poisonParticles },
+            { ParticleType.Chill,        chillParticles        },
+            { ParticleType.Burn,         burnParticles         },
+            { ParticleType.Freeze,       freezeParticles       },
+            { ParticleType.Drench,       drenchParticles       },
+            { ParticleType.Poison,       poisonParticles       },
+            { ParticleType.Regeneration, regenerationParticles },
+            { ParticleType.Feather,       zephyrParticles       },
+            { ParticleType.Fortified,    fortifiedParticles    },
         };
     }
 

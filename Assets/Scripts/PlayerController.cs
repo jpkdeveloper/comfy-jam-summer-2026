@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 // This handle both the input and movement
 // It would be a good idea to make them 2 different classes
 // But it's just easier to cramp them into one class
-public class PlayerController : MonoBehaviour, ICharacterController, IEntity
+public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 {
     // Gets call when the player die
     public static UnityAction OnPlayerDeath;
@@ -33,13 +33,14 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     public float Health = 10.0f;
 
     [Header("Movement")]
-    public float MoveSpeed = 200.0f;
+    [SerializeField] private float _baseMoveSpeed = 200.0f;
+    public float Defense { get; set; } = 0f;
     public float Deceleration = 0.5f;
 
     public float JumpForce = 30.0f;
     public float FallAcceleration = 18.0f;
     public float AirAcceleration = 1.0f;
-    public float Gravity = 180.0f;
+    [field: SerializeField] public float Gravity { get; set; } = 180.0f;
     private bool _IsJumping = false;
     private float AirTime = 0f;
 
@@ -204,7 +205,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     private void Attack(InputAction.CallbackContext ctx)
     {
         if (_IsCrafting) return;
-        _playerCaster.TryCast();
+        _playerCaster.TryCast(this);
     }
 
     private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
@@ -347,13 +348,13 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         // Apply input movement
         if (_Motor.GroundingStatus.IsStableOnGround)
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * MoveSpeed * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * MoveSpeed * deltaTime;
+            _PendingVelocity += transform.forward * _MovementVector.x * _baseMoveSpeed * StatusManager.SpeedMultiplier * deltaTime;
+            _PendingVelocity += transform.right * _MovementVector.z * _baseMoveSpeed * StatusManager.SpeedMultiplier * deltaTime;
         }
         else
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * MoveSpeed * AirAcceleration * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * MoveSpeed * AirAcceleration * deltaTime;
+            _PendingVelocity += transform.forward * _MovementVector.x * _baseMoveSpeed * StatusManager.SpeedMultiplier * AirAcceleration * deltaTime;
+            _PendingVelocity += transform.right * _MovementVector.z * _baseMoveSpeed * StatusManager.SpeedMultiplier * AirAcceleration * deltaTime;
         }
 
         // Apply gravity
@@ -382,6 +383,11 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
     #endregion
 
 
+    public void Heal(float amount)
+    {
+        Health = Mathf.Min(Health + amount, MaxHealth);
+    }
+
     public void ApplyDamage(float damage, Vector3 KnockbackDir, IEntity.DamageType damageType = IEntity.DamageType.None)
     {
         if (!_CanTakeDamage)
@@ -390,7 +396,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IEntity
         
         //CameraShakeSource.GenerateImpulse();
         StartCoroutine(IFrameCD());
-        Health -= damage;
+        Health -= damage * (1f - Defense);
         if (Health <= 0)
         {
             Die();

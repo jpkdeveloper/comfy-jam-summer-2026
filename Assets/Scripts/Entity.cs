@@ -13,5 +13,8 @@ public interface IEntity
 
     public StatusEffectManager StatusEffectsManager { get; }
 
+    public float Gravity { get; set; }
+    public float Defense { get; set; }
     public void ApplyDamage(float damage, Vector3 knockbackVelocity, DamageType damageType = DamageType.None);
+    public void Heal(float amount);
 }

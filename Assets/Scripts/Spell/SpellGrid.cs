@@ -51,7 +51,7 @@ public class SpellGrid : MonoBehaviour
 
     public bool TryResolve(out Spell spell)
     {
-        spell = SpellRegistry.Instance.Resolve(BuildPattern(), width, height);
+        spell = SpellRegistry.Instance.Resolve(BuildPattern());
         return spell != null;
     }
 

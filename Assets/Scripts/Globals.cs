@@ -12,17 +12,18 @@ public enum Element
 }
 
 [System.Flags]
-public enum CatalystTriggerFlags
+public enum TriggerFlags
 {
     None       = 0,
     Burn       = 1 << 0,
     Douse      = 1 << 1,
-    Irrigate   = 1 << 2,
-    Shatter    = 1 << 3,
-    Freeze     = 1 << 4,
-    Drench     = 1 << 5,
-    Force      = 1 << 6,
-    Illuminate = 1 << 7,
+    Shatter    = 1 << 2,
+    Freeze     = 1 << 3,
+    Drench     = 1 << 4,
+    Force      = 1 << 5,
+    Illuminate = 1 << 6,
+    Weighted   = 1 << 7,
+    Grow       = 1 << 8,
 }
 
 public static class Tables

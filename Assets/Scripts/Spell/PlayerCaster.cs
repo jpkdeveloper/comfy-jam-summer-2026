@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public interface ICaster { }
+public interface ICaster : IEntity { }
 
-public class PlayerCaster : MonoBehaviour, ICaster
+public class PlayerCaster : MonoBehaviour
 {
     [SerializeField] private Transform castOrigin;
     [SerializeField] private Animator castingHand;
@@ -12,12 +12,12 @@ public class PlayerCaster : MonoBehaviour, ICaster
 
     private Spell activeSpell;
 
-    public void TryCast()
+    public void TryCast(ICaster caster)
     {
         castingHand.SetTrigger(CastHash);
         if (!SpellBook.SpellGrid.TryResolve(out activeSpell)) return;
 
         Spell instance = Instantiate(activeSpell, castOrigin.position, castOrigin.rotation);
-        instance.Init(this);
+        instance.Init(caster);
     }
 }

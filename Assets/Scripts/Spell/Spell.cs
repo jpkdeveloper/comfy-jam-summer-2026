@@ -1,44 +1,44 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
-public class Spell : MonoBehaviour
+public abstract class Spell : MonoBehaviour
 {
-    [Header("Identity")]
     [field: SerializeField] public string SpellName { get; private set; }
     [field: SerializeField] [TextArea] public string Description { get; private set; }
     [field: SerializeField] public Sprite Icon { get; private set; }
-
-    [Header("Attributes")]
     [field: SerializeField] public float Duration { get; private set; }
+    [SerializeField][HideInInspector] private Element[] _recipe = new Element[SpellGrid.Size];
 
-    [Header("Offset")]
-    [field: SerializeField] public Vector3 LocalOffset { get; private set; }
+    private float _elapsed;
+    public float RemainingDuration => Mathf.Max(0f, Duration - _elapsed);
 
-    [Header("Movement")]
-    [field: SerializeField] public float Speed { get; private set; }
-
-    private Rigidbody rb;
-
-    void Awake()
+    public bool MatchesRecipe(Element[] candidate)
     {
-        rb = GetComponent<Rigidbody>();       
+        if (candidate.Length != _recipe.Length) return false;
+        for (int i = 0; i < _recipe.Length; i++)
+            if (candidate[i] != _recipe[i]) return false;
+        return true;
     }
 
-    public void Init(ICaster source)
+    public bool HasSameRecipeAs(Spell other) => other.MatchesRecipe(_recipe);
+
+    public abstract void Init(ICaster source);
+
+    private void Update()
     {
-        transform.position = transform.TransformPoint(LocalOffset);
+        if (Duration > 0f)
+        {
+            _elapsed += Time.deltaTime;
+            if (_elapsed >= Duration)
+            {
+                OnSpellEnd();
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        OnUpdate(Time.deltaTime);
     }
 
-
-    private void FixedUpdate()
-    {
-        rb.MovePosition(rb.position + Speed * Time.fixedDeltaTime * transform.forward);
-    }
-
-    protected virtual void OnTriggerStay2D(Collider2D other)
-    {
-        if (!other.TryGetComponent<IEntity>(out var targetEntity)) return;
-    }
+    protected virtual void OnUpdate(float dt) { }
+    protected virtual void OnSpellEnd() { }
 }
-

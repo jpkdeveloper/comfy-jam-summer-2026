@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 7351256732041104142}
   - component: {fileID: 2593098528160251727}
   - component: {fileID: 6644506652360140118}
-  - component: {fileID: 8315493242017342746}
+  - component: {fileID: 1504096679540822183}
+  - component: {fileID: 8125165206702911570}
   m_Layer: 0
-  m_Name: Waterball
+  m_Name: Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1a41b70b5fe2a7e46bf5729c82ef7d50, type: 2}
+  - {fileID: 2100000, guid: 6bf49c5b9bdd4b44ab567bbb7aa311d7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -119,7 +120,28 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &8315493242017342746
+--- !u!135 &1504096679540822183
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5640480368729954314}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8125165206702911570
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -128,11 +150,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5640480368729954314}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03e6785db2bac71458a0011d7762015f, type: 3}
+  m_Script: {fileID: 11500000, guid: bf2121a88d6dfcd4399cf7b9b963b5bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spell
-  <SpellName>k__BackingField: Waterball
+  m_EditorClassIdentifier: Assembly-CSharp::Fireball
+  <SpellName>k__BackingField: 
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
-  <LocalOffset>k__BackingField: {x: 0, y: 0, z: 0}
-  <Speed>k__BackingField: 5
+  <Duration>k__BackingField: 0
+  _recipe: 000000000000000000000000000000000000000000000000000000000000000000000000
+  speed: 20
