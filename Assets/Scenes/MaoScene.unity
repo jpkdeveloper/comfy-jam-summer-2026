@@ -692,13 +692,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2696605282d085040aea25c6db52429a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellRegistry
-  recipes:
-  - label: New Recipe
-    pattern: 000000000100000000000000000000000100000000000000000000000100000000000000
-    result: {fileID: 8315493242017342746, guid: dc65815b2c3f6ae46b916baf94fb2f9a, type: 3}
-  - label: New Recipe
-    pattern: 000000000200000000000000000000000200000000000000000000000200000000000000
-    result: {fileID: 8315493242017342746, guid: 5053e913f0d6ef54ba89dd052cc496f4, type: 3}
+  spells:
+  - {fileID: 7764189462159675925, guid: f44f4c689f1ac03459559e829903c20b, type: 3}
 --- !u!4 &549554519
 Transform:
   m_ObjectHideFlags: 0
@@ -1007,6 +1002,18 @@ MonoBehaviour:
   castOrigin: {fileID: 1576678219}
   castingHand: {fileID: 666210079}
   <SpellBook>k__BackingField: {fileID: 1138498474}
+--- !u!114 &1315021555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315021546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab907fe6d4542840b98735339346fc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
 --- !u!1 &1333639658
 GameObject:
   m_ObjectHideFlags: 0
@@ -1650,6 +1657,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6597924569738924219, guid: d184bf2085793c542963de3e874e3efc, type: 3}
+      propertyPath: StatusManager
+      value: 
+      objectReference: {fileID: 1315021555}
+    - target: {fileID: 6597924569738924219, guid: d184bf2085793c542963de3e874e3efc, type: 3}
       propertyPath: _playerCaster
       value: 
       objectReference: {fileID: 1315021554}
@@ -1735,6 +1746,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 173152811420717427, guid: d184bf2085793c542963de3e874e3efc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1315021554}
+    - targetCorrespondingSourceObject: {fileID: 173152811420717427, guid: d184bf2085793c542963de3e874e3efc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1315021555}
   m_SourcePrefab: {fileID: 100100000, guid: d184bf2085793c542963de3e874e3efc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
