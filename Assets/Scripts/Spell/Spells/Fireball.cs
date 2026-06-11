@@ -5,6 +5,7 @@ using UnityEngine;
 public class Fireball : Spell
 {
     [SerializeField] private float speed = 20f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Burn;
 
     private Rigidbody rb;
 
@@ -24,7 +25,7 @@ public class Fireball : Spell
             entity.StatusEffectsManager.Add(new Burn(entity));
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(TriggerFlags.Burn);
+            triggerable.TryTrigger(catalystFlags);
 
         Destroy(gameObject);
     }

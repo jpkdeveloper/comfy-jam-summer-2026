@@ -7,6 +7,7 @@ public class Boulder : Spell
 {
     [SerializeField] private float speed = 15f;
     [SerializeField] private float knockbackForce = 12f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Shatter;
 
     private Rigidbody rb;
     private readonly HashSet<Collider> _hit = new();
@@ -29,6 +30,6 @@ public class Boulder : Spell
             entity.ApplyDamage(0f, transform.forward * knockbackForce, IEntity.DamageType.Range);
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(TriggerFlags.Shatter);
+            triggerable.TryTrigger(catalystFlags);
     }
 }

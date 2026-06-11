@@ -2,13 +2,23 @@ using UnityEngine;
 
 public class Splash : Spell
 {
+    [SerializeField] private float range = 3f;
     [SerializeField] private float radius = 2f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Drench;
+    [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private LayerMask targetMask;
 
     private readonly Collider[] _hitBuffer = new Collider[16];
 
     public override void Init(ICaster source)
     {
+        Vector3 origin  = transform.position;
+        Vector3 forward = transform.forward;
+
+        transform.position = Physics.Raycast(origin, forward, out RaycastHit hit, range, obstacleMask)
+            ? hit.point
+            : origin + forward * range;
+
         int count = Physics.OverlapSphereNonAlloc(transform.position, radius, _hitBuffer, targetMask);
 
         for (int i = 0; i < count; i++)
@@ -17,7 +27,7 @@ public class Splash : Spell
                 entity.StatusEffectsManager.Add(new Drench(entity));
 
             if (_hitBuffer[i].TryGetComponent<Triggerable>(out var triggerable))
-                triggerable.TryTrigger(TriggerFlags.Drench);
+                triggerable.TryTrigger(catalystFlags);
         }
     }
 

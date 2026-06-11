@@ -5,6 +5,7 @@ using UnityEngine;
 public class Icicle : Spell
 {
     [SerializeField] private float speed = 25f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Freeze;
     [SerializeField] private FreezingPuddle puddlePrefab;
     [SerializeField] private LayerMask waterMask;
 
@@ -26,7 +27,7 @@ public class Icicle : Spell
             entity.StatusEffectsManager.Add(new Freeze(entity));
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(TriggerFlags.Freeze);
+            triggerable.TryTrigger(catalystFlags);
 
         if (puddlePrefab != null && ((1 << collision.collider.gameObject.layer) & waterMask) != 0)
         {

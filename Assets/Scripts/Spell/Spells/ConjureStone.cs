@@ -7,6 +7,7 @@ public class ConjureStone : Spell
 {
     [SerializeField] private float castDistance = 2f;
     [SerializeField] private float dropDelay = 0.5f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Weighted;
     [SerializeField] private LayerMask obstacleMask;
 
     private Rigidbody rb;
@@ -38,6 +39,6 @@ public class ConjureStone : Spell
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(TriggerFlags.Weighted);
+            triggerable.TryTrigger(catalystFlags);
     }
 }
