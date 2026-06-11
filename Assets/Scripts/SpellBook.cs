@@ -23,4 +23,10 @@ public class SpellBook : MonoBehaviour
         closed = !closed;
         animator.SetBool(OpenHash, closed);
     }
+
+    public void SetOpen(bool open)
+    {
+        closed = open;
+        animator.SetBool(OpenHash, closed);
+    }
 }

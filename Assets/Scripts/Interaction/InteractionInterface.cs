@@ -5,6 +5,9 @@ public interface IInteractionHandler
     public bool IsEnable { get; }
 
     void OnInteract();
-    void OnSelected();
-    void OnDeselected();
+    void OnSelect();
+    void OnDeselect();
+
+    // Override interaction text, return an empty string for defult text
+    string GetInteractionOverrideText();
 }

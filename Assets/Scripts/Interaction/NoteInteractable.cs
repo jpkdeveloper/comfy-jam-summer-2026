@@ -1,0 +1,34 @@
+using UnityEngine;
+
+public class NoteInteractable : MonoBehaviour, IInteractionHandler
+{
+    public bool IsEnable => true;
+
+    public bool IsReading;
+
+    [TextArea(20, 10)]
+    public string NoteContent;
+
+
+    public void OnInteract()
+    {
+        PlayerHud.OpenNote(NoteContent);
+        PlayerHud.SetInteractionText(" ");
+        IsReading = true;
+    }
+
+    public void OnSelect()
+    {
+    }
+
+    public void OnDeselect()
+    {
+        PlayerHud.CloseNote();
+        IsReading = false;
+    }
+
+    public string GetInteractionOverrideText()
+    {
+        return "Press E To Read";
+    }
+}

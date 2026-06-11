@@ -191,8 +191,7 @@ MonoBehaviour:
   IFrame: 0.05
   IsDead: 0
   _IsCrafting: 0
-  InteractionDetectionDistance: 200
-  InteractionDetectionRadius: 5
+  InteractionDetectionDistance: 2
 --- !u!114 &302398307596045344
 MonoBehaviour:
   m_ObjectHideFlags: 0

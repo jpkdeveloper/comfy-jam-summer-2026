@@ -14,8 +14,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     // Gets call when the player die
     public static UnityAction OnPlayerDeath;
 
-    public static UnityAction<IInteractionHandler> OnInterableSelected;
-    public static UnityAction OnInterableDeselected;
+    public static UnityAction<IInteractionHandler> OnInteract;
+    public static UnityAction<IInteractionHandler> OnInteractableSelect;
+    public static UnityAction OnInteractableDeselect;
 
     public Transform Transform => transform;
 
@@ -72,12 +73,55 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
     [SerializeField]
     private bool _IsCrafting = false;
+    public bool IsCrafting
+    {
+        get { return _IsCrafting; }
+        set 
+        {
+            if (IsReading)
+                return;
+
+            _IsCrafting = value;
+
+            _playerCaster.SpellBook.SetOpen(_IsCrafting);
+
+            if (_BookUpdateHandle != null)
+                StopCoroutine(_BookUpdateHandle);
+
+            // Restore the mouse positon
+            if (_IsCrafting)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Mouse.current.WarpCursorPosition(_StoreCursorPositon);
+                _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 0.5f));
+                return;
+            }
+
+            _StoreCursorPositon = Mouse.current.position.value;
+            Cursor.lockState = CursorLockMode.Locked;
+            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 0.5f));
+            return;
+        }
+    }
+
+    private bool _IsReading = false;
+    public bool IsReading
+    {
+        get { return _IsReading; }
+        set
+        {
+            _IsReading = value;
+
+            if (IsCrafting)
+                IsCrafting = false;
+        }
+    }
 
     [Header("Interaction")]
     public float InteractionDetectionDistance = 2.0f;
 
     [SerializeField]
-    private IInteractionHandler _SelectedInterable;
+    private IInteractionHandler _SelectedInteractable;
 
     private void Awake()
     {
@@ -96,7 +140,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
         _StoreCursorPositon = Camera.main.pixelRect.size / 2;
     }
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -140,7 +183,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     {
         // Running this is pretty heavy
         Ray cast = new Ray(PlayerCamera.transform.position, PlayerCamera.transform.forward);
-        var hitInfos = Physics.RaycastAll(cast, InteractionDetectionDistance);
+        var hitInfos = Physics.RaycastAll(cast, InteractionDetectionDistance, LayerMask.GetMask("Interactable"));
         foreach (var hitInfo in hitInfos)
         {
             if (hitInfo.collider.tag == "Player")
@@ -151,25 +194,29 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
                 break;
             }
 
-            if (interactable == _SelectedInterable)
+            if (interactable == _SelectedInteractable)
                 return;
 
-
+            ClearSelectedIneractable();
             if (interactable.IsEnable)
             {
-                _SelectedInterable = interactable;
-                _SelectedInterable?.OnSelected();
-                OnInterableSelected?.Invoke(_SelectedInterable);
+                _SelectedInteractable = interactable;
+                _SelectedInteractable?.OnSelect();
+                OnInteractableSelect?.Invoke(_SelectedInteractable);
                 return;
             }
             break;
         }
 
-        _SelectedInterable?.OnDeselected();
-        OnInterableDeselected?.Invoke();
-        _SelectedInterable = null;
+        ClearSelectedIneractable();
     }
 
+    private void ClearSelectedIneractable()
+    {
+        _SelectedInteractable?.OnDeselect();
+        OnInteractableDeselect?.Invoke();
+        _SelectedInteractable = null;
+    }
 
     #region Input Functions
 
@@ -267,31 +314,16 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
     private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
     {
-        _IsCrafting = !_IsCrafting;
-        _playerCaster.SpellBook.ToggleOpen();
-
-        if(_BookUpdateHandle != null)
-            StopCoroutine(_BookUpdateHandle);
-
-        // Restore the mouse positon
-        if (_IsCrafting)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Mouse.current.WarpCursorPosition(_StoreCursorPositon);
-            _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 0.5f));
-            return;
-        }
-
-        _StoreCursorPositon = Mouse.current.position.value;
-        Cursor.lockState = CursorLockMode.Locked;
-        _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 0.5f));
-        return;
-
+        IsCrafting = !IsCrafting;
     }
 
     private void Intereact(InputAction.CallbackContext ctx)
     {
-        _SelectedInterable?.OnInteract();
+        if(_SelectedInteractable != null)
+        {
+            OnInteract?.Invoke(_SelectedInteractable);
+            _SelectedInteractable?.OnInteract();
+        }
     }
 
     //private void Pause(InputAction.CallbackContext ctx)
@@ -436,12 +468,6 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
         _VelocityLastFrame = currentVelocity;
     }
-
-    public void ApplyVelocity(Vector3 velocity)
-    {
-        _PendingVelocity = velocity;
-    }
-
     #endregion
 
 

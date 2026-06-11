@@ -40,13 +40,18 @@ public class InteractionTesting : Triggerable, IInteractionHandler
     }
 
 
-    public void OnDeselected()
+    public void OnDeselect()
     {
         HighlightEffect.SetActive(false);
     }
 
-    public void OnSelected()
+    public void OnSelect()
     {
         HighlightEffect.SetActive(true);
+    }
+
+    public string GetInteractionOverrideText()
+    {
+        return "Press E To Move Platform";
     }
 }
