@@ -154,7 +154,7 @@ public class MovingPlatform : MonoBehaviour, IMoverController
     public void StartPath()
     {
         _IsPlaying = true;
-        ResetPath();
+        //ResetPath();
     }
 
     public void ResetPath()
@@ -171,6 +171,11 @@ public class MovingPlatform : MonoBehaviour, IMoverController
 
         _TargetPosition = PathNodes[CurrntPathIndex].position;
         _TargetRotation = PathNodes[CurrntPathIndex].rotation;
+    }
+
+    public void StopPath()
+    {
+        _IsPlaying = false;
     }
 }
 

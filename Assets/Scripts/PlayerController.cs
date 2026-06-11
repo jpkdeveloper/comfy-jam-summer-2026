@@ -13,6 +13,10 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 {
     // Gets call when the player die
     public static UnityAction OnPlayerDeath;
+
+    public static UnityAction<IInteractionHandler> OnInterableSelected;
+    public static UnityAction OnInterableDeselected;
+
     public Transform Transform => transform;
 
     public StatusEffectManager StatusEffectsManager => StatusManager;
@@ -69,6 +73,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     [SerializeField]
     private bool _IsCrafting = false;
 
+    [Header("Interaction")]
+    public float InteractionDetectionDistance = 2.0f;
+
+    [SerializeField]
+    private IInteractionHandler _SelectedInterable;
+
     private void Awake()
     {
         if (!TryGetComponent<PlayerInput>(out _InputComponent))
@@ -117,7 +127,49 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     {
         if (!_Motor.GroundingStatus.IsStableOnGround)
             AirTime += Time.deltaTime;
+
+        //CheckInteraction();
     }
+
+    private void FixedUpdate()
+    {
+        CheckInteraction();
+    }
+
+    private void CheckInteraction()
+    {
+        // Running this is pretty heavy
+        Ray cast = new Ray(PlayerCamera.transform.position, PlayerCamera.transform.forward);
+        var hitInfos = Physics.RaycastAll(cast, InteractionDetectionDistance);
+        foreach (var hitInfo in hitInfos)
+        {
+            if (hitInfo.collider.tag == "Player")
+                continue;
+
+            if (!hitInfo.collider.TryGetComponent<IInteractionHandler>(out var interactable))
+            {
+                break;
+            }
+
+            if (interactable == _SelectedInterable)
+                return;
+
+
+            if (interactable.IsEnable)
+            {
+                _SelectedInterable = interactable;
+                _SelectedInterable?.OnSelected();
+                OnInterableSelected?.Invoke(_SelectedInterable);
+                return;
+            }
+            break;
+        }
+
+        _SelectedInterable?.OnDeselected();
+        OnInterableDeselected?.Invoke();
+        _SelectedInterable = null;
+    }
+
 
     #region Input Functions
 
@@ -136,6 +188,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
         actionMap["ToggleCraftingMenu"].performed += ToggleCraftingMenu;
         actionMap["Attack"].performed += Attack;
+
+        actionMap["Interact"].performed += Intereact;
+
         //actionMap["Pause"].performed += Pause;
     }
 
@@ -154,6 +209,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
 
         actionMap["ToggleCraftingMenu"].canceled -= StopJump;
         actionMap["Attack"].performed -= Attack;
+
+        actionMap["Interact"].performed -= Intereact;
         //actionMap["Pause"].performed -= Pause;
     }
 
@@ -230,6 +287,11 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
         _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 0.5f));
         return;
 
+    }
+
+    private void Intereact(InputAction.CallbackContext ctx)
+    {
+        _SelectedInterable?.OnInteract();
     }
 
     //private void Pause(InputAction.CallbackContext ctx)
