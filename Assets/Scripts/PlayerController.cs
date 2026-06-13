@@ -182,7 +182,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     // Update is called once per frame
     private void Update()
     {
-        Debug.Log(_MovementState);
+        //Debug.Log(_MovementState);
         if (!_Motor.GroundingStatus.IsStableOnGround)
         {
             AirTime += Time.deltaTime;

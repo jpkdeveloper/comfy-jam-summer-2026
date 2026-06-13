@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 302398307596045344}
   - component: {fileID: 8690464025314084568}
   - component: {fileID: 4019937690485943872}
+  - component: {fileID: 1427384459107909593}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -176,20 +177,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   PlayerCamera: {fileID: 5149247455930664090}
   StatusManager: {fileID: 4019937690485943872}
-  _playerCaster: {fileID: 8690464025314084568}
   BookPosition1: {fileID: 771653768970057909}
   BookPosition2: {fileID: 396624080064040938}
-  MaxHealth: 10
-  Health: 10
-  _baseMoveSpeed: 200
-  Deceleration: 0.1
-  JumpForce: 20
-  FallAcceleration: 10
-  AirAcceleration: 1
+  _baseMoveSpeed: 300
+  Deceleration: 0.15
+  JumpForce: 40
+  FallAcceleration: 4
+  AirAcceleration: 1.5
   <Gravity>k__BackingField: 180
   _MouseSensitivity: {x: 15, y: 10}
-  IFrame: 0.05
-  IsDead: 0
   _IsCrafting: 0
   InteractionDetectionDistance: 2
 --- !u!114 &302398307596045344
@@ -249,6 +245,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab907fe6d4542840b98735339346fc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
+--- !u!114 &1427384459107909593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173152811420717427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a977718d6dc4c64586badd95b283687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerResources
+  MaxHealth: 10
+  Health: 10
+  IFrame: 0.05
 --- !u!1 &4068963194766188950
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,7 +412,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 0
-  m_Antialiasing: 0
+  m_Antialiasing: 1
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
