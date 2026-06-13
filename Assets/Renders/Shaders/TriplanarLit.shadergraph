@@ -138,6 +138,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "0c9104150f63464f9213f25fd5f24e5d"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "7d47c2ac434f4c7d906df5f31b9317a2"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "322860bde4bc4b13bb49eff81488948d"
                 },
                 "m_SlotId": 0
@@ -586,7 +600,7 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     },
-    "m_TextureType": 0,
+    "m_TextureType": 1,
     "m_InputSpace": 4,
     "m_NormalOutputSpace": 3
 }
@@ -1779,10 +1793,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
+            "x": 477.60003662109377,
+            "y": 254.4000244140625,
+            "width": 200.00006103515626,
+            "height": 40.800018310546878
         }
     },
     "m_Slots": [
@@ -2945,10 +2959,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 177.109619140625,
-            "y": 569.440673828125,
-            "width": 0.0,
-            "height": 0.0
+            "x": 128.00001525878907,
+            "y": 617.60009765625,
+            "width": 56.0,
+            "height": 24.0
         }
     },
     "m_Slots": [

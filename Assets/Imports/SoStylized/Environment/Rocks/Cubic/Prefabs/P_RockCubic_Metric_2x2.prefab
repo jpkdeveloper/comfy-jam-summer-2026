@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3c32c1175a6635f4b82d703a16650cd4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cbda648f711b8c148b5f294e7791a0dd, type: 2}
     - target: {fileID: 919132149155446097, guid: 3c32c1175a6635f4b82d703a16650cd4, type: 3}
       propertyPath: m_Name
       value: P_RockCubic_Metric_2x2
