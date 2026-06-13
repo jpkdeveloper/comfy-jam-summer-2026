@@ -6,6 +6,7 @@ public class IntroScene : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.Instance.PrepareIntro();
         storyText.OnComplete += OnIntroComplete;
         storyText.Play();
     }

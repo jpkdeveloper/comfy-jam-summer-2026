@@ -1,61 +1,99 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Audio;
 
+[RequireComponent(typeof(AudioSource))]
 public class AudioManager : Singleton<AudioManager>
 {
-    [SerializeField] private AudioMixer mixer;
-    [SerializeField] private AudioSource musicSource;
+    private AudioSource _music;
 
     [Header("Tracks")]
     [SerializeField] private AudioClip mainMenuTrack;
-    [SerializeField] private AudioClip introEpilogueTrack;
+    [SerializeField] private AudioClip introTrack;
+    [SerializeField] private AudioClip epilogueTrack;
     [SerializeField] private AudioClip[] levelTracks;
 
-    [SerializeField] private float crossfadeDuration = 1f;
+    [SerializeField] private float zoneCrossfadeDuration = 1f;
 
+    private Coroutine _fade;
     private Coroutine _crossfade;
 
-    public void SetVolume(float value)
+    protected override void Awake()
     {
-        mixer.SetFloat("MasterVolume", Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f);
+        base.Awake();
+        _music = GetComponent<AudioSource>();
     }
 
-    public void PlayMainMenu() => SwitchTrack(mainMenuTrack);
-    public void PlayIntroEpilogue() => SwitchTrack(introEpilogueTrack);
-    public void PlayLevel(int index) => SwitchTrack(levelTracks[index % levelTracks.Length]);
+    public void SetVolume(float value) => AudioListener.volume = value;
 
-    private void SwitchTrack(AudioClip clip)
+    public void PrepareMainMenu() => PrepareTrack(mainMenuTrack);
+    public void PrepareIntro() => PrepareTrack(introTrack);
+    public void PrepareEpilogue() => PrepareTrack(epilogueTrack);
+    public void PrepareLevel(int index) => PrepareTrack(levelTracks[index % levelTracks.Length]);
+
+    public void FadeIn(float duration)
     {
-        if (musicSource.clip == clip) return;
+        if (_fade != null) StopCoroutine(_fade);
+        _fade = StartCoroutine(FadeTo(1f, duration));
+    }
+
+    public void FadeOut(float duration)
+    {
+        if (_fade != null) StopCoroutine(_fade);
+        _fade = StartCoroutine(FadeTo(0f, duration));
+    }
+
+    public void CrossfadeToLevel(int index)
+    {
+        var clip = levelTracks[index % levelTracks.Length];
+        if (_music.clip == clip) return;
         if (_crossfade != null) StopCoroutine(_crossfade);
         _crossfade = StartCoroutine(Crossfade(clip));
+    }
+
+    private void PrepareTrack(AudioClip clip)
+    {
+        if (_crossfade != null) { StopCoroutine(_crossfade); _crossfade = null; }
+        if (_fade != null) { StopCoroutine(_fade); _fade = null; }
+        _music.clip = clip;
+        _music.volume = 0f;
+        _music.Play();
+    }
+
+    private IEnumerator FadeTo(float target, float duration)
+    {
+        float elapsed = 0f;
+        float start = _music.volume;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            _music.volume = Mathf.Lerp(start, target, elapsed / duration);
+            yield return null;
+        }
+        _music.volume = target;
+        if (target == 0f) _music.Stop();
+        _fade = null;
     }
 
     private IEnumerator Crossfade(AudioClip clip)
     {
         float elapsed = 0f;
-        float startVolume = musicSource.volume;
-
-        while (elapsed < crossfadeDuration)
+        float startVolume = _music.volume;
+        while (elapsed < zoneCrossfadeDuration)
         {
             elapsed += Time.deltaTime;
-            musicSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / crossfadeDuration);
+            _music.volume = Mathf.Lerp(startVolume, 0f, elapsed / zoneCrossfadeDuration);
             yield return null;
         }
-
-        musicSource.clip = clip;
-        musicSource.Play();
+        _music.clip = clip;
+        _music.Play();
         elapsed = 0f;
-
-        while (elapsed < crossfadeDuration)
+        while (elapsed < zoneCrossfadeDuration)
         {
             elapsed += Time.deltaTime;
-            musicSource.volume = Mathf.Lerp(0f, 1f, elapsed / crossfadeDuration);
+            _music.volume = Mathf.Lerp(0f, 1f, elapsed / zoneCrossfadeDuration);
             yield return null;
         }
-
-        musicSource.volume = 1f;
+        _music.volume = 1f;
         _crossfade = null;
     }
 }

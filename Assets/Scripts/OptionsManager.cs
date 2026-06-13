@@ -11,6 +11,10 @@ public class OptionsManager : Singleton<OptionsManager>
     {
         base.Awake();
         Sensitivity = PlayerPrefs.GetFloat(SensitivityKey, 10f);
+    }
+
+    private void Start()
+    {
         AudioManager.Instance.SetVolume(PlayerPrefs.GetFloat(VolumeKey, 1f));
     }
 

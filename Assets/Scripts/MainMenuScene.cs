@@ -5,6 +5,11 @@ public class MainMenuScene : MonoBehaviour
     [SerializeField] private MainPanel mainPanel;
     [SerializeField] private OptionsPanel optionsPanel;
 
+    private void Awake()
+    {
+        AudioManager.Instance.PrepareMainMenu();
+    }
+
     private void Start()
     {
         mainPanel.gameObject.SetActive(true);

@@ -6,19 +6,29 @@ public class GameManager : Singleton<GameManager>
 {
     private static class Scenes
     {
+        public const string Logo = "LogoScene";
         public const string MainMenu = "MainMenuScene";
-        public const string Load = "LoadScene";
         public const string Intro = "IntroScene";
         public const string Game = "GameScene";
         public const string Epilogue = "EpilogueScene";
     }
 
-    private Vector3? _checkpoint;
+    [field: SerializeField] public float SceneFadeTime { get; private set; } = 0.5f;
+    [SerializeField] private float sceneFadeDuration = 0.5f;
+
+    private WaitForSeconds _fadeDurationWait;
 
     protected override void Awake()
     {
         base.Awake();
+        _fadeDurationWait = new WaitForSeconds(sceneFadeDuration);
         SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void Start()
+    {
+        AudioManager.Instance.FadeIn(SceneFadeTime);
+        StartCoroutine(ScreenTransition.Instance.TransitionIn(SceneFadeTime));
     }
 
     private void OnDestroy()
@@ -26,16 +36,7 @@ public class GameManager : Singleton<GameManager>
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name != Scenes.Game) return;
-
-        var player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
-
-        if (_checkpoint.HasValue)
-            player.Teleport(_checkpoint.Value);
-    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) { }
 
     public void GoToMainMenu() => GoTo(Scenes.MainMenu);
     public void GoToIntro() => GoTo(Scenes.Intro);
@@ -46,9 +47,11 @@ public class GameManager : Singleton<GameManager>
 
     private IEnumerator LoadWithTransition(string target)
     {
-        yield return ScreenTransition.Instance.TransitionOut();
-        yield return SceneManager.LoadSceneAsync(Scenes.Load);
+        AudioManager.Instance.FadeOut(SceneFadeTime);
+        yield return ScreenTransition.Instance.TransitionOut(SceneFadeTime);
+        yield return _fadeDurationWait;
         yield return SceneManager.LoadSceneAsync(target);
-        yield return ScreenTransition.Instance.TransitionIn();
+        AudioManager.Instance.FadeIn(SceneFadeTime);
+        yield return ScreenTransition.Instance.TransitionIn(SceneFadeTime);
     }
 }
