@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class Zephyr : Spell
 {
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
-        source.StatusEffectsManager.Add(new Feather(source));
+        if (!source.TryGetComponent<IEntity>(out var entity)) return;
+        entity.StatusEffectsHandler.Add(new Feather(entity));
         Destroy(gameObject);
     }
 }

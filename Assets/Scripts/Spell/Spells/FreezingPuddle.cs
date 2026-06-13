@@ -17,6 +17,6 @@ public class FreezingPuddle : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<IEntity>(out var entity))
-            entity.StatusEffectsManager.Add(new Freeze(entity));
+            entity.StatusEffectsHandler.Add(new Freeze(entity));
     }
 }

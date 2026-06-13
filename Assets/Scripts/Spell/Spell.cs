@@ -21,7 +21,7 @@ public abstract class Spell : MonoBehaviour
 
     public bool HasSameRecipeAs(Spell other) => other.MatchesRecipe(_recipe);
 
-    public abstract void Init(ICaster source);
+    public abstract void Init(GameObject source);
 
     private void Update()
     {

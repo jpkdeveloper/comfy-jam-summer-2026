@@ -17,7 +17,7 @@ public class Boulder : Spell
         rb = GetComponent<Rigidbody>();
     }
 
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
         rb.linearVelocity = transform.forward * speed;
     }
@@ -27,7 +27,7 @@ public class Boulder : Spell
         if (!_hit.Add(collision.collider)) return;
 
         if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.ApplyDamage(0f, transform.forward * knockbackForce, IEntity.DamageType.Range);
+            entity.ApplyDamage(0f, transform.forward * knockbackForce);
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
             triggerable.TryTrigger(catalystFlags);

@@ -34,7 +34,7 @@ public class InteractionTesting : Triggerable, IInteractionHandler
         HighlightEffect.SetActive(false);
     }
 
-    public void OnInteract()
+    public void OnInteract(IPlayer interactor)
     {
         ColorToggle = !ColorToggle;
     }

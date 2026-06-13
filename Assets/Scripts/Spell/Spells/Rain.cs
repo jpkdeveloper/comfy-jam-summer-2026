@@ -12,7 +12,7 @@ public class Rain : Spell
     private float _drenchElapsed;
     private readonly Collider[] _hitBuffer = new Collider[16];
 
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
         Vector3 origin  = transform.position;
         Vector3 forward = transform.forward;
@@ -34,7 +34,7 @@ public class Rain : Spell
         for (int i = 0; i < count; i++)
         {
             if (_hitBuffer[i].TryGetComponent<IEntity>(out var entity))
-                entity.StatusEffectsManager.Add(new Drench(entity));
+                entity.StatusEffectsHandler.Add(new Drench(entity));
 
             if (_hitBuffer[i].TryGetComponent<Triggerable>(out var triggerable))
                 triggerable.TryTrigger(catalystFlags);

@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class Rejuvenate : Spell
 {
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
-        source.StatusEffectsManager.Add(new Regeneration(source));
+        if (!source.TryGetComponent<IEntity>(out var entity)) return;
+        entity.StatusEffectsHandler.Add(new Regeneration(entity));
         Destroy(gameObject);
     }
 }

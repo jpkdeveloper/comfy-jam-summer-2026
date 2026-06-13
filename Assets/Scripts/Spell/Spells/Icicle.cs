@@ -16,7 +16,7 @@ public class Icicle : Spell
         rb = GetComponent<Rigidbody>();
     }
 
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
         rb.linearVelocity = transform.forward * speed;
     }
@@ -24,7 +24,7 @@ public class Icicle : Spell
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.StatusEffectsManager.Add(new Freeze(entity));
+            entity.StatusEffectsHandler.Add(new Freeze(entity));
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
             triggerable.TryTrigger(catalystFlags);

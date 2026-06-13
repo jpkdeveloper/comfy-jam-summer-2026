@@ -1,23 +1,25 @@
 using UnityEngine;
 
-public interface ICaster : IEntity { }
-
-public class PlayerCaster : MonoBehaviour
+public abstract class Caster : MonoBehaviour
 {
-    [SerializeField] private Transform castOrigin;
+    [SerializeField] protected Transform castOrigin;
+
+    public abstract void TryCast();
+}
+
+public class PlayerCaster : Caster
+{
     [SerializeField] private Animator castingHand;
     [field: SerializeField] public SpellBook SpellBook { get; private set; }
 
     private static readonly int CastHash = Animator.StringToHash("Cast");
 
-    private Spell activeSpell;
-
-    public void TryCast(ICaster caster)
+    public override void TryCast()
     {
         castingHand.SetTrigger(CastHash);
-        if (!SpellBook.SpellGrid.TryResolve(out activeSpell)) return;
+        if (!SpellBook.SpellGrid.TryResolve(out var spell)) return;
 
-        Spell instance = Instantiate(activeSpell, castOrigin.position, castOrigin.rotation);
-        instance.Init(caster);
+        Spell instance = Instantiate(spell, castOrigin.position, castOrigin.rotation);
+        instance.Init(gameObject);
     }
 }

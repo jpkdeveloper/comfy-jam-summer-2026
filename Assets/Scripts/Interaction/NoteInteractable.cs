@@ -10,7 +10,7 @@ public class NoteInteractable : MonoBehaviour, IInteractionHandler
     public string NoteContent;
 
 
-    public void OnInteract()
+    public void OnInteract(IPlayer interactor)
     {
         PlayerHud.OpenNote(NoteContent);
         PlayerHud.SetInteractionText(" ");

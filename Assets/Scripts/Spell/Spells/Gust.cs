@@ -15,7 +15,7 @@ public class Gust : Spell
         rb = GetComponent<Rigidbody>();
     }
 
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
         rb.linearVelocity = transform.forward * speed;
     }
@@ -23,7 +23,7 @@ public class Gust : Spell
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.ApplyDamage(0f, transform.forward * knockbackForce, IEntity.DamageType.Range);
+            entity.ApplyDamage(0f, transform.forward * knockbackForce);
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
             triggerable.TryTrigger(catalystFlags);

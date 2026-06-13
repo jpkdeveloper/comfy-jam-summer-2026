@@ -18,7 +18,7 @@ public class ConjureStone : Spell
         rb.isKinematic = true;
     }
 
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
         Vector3 origin  = transform.position;
         Vector3 forward = transform.forward;

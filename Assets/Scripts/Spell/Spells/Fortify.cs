@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class Fortify : Spell
 {
-    public override void Init(ICaster source)
+    public override void Init(GameObject source)
     {
-        source.StatusEffectsManager.Add(new Fortified(source));
+        if (!source.TryGetComponent<IEntity>(out var entity)) return;
+        entity.StatusEffectsHandler.Add(new Fortified(entity));
         Destroy(gameObject);
     }
 }

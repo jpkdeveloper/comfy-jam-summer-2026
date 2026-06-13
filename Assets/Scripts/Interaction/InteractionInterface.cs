@@ -1,10 +1,8 @@
-using UnityEngine;
-
 public interface IInteractionHandler
 {
     public bool IsEnable { get; }
 
-    void OnInteract();
+    void OnInteract(IPlayer interactor);
     void OnSelect();
     void OnDeselect();
 

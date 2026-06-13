@@ -9,37 +9,34 @@ using UnityEngine.InputSystem;
 // This handle both the input and movement
 // It would be a good idea to make them 2 different classes
 // But it's just easier to cramp them into one class
-public class PlayerController : MonoBehaviour, ICharacterController, ICaster
+[RequireComponent(typeof(PlayerResources))]
+[RequireComponent(typeof(PlayerCaster))]
+public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 {
-    // Gets call when the player die
-    public static UnityAction OnPlayerDeath;
-
     public static UnityAction<IInteractionHandler> OnInteract;
     public static UnityAction<IInteractionHandler> OnInteractableSelect;
     public static UnityAction OnInteractableDeselect;
 
     public Transform Transform => transform;
-
-    public StatusEffectManager StatusEffectsManager => StatusManager;
+    public StatusEffectHandler StatusEffectsHandler => StatusManager;
+    public PlayerResources Resource => _playerResource;
+    public SpellBook SpellBook => _playerCaster.SpellBook;
 
     private PlayerInput _InputComponent;
     private KinematicCharacterMotor _Motor;
     public GameObject PlayerCamera;
 
-    public StatusEffectManager StatusManager;
-    [SerializeField] private PlayerCaster _playerCaster;
+    public StatusEffectHandler StatusManager;
+    private PlayerCaster _playerCaster;
+    private PlayerResources _playerResource;
 
     public Transform BookPosition1;
     public Transform BookPosition2;
     private Coroutine _BookUpdateHandle;
 
-    [Header("Attributes")]
-    public float MaxHealth = 10.0f;
-    public float Health = 10.0f;
-
     [Header("Movement")]
     [SerializeField] private float _baseMoveSpeed = 200.0f;
-    public float Defense { get; set; } = 0f;
+    public float Defense { get => _playerResource.Defense; set => _playerResource.Defense = value; }
     public float Deceleration = 0.5f;
 
     public float JumpForce = 30.0f;
@@ -64,12 +61,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     //public float CameraTiltSpeed = 20.0f;
     //private float _LastCameraTilt;
 
-    [Header("Entity")]
-    private bool _CanTakeDamage = true;
-    public float IFrame = 0.05f;
-
     [Header("Flag")]
-    public bool IsDead = false;
+    public bool IsDead => _playerResource.IsDead;
 
     [SerializeField]
     private bool _IsCrafting = false;
@@ -137,6 +130,11 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
             return;
         }
         _Motor.CharacterController = this;
+        _playerResource = GetComponent<PlayerResources>();
+        _playerCaster = GetComponent<PlayerCaster>();
+
+        float sensitivity = OptionsManager.Instance.Sensitivity;
+        _MouseSensitivity = new Vector2(sensitivity, sensitivity);
 
         _StoreCursorPositon = Camera.main.pixelRect.size / 2;
     }
@@ -156,10 +154,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
         //PlayerHud.OnGamePause += OnPauseGame;
         //PlayerHud.OnGameUnpause += OnUnpauseGame;
         BindInput();
+        _playerResource.OnDeath += UnbindInput;
     }
 
     private void OnDestroy()
     {
+        _playerResource.OnDeath -= UnbindInput;
         UnbindInput();
         //PlayerHud.OnGamePause -= OnPauseGame;
         //PlayerHud.OnGameUnpause -= OnUnpauseGame;
@@ -309,7 +309,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     private void Attack(InputAction.CallbackContext ctx)
     {
         if (_IsCrafting) return;
-        _playerCaster.TryCast(this);
+        _playerCaster.TryCast();
     }
 
     private void ToggleCraftingMenu(InputAction.CallbackContext ctx)
@@ -322,7 +322,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
         if(_SelectedInteractable != null)
         {
             OnInteract?.Invoke(_SelectedInteractable);
-            _SelectedInteractable?.OnInteract();
+            _SelectedInteractable?.OnInteract(this);
         }
     }
 
@@ -471,39 +471,10 @@ public class PlayerController : MonoBehaviour, ICharacterController, ICaster
     #endregion
 
 
-    public void Heal(float amount)
-    {
-        Health = Mathf.Min(Health + amount, MaxHealth);
-    }
+    public void ApplyHeal(float amount) => _playerResource.ApplyHeal(amount);
 
-    public void ApplyDamage(float damage, Vector3 KnockbackDir, IEntity.DamageType damageType = IEntity.DamageType.None)
-    {
-        if (!_CanTakeDamage)
-            return;
-        
-        
-        //CameraShakeSource.GenerateImpulse();
-        StartCoroutine(IFrameCD());
-        Health -= damage * (1f - Defense);
-        if (Health <= 0)
-        {
-            Die();
-        }
-    }
-
-    public IEnumerator IFrameCD()
-    {
-        _CanTakeDamage = false;
-        yield return new WaitForSeconds(IFrame);
-        _CanTakeDamage = true;
-    }
-
-    public void Die()
-    {
-        IsDead = true;
-        UnbindInput();
-        //_Hud.ActivateGameoverScreen();
-    }
+    public void ApplyDamage(float damage, Vector3 knockbackDir)
+        => _playerResource.ApplyDamage(damage, knockbackDir);
 
     public void Teleport(Vector3 worldPosition)
     {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StatusEffectManager : MonoBehaviour
+public class StatusEffectHandler : MonoBehaviour
 {
     public StatusEffectTypes ActiveFlags { get; private set; }
     public float SpeedMultiplier { get; private set; } = 1f;

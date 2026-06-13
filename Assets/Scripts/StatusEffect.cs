@@ -69,13 +69,13 @@ public class Chill : StatusEffect
 
     protected override void OnApply()
     {
-        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Burn))
+        if (entity.StatusEffectsHandler.Has(StatusEffectTypes.Burn))
         {
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Burn);
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Chill);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Burn);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Chill);
         }
 
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Feather);
     }
 
     protected override void OnRemove() { }
@@ -95,14 +95,14 @@ public class Burn : StatusEffect
 
     protected override void OnApply()
     {
-        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Chill))
+        if (entity.StatusEffectsHandler.Has(StatusEffectTypes.Chill))
         {
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Chill);
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Burn);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Chill);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Burn);
             return;
         }
 
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Freeze);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Freeze);
     }
 
     protected override void OnTick(float dt)
@@ -127,8 +127,8 @@ public class Freeze : StatusEffect
 
     protected override void OnApply()
     {
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Chill);
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Chill);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Feather);
     }
 
     protected override void OnRemove() { }
@@ -144,13 +144,13 @@ public class Drench : StatusEffect
 
     protected override void OnApply()
     {
-        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Freeze))
+        if (entity.StatusEffectsHandler.Has(StatusEffectTypes.Freeze))
         {
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Drench);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Drench);
             return;
         }
 
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Burn);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Burn);
     }
 
     protected override void OnRemove() { }
@@ -170,9 +170,9 @@ public class Poison : StatusEffect
 
     protected override void OnApply()
     {
-        if (entity.StatusEffectsManager.Has(StatusEffectTypes.Regeneration))
+        if (entity.StatusEffectsHandler.Has(StatusEffectTypes.Regeneration))
         {
-            entity.StatusEffectsManager.Remove(StatusEffectTypes.Poison);
+            entity.StatusEffectsHandler.Remove(StatusEffectTypes.Poison);
         }
     }
 
@@ -201,7 +201,7 @@ public class Regeneration : StatusEffect
 
     protected override void OnApply()
     {
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Poison);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Poison);
     }
 
     protected override void OnTick(float dt)
@@ -209,7 +209,7 @@ public class Regeneration : StatusEffect
         _healElapsed += dt;
         if (_healElapsed < HealInterval) return;
         _healElapsed = 0f;
-        entity.Heal(HealPerTick);
+        entity.ApplyHeal(HealPerTick);
     }
 
     protected override void OnRemove() { }
@@ -229,15 +229,15 @@ public class Feather : StatusEffect
 
     protected override void OnApply()
     {
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Fortified);
-        entity.StatusEffectsManager.AddSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Fortified);
+        entity.StatusEffectsHandler.AddSpeedMultiplier(SpeedMultiplier);
         _originalGravity = entity.Gravity;
         entity.Gravity = 20f;
     }
 
     protected override void OnRemove()
     {
-        entity.StatusEffectsManager.RemoveSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.RemoveSpeedMultiplier(SpeedMultiplier);
         entity.Gravity = _originalGravity;
     }
 }
@@ -256,14 +256,14 @@ public class Fortified : StatusEffect
 
     protected override void OnApply()
     {
-        entity.StatusEffectsManager.Remove(StatusEffectTypes.Feather);
-        entity.StatusEffectsManager.AddSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Feather);
+        entity.StatusEffectsHandler.AddSpeedMultiplier(SpeedMultiplier);
         entity.Defense += DefenseAmount;
     }
 
     protected override void OnRemove()
     {
-        entity.StatusEffectsManager.RemoveSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.RemoveSpeedMultiplier(SpeedMultiplier);
         entity.Defense -= DefenseAmount;
     }
 }
