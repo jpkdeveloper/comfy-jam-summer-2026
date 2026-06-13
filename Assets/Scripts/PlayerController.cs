@@ -182,6 +182,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     // Update is called once per frame
     private void Update()
     {
+        //Debug.Log(_MovementState);
         if (!_Motor.GroundingStatus.IsStableOnGround)
         {
             AirTime += Time.deltaTime;
@@ -504,7 +505,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 
     public void Teleport(Vector3 worldPosition)
     {
-        _Motor.SetPosition(worldPosition);
+        Teleport(worldPosition, transform.rotation);
     }
 
     public void Teleport(Vector3 worldPosition, Quaternion faceRotation)
@@ -523,22 +524,28 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         _PendingImpulse = impulse;
     }
 
-    public void SetMoveState(MoveState newState)
+    public void SetMoveState(int state)
     {
-        if (_MovementState == MoveState.Floating && newState == MoveState.Falling)
+        SetMoveState((MoveState)state);
+    }
+
+    private void SetMoveState(MoveState newState)
+    {
+
+        if (_MovementState == MoveState.Floating && (MoveState)newState == MoveState.Falling)
         {
             return;
         }
 
-        if(newState == MoveState.Floating)
+        if (newState == MoveState.Floating)
         {
             AirTime = 0;
-            _Motor.ForceUnground();
             _MovementState = MoveState.Floating;
+            _Motor.ForceUnground();
             return;
         }
 
-        if(newState == MoveState.None)
+        if (newState == MoveState.None)
         {
             if (!_Motor.GroundingStatus.IsStableOnGround)
             {
