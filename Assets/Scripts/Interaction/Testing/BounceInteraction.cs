@@ -6,6 +6,8 @@ public class BounceInteraction : MonoBehaviour, IInteractionHandler
 
     public void OnInteract(IPlayer interactor)
     {
+        interactor.ApplyImpulse(Vector3.up * 100.0f);
+
         //throw new System.NotImplementedException();
 
         //interactor.
@@ -20,14 +22,6 @@ public class BounceInteraction : MonoBehaviour, IInteractionHandler
     {
         
     }
-
-    //void IInteractionHandler.OnInteract(GameObject instigator)
-    //{
-    //    if(instigator.TryGetComponent<PlayerController>(out var controller))
-    //    {
-    //        controller.ApplyImpulse(Vector3.up * 100.0f);
-    //    }
-    //}
 
     void IInteractionHandler.OnSelect()
     {

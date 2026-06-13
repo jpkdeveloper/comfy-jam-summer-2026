@@ -2,32 +2,31 @@ using UnityEngine;
 
 public class PushTesting : MonoBehaviour
 {
-    private PlayerController controller;
+    private IPlayer controller;
 
     public float pushForce = 10.0f;
 
     // Update is called once per frame
     void Update()
     {
-        if(controller)
-        {
-            controller.ApplyForce(transform.forward * -1.0f * pushForce);
-        }
+        controller?.ApplyForce(transform.forward * -1.0f * pushForce);
+        controller?.SetMoveState((int)PlayerController.MoveState.Floating);
     }
 
     private void OnTriggerEnter(Collider collision)
     {
         if(collision.gameObject.TryGetComponent(out controller))
         {
-            controller.SetMoveState(PlayerController.MoveState.Floating);
+            controller.SetMoveState((int)PlayerController.MoveState.Floating);
         }
     }
 
     private void OnTriggerExit(Collider other)
-    { 
-        if(other.gameObject == controller.gameObject)
+    {
+        var player = other.gameObject.GetComponent<IPlayer>();
+        if (player == controller)
         {
-            controller.SetMoveState(PlayerController.MoveState.None);
+            controller.SetMoveState((int)PlayerController.MoveState.None);
             controller = null;
         }
     }
