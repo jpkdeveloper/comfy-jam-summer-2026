@@ -4,7 +4,7 @@ public class NoteInteractable : MonoBehaviour, IInteractionHandler
 {
     public bool IsEnable => true;
 
-    public bool IsReading;
+    //public bool IsReading;
 
     [TextArea(20, 10)]
     public string NoteContent;
@@ -12,23 +12,26 @@ public class NoteInteractable : MonoBehaviour, IInteractionHandler
 
     public void OnInteract(IPlayer interactor)
     {
-        PlayerHud.OpenNote(NoteContent);
-        PlayerHud.SetInteractionText(" ");
-        IsReading = true;
+        //PlayerHud.OpenNote(NoteContent);
+       // PlayerHud.SetInteractionText(" ");
+        //IsReading = true;
     }
 
     public void OnSelect()
     {
+        PlayerHud.OpenNote(NoteContent);
+        //PlayerHud.SetInteractionText(" ");
     }
 
     public void OnDeselect()
     {
         PlayerHud.CloseNote();
-        IsReading = false;
+        //IsReading = false;
     }
 
     public string GetInteractionOverrideText()
     {
-        return "Press E To Read";
+        return " ";
+        //return "Press E To Read";
     }
 }

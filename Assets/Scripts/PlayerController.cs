@@ -13,6 +13,17 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerCaster))]
 public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 {
+    public enum MoveState
+    {
+        None,
+        Grounded,
+        Falling,
+        Floating
+    }
+
+    // Gets call when the player die
+    public static UnityAction OnPlayerDeath;
+
     public static UnityAction<IInteractionHandler> OnInteract;
     public static UnityAction<IInteractionHandler> OnInteractableSelect;
     public static UnityAction OnInteractableDeselect;
@@ -49,6 +60,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     private Vector3 _MovementVector = Vector3.zero;
     private Vector2 _LookVector = Vector3.zero;
     private Vector3 _PendingVelocity = Vector3.zero;
+    private Vector3 _PendingImpulse = Vector3.zero;
     private Vector3 _JumpForce = Vector3.zero;
     private Vector3 _VelocityLastFrame = Vector3.zero;
 
@@ -110,6 +122,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         }
     }
 
+    private MoveState _MovementState = MoveState.None;
+
     [Header("Interaction")]
     public float InteractionDetectionDistance = 2.0f;
 
@@ -169,9 +183,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     private void Update()
     {
         if (!_Motor.GroundingStatus.IsStableOnGround)
+        {
             AirTime += Time.deltaTime;
-
-        //CheckInteraction();
+            SetMoveState(MoveState.Falling);
+            return;
+        }
+        SetMoveState(MoveState.Grounded);
     }
 
     private void FixedUpdate()
@@ -184,8 +201,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         // Running this is pretty heavy
         Ray cast = new Ray(PlayerCamera.transform.position, PlayerCamera.transform.forward);
         var hitInfos = Physics.RaycastAll(cast, InteractionDetectionDistance, LayerMask.GetMask("Interactable"));
-        foreach (var hitInfo in hitInfos)
+
+
+        for(int i = hitInfos.Length - 1; i >= 0; i--) 
         {
+            var hitInfo = hitInfos[i];
+
             if (hitInfo.collider.tag == "Player")
                 continue;
 
@@ -236,7 +257,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         actionMap["ToggleCraftingMenu"].performed += ToggleCraftingMenu;
         actionMap["Attack"].performed += Attack;
 
-        actionMap["Interact"].performed += Intereact;
+        actionMap["Interact"].performed += Interact;
 
         //actionMap["Pause"].performed += Pause;
     }
@@ -257,7 +278,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         actionMap["ToggleCraftingMenu"].canceled -= StopJump;
         actionMap["Attack"].performed -= Attack;
 
-        actionMap["Interact"].performed -= Intereact;
+        actionMap["Interact"].performed -= Interact;
         //actionMap["Pause"].performed -= Pause;
     }
 
@@ -317,7 +338,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         IsCrafting = !IsCrafting;
     }
 
-    private void Intereact(InputAction.CallbackContext ctx)
+    private void Interact(InputAction.CallbackContext ctx)
     {
         if(_SelectedInteractable != null)
         {
@@ -361,10 +382,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         }
     }
 
-    public bool IsColliderValidForCollisions(Collider coll)
-    {
-        return true;
-    }
+    public bool IsColliderValidForCollisions(Collider coll) { return true; }
 
     public void OnDiscreteCollisionDetected(Collider hitCollider) { }
 
@@ -437,7 +455,8 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         }
 
 
-        currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.99f);
+        //currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.99f);
+        currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.9f);
 
         // Apply input movement
         if (_Motor.GroundingStatus.IsStableOnGround)
@@ -454,11 +473,13 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         // Apply gravity
         _PendingVelocity += new Vector3(0, -(Gravity), 0) * deltaTime;
 
-        currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.9f);
 
         // I dont know how this work but it feels ok so i am not touching it
-        _JumpForce = Vector3.Lerp(_JumpForce, (new Vector3(0, -(FallAcceleration), 0) * AirTime), Deceleration);
-        _PendingVelocity += _JumpForce;
+        if(_MovementState != MoveState.Floating)
+        {
+            _JumpForce = Vector3.Lerp(_JumpForce, (new Vector3(0, -(FallAcceleration), 0) * AirTime), Deceleration);
+            _PendingVelocity += _JumpForce;
+        }
 
         if (_PendingVelocity != Vector3.zero)
         {
@@ -466,7 +487,12 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
             _PendingVelocity = Vector3.zero;
         }
 
+        currentVelocity += _PendingImpulse;
+
         _VelocityLastFrame = currentVelocity;
+
+
+        _PendingImpulse = Vector3.Lerp(_PendingImpulse, Vector3.zero, Deceleration);
     }
     #endregion
 
@@ -485,6 +511,45 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     {
         _Motor.SetPosition(worldPosition);
         _Motor.SetRotation(faceRotation);
+    }
+
+    public void ApplyForce(Vector3 force)
+    {
+        _PendingVelocity = force;
+    }
+
+    public void ApplyImpulse(Vector3 impulse)
+    {
+        _PendingImpulse = impulse;
+    }
+
+    public void SetMoveState(MoveState newState)
+    {
+        if (_MovementState == MoveState.Floating && newState == MoveState.Falling)
+        {
+            return;
+        }
+
+        if(newState == MoveState.Floating)
+        {
+            AirTime = 0;
+            _Motor.ForceUnground();
+            _MovementState = MoveState.Floating;
+            return;
+        }
+
+        if(newState == MoveState.None)
+        {
+            if (!_Motor.GroundingStatus.IsStableOnGround)
+            {
+                _MovementState = MoveState.Falling;
+                return;
+            }
+            _MovementState = MoveState.Grounded;
+            return;
+        }
+
+        _MovementState = newState;
     }
 
     // Play book animation

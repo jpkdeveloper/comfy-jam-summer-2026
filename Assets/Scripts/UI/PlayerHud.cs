@@ -25,7 +25,6 @@ public class PlayerHud : StaticInstance<PlayerHud>
         PlayerController.OnInteractableDeselect -= OnInteractableDeselected;
     }
 
-
     private void OnInteractableSelected(IInteractionHandler target)
     {
         _InteractionText.SetText(_DefualtInteractionText);
@@ -47,7 +46,6 @@ public class PlayerHud : StaticInstance<PlayerHud>
         }
     }
 
-
     private void _OpenNote(string noteContent)
     {
         _Note.SetNoteContent(noteContent);
@@ -57,7 +55,6 @@ public class PlayerHud : StaticInstance<PlayerHud>
     {
         Instance?._OpenNote(noteContent);
     }
-
 
     private void _CloseNote()
     {
