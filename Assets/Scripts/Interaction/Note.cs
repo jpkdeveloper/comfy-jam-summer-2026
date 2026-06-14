@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NoteInteractable : MonoBehaviour, IInteractionHandler
+public class Note : MonoBehaviour, IInteractionHandler
 {
     public bool IsEnable => true;
 
