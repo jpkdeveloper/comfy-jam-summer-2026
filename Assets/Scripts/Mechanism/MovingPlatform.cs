@@ -10,7 +10,7 @@ using UnityEditor;
 
 
 [RequireComponent(typeof(PhysicsMover))]
-[RequireComponent(typeof(PlayableDirector))]
+//[RequireComponent(typeof(PlayableDirector))]
 public class MovingPlatform : MonoBehaviour, IMoverController
 {
     public enum PathMode
@@ -48,7 +48,7 @@ public class MovingPlatform : MonoBehaviour, IMoverController
     private Vector3 _PrevPosition;
     private Quaternion _PrevRotation;
 
-    private void Awake()
+    private void Start()
     {
         if (PlayOnAwake)
             StartPath();

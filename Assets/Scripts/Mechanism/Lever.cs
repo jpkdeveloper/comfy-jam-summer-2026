@@ -16,5 +16,12 @@ public class Lever : InteractiveTriggerable
     {
         IsOn = !IsOn;
         Animator.SetBool("IsOn", IsOn);
+
+        if (IsOn)
+        {
+            Activate();
+            return;
+        }
+        Deactivate();
     }
 }
