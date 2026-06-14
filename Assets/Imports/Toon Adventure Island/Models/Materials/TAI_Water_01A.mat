@@ -73,7 +73,7 @@ Material:
     - _FoamScrollSpeed: -0.022
     - _FoamSize: 152.01
     - _FoamSpeed: 0.125
-    - _FresnelIntensity: 0.505
+    - _FresnelIntensity: 0.24
     - _Opacity: 0.417
     - _OpacityDepth: 7.9
     - _QueueControl: 0
@@ -110,12 +110,12 @@ Material:
     - _YYYYFoamOpacity: -0.092
     - __dirty: 0
     m_Colors:
-    - _DeepColor: {r: 0.27735838, g: 0.9245283, b: 0.8718517, a: 1}
+    - _DeepColor: {r: 0.14153787, g: 0.7283019, b: 0.6785159, a: 1}
     - _EdgeColor: {r: 1, g: 0, b: 0, a: 1}
     - _EdgeFoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _FoamColor: {r: 0.8962264, g: 0.7051899, b: 0.49461553, a: 1}
-    - _FresnelColor: {r: 0.075008824, g: 0.7001272, b: 0.9245283, a: 1}
-    - _ShallowColor: {r: 0.27069238, g: 0.745283, b: 0.7262994, a: 1}
+    - _FresnelColor: {r: 0.4238305, g: 0.90943396, b: 0.8945901, a: 1}
+    - _ShallowColor: {r: 0.43080804, g: 0.93962264, b: 0.8955254, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

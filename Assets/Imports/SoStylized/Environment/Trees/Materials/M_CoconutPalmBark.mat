@@ -148,6 +148,7 @@ Material:
     - _GlossyReflections: 0
     - _Metallic: 0
     - _Moss: 0
+    - _MossWorldAligned: 1
     - _Moss_Emission_Map: 0
     - _Moss_Emissive_Strength: 0
     - _Moss_Multiply: 2
