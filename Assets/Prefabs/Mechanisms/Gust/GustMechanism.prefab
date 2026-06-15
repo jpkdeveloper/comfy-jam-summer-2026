@@ -156,7 +156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Fan
   _FanAnimator: {fileID: 6880835323177391260}
   _WindParticle: {fileID: 7803434801649063416}
-  _IsActive: 0
+  _IsActive: 1
   PushForce: 10
 --- !u!1 &4591201989400778999
 GameObject:

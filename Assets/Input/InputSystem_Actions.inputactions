@@ -485,8 +485,8 @@
                 },
                 {
                     "name": "",
-                    "id": "cb87005d-f9ce-47ae-bc8e-bb86ece66da8",
-                    "path": "<Mouse>/rightButton",
+                    "id": "a9463455-7dc8-4d82-9d43-08a0527764a0",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
