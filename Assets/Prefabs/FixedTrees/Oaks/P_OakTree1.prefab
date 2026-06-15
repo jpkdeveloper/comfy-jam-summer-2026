@@ -57,6 +57,14 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: 8f7e1dc3cf386fa4f9d891b7b76044db, type: 3}
+      propertyPath: m_LODs.Array.data[0].fadeTransitionWidth
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: 8f7e1dc3cf386fa4f9d891b7b76044db, type: 3}
+      propertyPath: m_LODs.Array.data[1].fadeTransitionWidth
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: 8f7e1dc3cf386fa4f9d891b7b76044db, type: 3}
       propertyPath: m_LODs.Array.data[2].fadeTransitionWidth
       value: 0.1
       objectReference: {fileID: 0}
