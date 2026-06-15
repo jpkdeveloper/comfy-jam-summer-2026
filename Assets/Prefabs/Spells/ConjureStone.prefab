@@ -2292,13 +2292,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a64586716ba5eb46a353dedeb0936bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConjureStone
-  <SpellName>k__BackingField: 
+  <SpellName>k__BackingField: Conjure Stone
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 0
   _recipe: 000000000400000004000000000000000000000000000000000000000000000000000000
   castDistance: 2
   dropDelay: 0.5
+  catalystFlags: 128
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0

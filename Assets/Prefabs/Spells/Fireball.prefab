@@ -153,9 +153,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf2121a88d6dfcd4399cf7b9b963b5bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
-  <SpellName>k__BackingField: 
+  <SpellName>k__BackingField: Fireball
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 0
   _recipe: 000000000000000000000000000000000000000000000000000000000000000000000000
   speed: 20
+  catalystFlags: 1
