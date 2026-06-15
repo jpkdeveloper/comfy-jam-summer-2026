@@ -103,6 +103,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleTexture2DLOD_8a69725c972f4b5ca4f69e9c1382d848_Texture_1_Texture2D:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_db2fa32299ac42f38d0435a90020f5ea_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: af27d632f75721640aa8499b2c88b4b5, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -205,10 +209,10 @@ Material:
     - _Keyword0: 1
     - _LOD: 0
     - _Max: 0
-    - _Max_Distance_Fade: 3
+    - _Max_Distance_Fade: 0
     - _Metallic: 0
     - _Min: 0
-    - _Min_Distance_Fade: 2
+    - _Min_Distance_Fade: 0
     - _Mode: 0
     - _ObjectDistanceForFade: 0
     - _OcclusionStrength: 1

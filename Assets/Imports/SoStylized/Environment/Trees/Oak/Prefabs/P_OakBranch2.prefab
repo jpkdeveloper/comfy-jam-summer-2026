@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4100671ea190f8241bb070e6c37933a7, type: 3}
       propertyPath: m_Name
-      value: OakBranch2
+      value: P_OakBranch2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -75,11 +75,11 @@ LODGroup:
   serializedVersion: 2
   m_LocalReferencePoint: {x: -0.12695837, y: 0.19478704, z: -0.052833915}
   m_Size: 2.2986765
-  m_FadeMode: 0
+  m_FadeMode: 1
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.011760631
+  - screenRelativeHeight: 0.1
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5845059215529325523}

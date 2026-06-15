@@ -287,6 +287,12 @@
         },
         {
             "m_Id": "fc7d24a7902147b69183ef0023be0e47"
+        },
+        {
+            "m_Id": "9b986b6d11b0435197dc843b5d3f56fd"
+        },
+        {
+            "m_Id": "6be8047b1d654fb29c6ea58036eb6d5b"
         }
     ],
     "m_GroupDatas": [
@@ -1057,6 +1063,12 @@
             },
             {
                 "m_Id": "dc4a6cd221cf480791314cdd7af54347"
+            },
+            {
+                "m_Id": "9b986b6d11b0435197dc843b5d3f56fd"
+            },
+            {
+                "m_Id": "6be8047b1d654fb29c6ea58036eb6d5b"
             }
         ]
     },
@@ -3204,8 +3216,8 @@
     "m_ObjectId": "47cac47e4a5d412096709c728fb596c9",
     "m_Title": "Moss Alpha",
     "m_Position": {
-        "x": -4039.199951171875,
-        "y": -682.39990234375
+        "x": -4039.0,
+        "y": -681.0
     }
 }
 
@@ -3243,6 +3255,22 @@
     "m_Property": {
         "m_Id": "165f416c4315445694a80ff81478eab7"
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "49f362d69886484e85abd0b5ac67e13e",
+    "m_Id": 0,
+    "m_DisplayName": "Alpha",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Alpha",
+    "m_StageCapability": 2,
+    "m_Value": 1.0,
+    "m_DefaultValue": 1.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -4165,10 +4193,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 140.99993896484376,
-            "y": 460.00006103515627,
-            "width": 154.00006103515626,
-            "height": 33.999969482421878
+            "x": -4.999998569488525,
+            "y": 327.0,
+            "width": 154.00003051757813,
+            "height": 34.0
         }
     },
     "m_Slots": [
@@ -4244,6 +4272,40 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+    "m_ObjectId": "6be8047b1d654fb29c6ea58036eb6d5b",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "SurfaceDescription.AlphaClipThreshold",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "962fdb5f1fc64a829c5e044090721f95"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SerializedDescriptor": "SurfaceDescription.AlphaClipThreshold"
 }
 
 {
@@ -4710,14 +4772,14 @@
     "m_ZWriteControl": 0,
     "m_AlphaMode": 0,
     "m_RenderFace": 2,
-    "m_AlphaClip": false,
+    "m_AlphaClip": true,
     "m_CastShadows": true,
     "m_ReceiveShadows": true,
     "m_DisableTint": false,
     "m_Sort3DAs2DCompatible": false,
     "m_AdditionalMotionVectorMode": 0,
     "m_AlembicMotionVectors": false,
-    "m_SupportsLODCrossFade": false,
+    "m_SupportsLODCrossFade": true,
     "m_CustomEditorGUI": "",
     "m_SupportVFX": false
 }
@@ -5096,6 +5158,22 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "962fdb5f1fc64a829c5e044090721f95",
+    "m_Id": 0,
+    "m_DisplayName": "Alpha Clip Threshold",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "AlphaClipThreshold",
+    "m_StageCapability": 2,
+    "m_Value": 0.5,
+    "m_DefaultValue": 0.5,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "989286c6bb5e45f296bf98846f5badc8",
     "m_Id": 0,
@@ -5133,6 +5211,40 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+    "m_ObjectId": "9b986b6d11b0435197dc843b5d3f56fd",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "SurfaceDescription.Alpha",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "49f362d69886484e85abd0b5ac67e13e"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SerializedDescriptor": "SurfaceDescription.Alpha"
 }
 
 {
@@ -5839,8 +5951,8 @@
     "m_ObjectId": "ad8761cf54274c8295d4076496ed08b9",
     "m_Title": "Bark Texture",
     "m_Position": {
-        "x": -2235.199951171875,
-        "y": 7.2000732421875
+        "x": -2235.0,
+        "y": 9.0
     }
 }
 
@@ -7759,8 +7871,8 @@
     "m_ObjectId": "f654e41658464a6abaee7c86fda637eb",
     "m_Title": "Moss Color",
     "m_Position": {
-        "x": -3515.199951171875,
-        "y": -171.9998779296875
+        "x": -3515.0,
+        "y": -170.0
     }
 }
 

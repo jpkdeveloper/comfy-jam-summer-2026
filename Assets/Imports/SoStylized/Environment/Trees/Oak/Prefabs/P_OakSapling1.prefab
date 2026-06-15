@@ -50,7 +50,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e082c9dcb0de53d40907395595e4466f, type: 3}
       propertyPath: m_Name
-      value: SM_OakSapling1
+      value: P_OakSapling1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: e082c9dcb0de53d40907395595e4466f, type: 3}
+      propertyPath: m_FadeMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: e082c9dcb0de53d40907395595e4466f, type: 3}
+      propertyPath: m_LODs.Array.data[0].screenRelativeHeight
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

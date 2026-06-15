@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3151a6acef2251e4083a0fdfeec5cbf0, type: 3}
       propertyPath: m_Name
-      value: OakStump1
+      value: P_OakStump1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -78,11 +78,11 @@ LODGroup:
   serializedVersion: 2
   m_LocalReferencePoint: {x: 0.040406704, y: 1.0270753, z: -0.09539032}
   m_Size: 3.3568363
-  m_FadeMode: 0
+  m_FadeMode: 1
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.010937586
+  - screenRelativeHeight: 0.1
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4353917554403762276}

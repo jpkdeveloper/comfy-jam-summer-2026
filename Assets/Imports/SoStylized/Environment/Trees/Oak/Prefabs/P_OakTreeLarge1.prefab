@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_OakTreeLarge1
       objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: 6ba2a774c8c4d554cacc7b188fac23f4, type: 3}
+      propertyPath: m_FadeMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: 6ba2a774c8c4d554cacc7b188fac23f4, type: 3}
+      propertyPath: m_LODs.Array.data[0].screenRelativeHeight
+      value: 0.1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

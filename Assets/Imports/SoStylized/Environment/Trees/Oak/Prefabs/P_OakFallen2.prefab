@@ -143,7 +143,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9dcd4c9277872524eb0f009868f0f2d7, type: 3}
       propertyPath: m_Name
-      value: OakFallen2
+      value: P_OakFallen2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -176,11 +176,11 @@ LODGroup:
   serializedVersion: 2
   m_LocalReferencePoint: {x: -0.049823463, y: 0.6996609, z: 0.22924423}
   m_Size: 7.096468
-  m_FadeMode: 0
+  m_FadeMode: 1
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.007919753
+  - screenRelativeHeight: 0.1
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5708983107335814762}
