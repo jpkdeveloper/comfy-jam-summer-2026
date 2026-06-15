@@ -156,27 +156,15 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-
-        //_Setting = Setting.Instance;
-        //_Hud = PlayerHud.Instance;
-        //if (_Hud == null)
-        //{
-        //    Debug.LogError("Error: Player Controller: No hud forund");
-        //    return;
-        //}
-
-        //PlayerHud.OnGamePause += OnPauseGame;
-        //PlayerHud.OnGameUnpause += OnUnpauseGame;
         BindInput();
         _playerResource.OnDeath += UnbindInput;
+        IsCrafting = false;
     }
 
     private void OnDestroy()
     {
         _playerResource.OnDeath -= UnbindInput;
         UnbindInput();
-        //PlayerHud.OnGamePause -= OnPauseGame;
-        //PlayerHud.OnGameUnpause -= OnUnpauseGame;
     }
 
     // Update is called once per frame
