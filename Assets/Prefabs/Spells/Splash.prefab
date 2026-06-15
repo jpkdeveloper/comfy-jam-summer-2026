@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8198208a7e754454abc8a985a37ebac0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Splash
-  <SpellName>k__BackingField: 
+  <SpellName>k__BackingField: Splash
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 1

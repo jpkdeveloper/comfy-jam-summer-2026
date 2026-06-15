@@ -45,13 +45,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29410b4c2b876a04d9b2127515692161, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kindle
-  <SpellName>k__BackingField: 
+  <SpellName>k__BackingField: Kindle
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 1
   _recipe: 000000000100000000000000000000000000000000000000000000000000000000000000
   range: 0.5
   radius: 2
+  catalystFlags: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
