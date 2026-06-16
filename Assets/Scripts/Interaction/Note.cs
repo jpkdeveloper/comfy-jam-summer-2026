@@ -12,26 +12,27 @@ public class Note : MonoBehaviour, IInteractionHandler
 
     public void OnInteract(IPlayer interactor)
     {
-        //PlayerHud.OpenNote(NoteContent);
-       // PlayerHud.SetInteractionText(" ");
-        //IsReading = true;
+
     }
 
     public void OnSelect()
     {
         PlayerHud.OpenNote(NoteContent);
-        //PlayerHud.SetInteractionText(" ");
+        if(PlayerController.Instance)
+            PlayerController.Instance.IsReading = true;
+
+
     }
 
     public void OnDeselect()
     {
         PlayerHud.CloseNote();
-        //IsReading = false;
+        if (PlayerController.Instance)
+            PlayerController.Instance.IsReading = false;
     }
 
     public string GetInteractionOverrideText()
     {
         return " ";
-        //return "Press E To Read";
     }
 }

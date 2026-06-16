@@ -12,7 +12,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(EntityHealth))]
 [RequireComponent(typeof(PlayerCaster))]
 [RequireComponent(typeof(PlayerCollectables))]
-public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
+public class PlayerController : StaticInstance<PlayerController> , ICharacterController, IPlayer
 {
     public enum MoveState
     {
@@ -85,7 +85,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         get { return _IsCrafting; }
         set 
         {
-            if (IsReading)
+            if (IsReading && !_IsCrafting)
                 return;
 
             _IsCrafting = value;
@@ -111,6 +111,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
         }
     }
 
+
     private bool _IsReading = false;
     public bool IsReading
     {
@@ -132,8 +133,10 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     [SerializeField]
     private IInteractionHandler _SelectedInteractable;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (!TryGetComponent<PlayerInput>(out _InputComponent))
         {
             Debug.LogError("Error: Player Controller: No input component forund");
