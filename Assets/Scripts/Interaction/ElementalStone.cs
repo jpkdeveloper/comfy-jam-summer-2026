@@ -8,7 +8,7 @@ public class ElementalStone : MonoBehaviour, IInteractionHandler
 
     public void OnInteract(IPlayer interactor)
     {
-        interactor.SpellBook.UnlockElement(element);
+        interactor.Collectables.UnlockElement(element);
         Destroy(gameObject);
     }
 

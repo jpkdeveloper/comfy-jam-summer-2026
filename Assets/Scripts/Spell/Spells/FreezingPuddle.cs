@@ -14,9 +14,4 @@ public class FreezingPuddle : MonoBehaviour
             Destroy(gameObject);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.TryGetComponent<IEntity>(out var entity))
-            entity.StatusEffectsHandler.Add(new Freeze(entity));
-    }
 }

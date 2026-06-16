@@ -9,8 +9,9 @@ using UnityEngine.InputSystem;
 // This handle both the input and movement
 // It would be a good idea to make them 2 different classes
 // But it's just easier to cramp them into one class
-[RequireComponent(typeof(PlayerResources))]
+[RequireComponent(typeof(EntityHealth))]
 [RequireComponent(typeof(PlayerCaster))]
+[RequireComponent(typeof(PlayerCollectables))]
 public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 {
     public enum MoveState
@@ -30,8 +31,9 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 
     public Transform Transform => transform;
     public StatusEffectHandler StatusEffectsHandler => StatusManager;
-    public PlayerResources Resource => _playerResource;
+    public EntityHealth Resource => _playerHealth;
     public SpellBook SpellBook => _playerCaster.SpellBook;
+    public PlayerCollectables Collectables { get; private set; }
 
     private PlayerInput _InputComponent;
     private KinematicCharacterMotor _Motor;
@@ -39,7 +41,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 
     public StatusEffectHandler StatusManager;
     private PlayerCaster _playerCaster;
-    private PlayerResources _playerResource;
+    private EntityHealth _playerHealth;
 
     public Transform BookPosition1;
     public Transform BookPosition2;
@@ -47,7 +49,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
 
     [Header("Movement")]
     [SerializeField] private float _baseMoveSpeed = 200.0f;
-    public float Defense { get => _playerResource.Defense; set => _playerResource.Defense = value; }
+    public float Defense { get => _playerHealth.Defense; set => _playerHealth.Defense = value; }
     public float Deceleration = 0.5f;
 
     public float JumpForce = 30.0f;
@@ -74,7 +76,7 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     //private float _LastCameraTilt;
 
     [Header("Flag")]
-    public bool IsDead => _playerResource.IsDead;
+    public bool IsDead => _playerHealth.IsDead;
 
     [SerializeField]
     private bool _IsCrafting = false;
@@ -144,8 +146,10 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
             return;
         }
         _Motor.CharacterController = this;
-        _playerResource = GetComponent<PlayerResources>();
+        _playerHealth = GetComponent<EntityHealth>();
         _playerCaster = GetComponent<PlayerCaster>();
+        Collectables = GetComponent<PlayerCollectables>();
+
 
         float sensitivity = OptionsManager.Instance.Sensitivity;
         _MouseSensitivity = new Vector2(sensitivity, sensitivity);
@@ -157,13 +161,13 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     private void Start()
     {
         BindInput();
-        _playerResource.OnDeath += UnbindInput;
+        _playerHealth.OnDeath += UnbindInput;
         IsCrafting = false;
     }
 
     private void OnDestroy()
     {
-        _playerResource.OnDeath -= UnbindInput;
+        _playerHealth.OnDeath -= UnbindInput;
         UnbindInput();
     }
 
@@ -486,10 +490,10 @@ public class PlayerController : MonoBehaviour, ICharacterController, IPlayer
     #endregion
 
 
-    public void ApplyHeal(float amount) => _playerResource.ApplyHeal(amount);
+    public void ApplyHeal(float amount) => _playerHealth.ApplyHeal(amount);
 
     public void ApplyDamage(float damage, Vector3 knockbackDir)
-        => _playerResource.ApplyDamage(damage, knockbackDir);
+        => _playerHealth.ApplyDamage(damage, knockbackDir);
 
     public void Teleport(Vector3 worldPosition)
     {

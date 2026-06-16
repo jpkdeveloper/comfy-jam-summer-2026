@@ -6,6 +6,7 @@ public abstract class Spell : MonoBehaviour
     [field: SerializeField] [TextArea] public string Description { get; private set; }
     [field: SerializeField] public Sprite Icon { get; private set; }
     [field: SerializeField] public float Duration { get; private set; }
+    [field: SerializeField] public float ManaCost { get; private set; }
     [SerializeField][HideInInspector] private Element[] _recipe = new Element[SpellGrid.Size];
 
     private float _elapsed;

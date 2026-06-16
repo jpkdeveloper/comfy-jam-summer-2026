@@ -1,6 +1,7 @@
-public interface IPlayer : IEntity<PlayerResources>
+public interface IPlayer : IEntity<EntityHealth>
 {
     public SpellBook SpellBook { get; }
+    public PlayerCollectables Collectables { get; }
 
     public void ApplyForce(UnityEngine.Vector3 force);
 

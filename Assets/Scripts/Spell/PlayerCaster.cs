@@ -11,14 +11,43 @@ public class PlayerCaster : Caster
 {
     [SerializeField] private Animator castingHand;
     [field: SerializeField] public SpellBook SpellBook { get; private set; }
+    [field: SerializeField] public SpellGrid SpellGrid { get; private set; }
+    [SerializeField] private float castCooldown = 0.5f;
 
+    [Header("Mana")]
+    public float MaxMana = 100f;
+    public float Mana { get; private set; }
+    [SerializeField] private float manaRegen = 2.5f;
+
+    private float _cooldownTimer;
     private static readonly int CastHash = Animator.StringToHash("Cast");
+
+    private void Awake() => Mana = MaxMana;
+
+    private void Update()
+    {
+        if (_cooldownTimer > 0f)
+            _cooldownTimer -= Time.deltaTime;
+
+        if (Mana < MaxMana)
+            Mana = Mathf.Min(Mana + manaRegen * Time.deltaTime, MaxMana);
+    }
+
+    public bool UseMana(float amount)
+    {
+        if (Mana < amount) return false;
+        Mana -= amount;
+        return true;
+    }
 
     public override void TryCast()
     {
-        castingHand.SetTrigger(CastHash);
-        if (!SpellBook.SpellGrid.TryResolve(out var spell)) return;
+        if (_cooldownTimer > 0f) return;
+        if (!SpellGrid.TryResolve(out var spell)) return;
+        if (!UseMana(spell.ManaCost)) return;
 
+        _cooldownTimer = castCooldown;
+        castingHand.SetTrigger(CastHash);
         Spell instance = Instantiate(spell, castOrigin.position, castOrigin.rotation);
         instance.Init(gameObject);
     }

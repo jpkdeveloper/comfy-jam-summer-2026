@@ -2296,6 +2296,7 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 0
+  <ManaCost>k__BackingField: 30
   _recipe: 000000000400000004000000000000000000000000000000000000000000000000000000
   castDistance: 2
   dropDelay: 0.5

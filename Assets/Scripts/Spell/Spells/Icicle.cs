@@ -23,8 +23,6 @@ public class Icicle : Spell
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.StatusEffectsHandler.Add(new Freeze(entity));
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
             triggerable.TryTrigger(catalystFlags);

@@ -6,7 +6,7 @@ public class Token : MonoBehaviour, IInteractionHandler
 
     public void OnInteract(IPlayer interactor)
     {
-        interactor.Resource.AddToken();
+        interactor.Collectables.AddToken();
         Destroy(gameObject);
     }
 

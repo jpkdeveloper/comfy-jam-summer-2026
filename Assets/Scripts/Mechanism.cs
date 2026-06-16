@@ -1,9 +1,13 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Animator))]
 public class Mechanism : MonoBehaviour
 {
     [field: SerializeField] public bool IsActive { get; private set; }
+
+    [SerializeField] private UnityEvent onActivate;
+    [SerializeField] private UnityEvent onDeactivate;
 
     private Animator _animator;
     private static readonly int ActiveHash = Animator.StringToHash("Activate");
@@ -11,7 +15,7 @@ public class Mechanism : MonoBehaviour
     private void Awake()
     {
         _animator = GetComponent<Animator>();
-        _animator.SetBool(ActiveHash, IsActive);
+        SetState(IsActive);
     }
 
     public void Activate()   => SetState(true);
@@ -20,6 +24,9 @@ public class Mechanism : MonoBehaviour
     private void SetState(bool active)
     {
         IsActive = active;
-        _animator.SetBool(ActiveHash, active);
+        if (_animator.runtimeAnimatorController != null)
+            _animator.SetBool(ActiveHash, active);
+        if (active) onActivate.Invoke();
+        else        onDeactivate.Invoke();
     }
 }

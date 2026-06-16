@@ -10,7 +10,7 @@ public interface IEntity
     public void ApplyHeal(float amount);
 }
 
-public interface IEntity<TResource> : IEntity where TResource : EntityResources
+public interface IEntity<TResource> : IEntity where TResource : EntityHealth
 {
     public TResource Resource { get; }
 }

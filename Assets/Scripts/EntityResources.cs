@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class EntityResources : MonoBehaviour
+public class EntityHealth : MonoBehaviour
 {
     [Header("Attributes")]
     public int MaxHealth = 10;

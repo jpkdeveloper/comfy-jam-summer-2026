@@ -15,7 +15,6 @@ public class SpellGridUI : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private SpellGrid spellGrid;
-    [SerializeField] private SpellBook spellBook;
     [SerializeField] private Button[] cells = new Button[SpellGrid.width * SpellGrid.height];
     [SerializeField] private TMP_Text elementLabel;
     [SerializeField] private TMP_Text spellNameLabel;
@@ -47,15 +46,32 @@ public class SpellGridUI : MonoBehaviour
     [SerializeField] private Sprite fireSprite;
 
     private Element _selected = Element.None;
+    private Element _unlockedElements;
 
+    private void OnEnable()
+    {
+        PlayerCollectables.OnElementUnlocked += OnElementUnlocked;
+        if (PlayerCollectables.Instance != null)
+            OnElementUnlocked(PlayerCollectables.Instance.UnlockedElements);
+    }
     private void OnDisable()
     {
+        PlayerCollectables.OnElementUnlocked -= OnElementUnlocked;
         if (spellNameLabel != null)
             spellNameLabel.text = "????";
     }
 
+    private void OnElementUnlocked(Element element)
+    {
+        _unlockedElements |= element;
+        RefreshElementVisibility();
+    }
+
     private void Start()
     {
+        if (PlayerCollectables.Instance != null)
+            OnElementUnlocked(PlayerCollectables.Instance.UnlockedElements);
+
         if (clearButton != null)   clearButton.onClick.AddListener(ClearGrid);
         if (waterButton != null)   waterButton.onClick.AddListener(SelectWater);
         if (earthButton != null)   earthButton.onClick.AddListener(SelectEarth);
@@ -115,7 +131,7 @@ public class SpellGridUI : MonoBehaviour
 
     public void SelectElement(Element element)
     {
-        if (element != Element.None && spellBook != null && !spellBook.HasElement(element))
+        if (element != Element.None && (_unlockedElements & element) == Element.None)
             return;
 
         _selected = element;
@@ -156,7 +172,7 @@ public class SpellGridUI : MonoBehaviour
 
     private void SetElementVisible(Button btn, TMP_Text keyLabel, Element element)
     {
-        bool unlocked = spellBook != null && spellBook.HasElement(element);
+        bool unlocked = (_unlockedElements & element) != Element.None;
         if (btn != null)       btn.gameObject.SetActive(unlocked);
         if (keyLabel != null)  keyLabel.gameObject.SetActive(unlocked);
     }

@@ -11,6 +11,8 @@ public class StatusEffectHandler : MonoBehaviour
 
     public void Add(StatusEffect effect)
     {
+        if (effect.ShouldCancel(this)) return;
+
         foreach (var active in _active)
         {
             if (active.Type != effect.Type) continue;
