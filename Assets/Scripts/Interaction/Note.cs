@@ -20,8 +20,6 @@ public class Note : MonoBehaviour, IInteractionHandler
         PlayerHud.OpenNote(NoteContent);
         if(PlayerController.Instance)
             PlayerController.Instance.IsReading = true;
-
-
     }
 
     public void OnDeselect()
