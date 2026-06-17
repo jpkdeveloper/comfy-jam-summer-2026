@@ -7,7 +7,7 @@ public class MainMenuScene : MonoBehaviour
 
     private void Awake()
     {
-        AudioManager.Instance.PrepareMainMenu();
+        AudioManager.Instance?.PrepareMainMenu();
     }
 
     private void Start()
@@ -16,7 +16,7 @@ public class MainMenuScene : MonoBehaviour
         optionsPanel.gameObject.SetActive(false);
     }
 
-    public void OnStart() => GameManager.Instance.GoToIntro();
+    public void OnStart() => GameManager.Instance?.GoToIntro();
 
     public void OnOptions()
     {

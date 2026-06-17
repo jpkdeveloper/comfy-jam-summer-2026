@@ -117,8 +117,8 @@ public class SpellGridUI : MonoBehaviour
     {
         var kb = Keyboard.current;
 
-        if (kb.tabKey.wasPressedThisFrame)
-            gameObject.SetActive(!gameObject.activeSelf);
+        //if (kb.tabKey.wasPressedThisFrame)
+        //    gameObject.SetActive(!gameObject.activeSelf);
 
         foreach (var hotkey in hotkeys)
             if (kb[hotkey.key].wasPressedThisFrame)

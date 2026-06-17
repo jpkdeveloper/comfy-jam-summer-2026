@@ -9,10 +9,12 @@ public class OptionsPanel : MonoBehaviour
     private void OnEnable()
     {
         volumeSlider.value = PlayerPrefs.GetFloat("volume", 1f);
-        sensitivitySlider.value = OptionsManager.Instance.Sensitivity;
+
+        if(OptionsManager.Instance)
+            sensitivitySlider.value = OptionsManager.Instance.Sensitivity;
     }
 
-    public void OnVolumeChanged(float value) => OptionsManager.Instance.SetVolume(value);
+    public void OnVolumeChanged(float value) => OptionsManager.Instance?.SetVolume(value);
 
-    public void OnSensitivityChanged(float value) => OptionsManager.Instance.SetSensitivity(value);
+    public void OnSensitivityChanged(float value) => OptionsManager.Instance?.SetSensitivity(value);
 }
