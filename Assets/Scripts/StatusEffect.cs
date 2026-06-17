@@ -96,7 +96,11 @@ public class Burn : StatusEffect
     private const float DamageInterval = 2.5f;
     private const int DamagePerTick = 1;
     private const int NumTicks = 4;
+    private const float IgniteRadius = 3f;
+    private const float IgniteInterval = 0.1f;
+    private static readonly Collider[] OverlapBuffer = new Collider[16];
     private float _damageElapsed;
+    private float _igniteElapsed;
 
     public Burn(IEntity entity) : base(entity) { }
 
@@ -115,17 +119,36 @@ public class Burn : StatusEffect
     {
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Drench);
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Regeneration);
+        if (entity.Transform.TryGetComponent<TriggerSource>(out var src))
+            src.flags |= TriggerFlags.Burn;
     }
 
     protected override void OnTick(float dt)
     {
         _damageElapsed += dt;
-        if (_damageElapsed < DamageInterval) return;
-        _damageElapsed -= DamageInterval;
-        entity.ApplyDamage(DamagePerTick, Vector3.zero);
+        if (_damageElapsed >= DamageInterval)
+        {
+            _damageElapsed -= DamageInterval;
+            entity.ApplyDamage(DamagePerTick, Vector3.zero);
+        }
+
+        _igniteElapsed += dt;
+        if (_igniteElapsed < IgniteInterval) return;
+        _igniteElapsed -= IgniteInterval;
+
+        int count = Physics.OverlapSphereNonAlloc(entity.Transform.position, IgniteRadius, OverlapBuffer);
+        for (int i = 0; i < count; i++)
+        {
+            if (OverlapBuffer[i].TryGetComponent<Triggerable>(out var triggerable))
+                triggerable.TryTrigger(TriggerFlags.Burn);
+        }
     }
 
-    protected override void OnRemove() { }
+    protected override void OnRemove()
+    {
+        if (entity.Transform.TryGetComponent<TriggerSource>(out var src))
+            src.flags &= ~TriggerFlags.Burn;
+    }
 }
 
 public class Drench : StatusEffect

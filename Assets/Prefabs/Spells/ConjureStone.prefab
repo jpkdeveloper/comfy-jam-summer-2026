@@ -2085,6 +2085,7 @@ GameObject:
   - component: {fileID: 2290522413875052061}
   - component: {fileID: 1371760789814477905}
   - component: {fileID: 7764189462159675925}
+  - component: {fileID: 1471651684449907066}
   m_Layer: 0
   m_Name: ConjureStone
   m_TagString: Untagged
@@ -2295,7 +2296,7 @@ MonoBehaviour:
   <SpellName>k__BackingField: Conjure Stone
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
-  <Duration>k__BackingField: 0
+  <Duration>k__BackingField: 30
   <ManaCost>k__BackingField: 30
   _recipe: 000000000400000004000000000000000000000000000000000000000000000000000000
   castDistance: 2
@@ -2304,6 +2305,19 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
+--- !u!114 &1471651684449907066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5330679039964666409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f40e74536218e34d80ec38dc7f156f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerSource
+  flags: 128
 --- !u!1 &5362412377008086949
 GameObject:
   m_ObjectHideFlags: 0

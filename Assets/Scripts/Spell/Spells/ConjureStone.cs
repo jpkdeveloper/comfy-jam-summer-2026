@@ -35,10 +35,4 @@ public class ConjureStone : Spell
         yield return new WaitForSeconds(dropDelay);
         rb.isKinematic = false;
     }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(catalystFlags);
-    }
 }

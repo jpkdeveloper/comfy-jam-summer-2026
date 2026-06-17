@@ -16,6 +16,7 @@ public class Fireball : Spell
 
     private Rigidbody _rb;
     private Vector3 _direction;
+    private GameObject _source;
 
     private void Awake()
     {
@@ -24,6 +25,7 @@ public class Fireball : Spell
 
     public override void Init(GameObject source)
     {
+        _source = source;
         _direction = transform.forward;
         _rb.position += _direction * forwardOffset;
     }
@@ -35,8 +37,13 @@ public class Fireball : Spell
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.gameObject == _source || other.transform.IsChildOf(_source.transform)) return;
+
         if (other.TryGetComponent<IEntity>(out var entity))
+        {   
+            Debug.Log("CHEK");
             hit.Apply(entity, _direction);
+        }
 
         if (trailParticles != null)
         {

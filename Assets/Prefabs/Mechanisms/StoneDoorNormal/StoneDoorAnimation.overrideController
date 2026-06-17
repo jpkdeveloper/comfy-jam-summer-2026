@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: StoneDoorAnimation
+  m_Controller: {fileID: 9100000, guid: cfb30573db0361c468127d1c2b02428c, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 0ec344dbcc4920649992101305dc698c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: da9cc8c9986ac6941a644e671a3aeba3, type: 2}

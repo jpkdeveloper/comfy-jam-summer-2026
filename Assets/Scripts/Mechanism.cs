@@ -18,13 +18,19 @@ public class Mechanism : MonoBehaviour
         SetState(IsActive);
     }
 
+    private void OnValidate()
+    {
+        if (!Application.isPlaying) return;
+        SetState(IsActive);
+    }
+
     public void Activate()   => SetState(true);
     public void Deactivate() => SetState(false);
 
     private void SetState(bool active)
     {
         IsActive = active;
-        if (_animator.runtimeAnimatorController != null)
+        if (_animator != null && _animator.runtimeAnimatorController != null)
             _animator.SetBool(ActiveHash, active);
         if (active) onActivate.Invoke();
         else        onDeactivate.Invoke();

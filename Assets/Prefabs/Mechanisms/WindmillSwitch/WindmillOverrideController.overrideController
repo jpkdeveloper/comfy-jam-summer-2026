@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WindmillOverrideController
+  m_Controller: {fileID: 9100000, guid: 43dcdbd5ab042454d96ed062f271c2db, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 973ecd8c8750d784e891cd2cb2a10cd4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ff59f393f0f1dde4aa6e99692439155e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0d1ed16f62ce16647902a04770acf39d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2e2dea41fdb44e34cb745d76c0ffe43e, type: 2}
