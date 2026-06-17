@@ -2298,13 +2298,13 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 30
   <ManaCost>k__BackingField: 30
-  _recipe: 000000000400000004000000000000000000000000000000000000000000000000000000
+  _recipe: 000000000400000000000000000000000000000000000000000000000000000000000000
   castDistance: 2
   dropDelay: 0.5
   catalystFlags: 128
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 16777729
 --- !u!114 &1471651684449907066
 MonoBehaviour:
   m_ObjectHideFlags: 0
