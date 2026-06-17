@@ -41,7 +41,6 @@ public class Fireball : Spell
 
         if (other.TryGetComponent<IEntity>(out var entity))
         {   
-            Debug.Log("CHEK");
             hit.Apply(entity, _direction);
         }
 

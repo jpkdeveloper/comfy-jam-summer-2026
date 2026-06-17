@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class JumpPad : MonoBehaviour
 {
-    float Impulse = 40.0f;
+    public float Impulse = 40.0f;
+    public bool DestroyOnUse = false;
 
     [SerializeField]
     private bool _IsActive = false;
@@ -23,6 +24,9 @@ public class JumpPad : MonoBehaviour
 
         collision.gameObject.TryGetComponent<IPlayer>(out var player);
         player?.ApplyImpulse(transform.up * Impulse);
+
+        if(DestroyOnUse)
+        Destroy(gameObject);
 
 
     }

@@ -4,14 +4,16 @@ using UnityEngine;
 [RequireComponent(typeof(CanvasGroup))]
 public class ScreenTransition : Singleton<ScreenTransition>
 {
+    [SerializeField] private bool startDimmed = true;
+
     private CanvasGroup _canvasGroup;
 
     protected override void Awake()
     {
         base.Awake();
         _canvasGroup = GetComponent<CanvasGroup>();
-        _canvasGroup.alpha = 1f;
-        _canvasGroup.blocksRaycasts = true;
+        _canvasGroup.alpha = startDimmed ? 1f : 0f;
+        _canvasGroup.blocksRaycasts = startDimmed;
     }
 
     public IEnumerator TransitionOut(float duration)

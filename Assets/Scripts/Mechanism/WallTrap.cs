@@ -11,9 +11,14 @@ public class WallTrap : MonoBehaviour
 
     private Coroutine _routine;
 
-    private void Awake()
+    private void OnEnable()
     {
         if (isActive) StartTrap();
+    }
+
+    private void OnDisable()
+    {
+        StopTrap();
     }
 
     private void OnValidate()
@@ -25,6 +30,7 @@ public class WallTrap : MonoBehaviour
 
     public void StartTrap()
     {
+        if (!gameObject.activeInHierarchy) return;
         if (_routine != null) StopCoroutine(_routine);
         _routine = StartCoroutine(Run());
     }

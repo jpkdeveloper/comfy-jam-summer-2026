@@ -22,7 +22,6 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         Floating
     }
 
-    // Gets call when the player die
     public static UnityAction OnPlayerDeath;
 
     public static UnityAction<IInteractionHandler> OnInteract;
@@ -161,16 +160,48 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static event Action OnPlayerDied;
+
     private void Start()
     {
         BindInput();
-        _playerHealth.OnDeath += UnbindInput;
+        _playerHealth.OnDeath += HandleDeath;
+        LevelManager.OnRespawn += HandleRespawn;
         IsCrafting = false;
+    }
+
+    [Header("Death")]
+    [SerializeField] private float _deathFadeDuration = 1f;
+    [SerializeField] private float _deathPauseDuration = 1f;
+    [SerializeField] private float _respawnFadeDuration = 1f;
+
+    private void HandleDeath()
+    {
+        UnbindInput();
+        _MovementVector = Vector3.zero;
+        _PendingVelocity = Vector3.zero;
+        _PendingImpulse = Vector3.zero;
+        _JumpForce     = Vector3.zero;
+        StartCoroutine(DeathSequence());
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        yield return StartCoroutine(ScreenTransition.Instance.TransitionOut(_deathFadeDuration));
+        yield return new WaitForSeconds(_deathPauseDuration);
+        OnPlayerDied?.Invoke();
+    }
+
+    private void HandleRespawn()
+    {
+        BindInput();
+        StartCoroutine(ScreenTransition.Instance.TransitionIn(_respawnFadeDuration));
     }
 
     private void OnDestroy()
     {
-        _playerHealth.OnDeath -= UnbindInput;
+        _playerHealth.OnDeath -= HandleDeath;
+        LevelManager.OnRespawn -= HandleRespawn;
         UnbindInput();
     }
 

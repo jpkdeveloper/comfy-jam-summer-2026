@@ -42,12 +42,12 @@ public abstract class StatusEffect
         OnApply();
     }
 
-    public void Remove()
+    public void Remove(bool instant = false)
     {
         OnRemove();
         if (particles == null) return;
         particles.Stop();
-        UnityEngine.Object.Destroy(particles.gameObject, 1f);
+        UnityEngine.Object.Destroy(particles.gameObject, instant ? 0f : 1f);
     }
 
     protected virtual void OnApply() { }
@@ -96,7 +96,7 @@ public class Burn : StatusEffect
     private const float DamageInterval = 2.5f;
     private const int DamagePerTick = 1;
     private const int NumTicks = 4;
-    private const float IgniteRadius = 3f;
+    private const float IgniteRadius = 2.5f;
     private const float IgniteInterval = 0.1f;
     private static readonly Collider[] OverlapBuffer = new Collider[16];
     private float _damageElapsed;
@@ -153,6 +153,11 @@ public class Burn : StatusEffect
 
 public class Drench : StatusEffect
 {
+    private const float DouseRadius = 2.5f;
+    private const float DouseInterval = 0.1f;
+    private static readonly Collider[] OverlapBuffer = new Collider[16];
+    private float _douseElapsed;
+
     public Drench(IEntity entity) : base(entity) { }
 
     public override StatusEffectTypes Type => StatusEffectTypes.Drench;
@@ -162,9 +167,29 @@ public class Drench : StatusEffect
     protected override void OnApply()
     {
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Burn);
+        if (entity.Transform.TryGetComponent<TriggerSource>(out var src))
+            src.flags |= TriggerFlags.Drench;
     }
 
-    protected override void OnRemove() { }
+    protected override void OnTick(float dt)
+    {
+        _douseElapsed += dt;
+        if (_douseElapsed < DouseInterval) return;
+        _douseElapsed -= DouseInterval;
+
+        int count = Physics.OverlapSphereNonAlloc(entity.Transform.position, DouseRadius, OverlapBuffer);
+        for (int i = 0; i < count; i++)
+        {
+            if (OverlapBuffer[i].TryGetComponent<Triggerable>(out var triggerable))
+                triggerable.TryTrigger(TriggerFlags.Douse);
+        }
+    }
+
+    protected override void OnRemove()
+    {
+        if (entity.Transform.TryGetComponent<TriggerSource>(out var src))
+            src.flags &= ~TriggerFlags.Drench;
+    }
 }
 
 public class Poison : StatusEffect

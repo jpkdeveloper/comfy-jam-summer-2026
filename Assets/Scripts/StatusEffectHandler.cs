@@ -36,6 +36,16 @@ public class StatusEffectHandler : MonoBehaviour
         RebuildFlags();
     }
 
+    public void Clear()
+    {
+        for (int i = _active.Count - 1; i >= 0; i--)
+            _active[i].Remove(instant: true);
+        _active.Clear();
+        _speedMultipliers.Clear();
+        RebuildFlags();
+        RebuildSpeedMultiplier();
+    }
+
     public bool Has(StatusEffectTypes type) => (ActiveFlags & type) != 0;
 
     public void AddSpeedMultiplier(float multiplier)

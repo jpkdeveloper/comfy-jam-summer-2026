@@ -14,7 +14,9 @@ public class Routine : MonoBehaviour
 
     private Coroutine _routine;
 
-    private void Awake() { if (isActive) StartRoutine(); }
+    private void OnEnable() { if (isActive) StartRoutine(); }
+
+    private void OnDisable() { StopRoutine(); }
 
     private void OnValidate()
     {
@@ -25,6 +27,7 @@ public class Routine : MonoBehaviour
 
     public void StartRoutine()
     {
+        if (!gameObject.activeInHierarchy) return;
         if (_routine != null) StopCoroutine(_routine);
         _routine = StartCoroutine(Run());
     }

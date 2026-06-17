@@ -25,10 +25,16 @@ public class EntityHealth : MonoBehaviour
 
     public virtual void ApplyDamage(float damage, Vector3 knockbackDir)
     {
-        if (!_canTakeDamage) return;
+        if (IsDead || !_canTakeDamage) return;
         StartCoroutine(IFrameCD());
         Health -= (int)(damage * (1f - Defense));
         if (Health <= 0) Die();
+    }
+
+    public virtual void Respawn()
+    {
+        IsDead = false;
+        Health = MaxHealth;
     }
 
     protected virtual void Die()
