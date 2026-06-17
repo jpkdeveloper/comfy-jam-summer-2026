@@ -2086,7 +2086,7 @@ GameObject:
   - component: {fileID: 1371760789814477905}
   - component: {fileID: 7764189462159675925}
   - component: {fileID: 1471651684449907066}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: ConjureStone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -219,7 +219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 460157514895343500, guid: e1fc3b7a35c9de846a1e2d016a5585ad, type: 3}
       propertyPath: holdDuration
-      value: 5
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 460157514895343500, guid: e1fc3b7a35c9de846a1e2d016a5585ad, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.size

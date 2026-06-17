@@ -1,33 +1,45 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(Collider))]
 public class Gust : Spell
 {
-    [SerializeField] private float speed = 30f;
-    [SerializeField] private float knockbackForce = 10f;
+    [SerializeField] private float radius = 3f;
+    [SerializeField] private float knockbackForce = 15f;
+    [SerializeField] private float rigidbodyForce = 10f;
     [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Force | TriggerFlags.Douse;
+    [SerializeField] private LayerMask affectedLayers;
 
-    private Rigidbody rb;
+    [Header("Particles")]
+    [SerializeField] private ParticleSystem burstParticles;
+    [SerializeField] private float burstFadeTime = 1f;
 
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody>();
-    }
+    private static readonly Collider[] Buffer = new Collider[32];
 
     public override void Init(GameObject source)
     {
-        rb.linearVelocity = transform.forward * speed;
-    }
+        Vector3 direction = transform.forward;
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.ApplyDamage(0f, transform.forward * knockbackForce);
+        int count = Physics.OverlapSphereNonAlloc(transform.position, radius, Buffer, affectedLayers);
+        for (int i = 0; i < count; i++)
+        {
+            if (Buffer[i].TryGetComponent<IEntity>(out var entity))
+                entity.ApplyDamage(0f, direction * knockbackForce);
 
-        if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(catalystFlags);
+            if (Buffer[i].TryGetComponent<Triggerable>(out var triggerable))
+                triggerable.TryTrigger(catalystFlags);
+
+            if (Buffer[i].attachedRigidbody != null && !Buffer[i].attachedRigidbody.isKinematic)
+                Buffer[i].attachedRigidbody.AddForce(direction * rigidbodyForce, ForceMode.Impulse);
+        }
+
+        if (burstParticles != null)
+        {
+            ParticleSystem burst = Instantiate(burstParticles, transform.position, transform.rotation);
+            burst.Play();
+            Destroy(burst.gameObject, burstFadeTime);
+        }
 
         Destroy(gameObject);
     }
+
+    protected override void OnUpdate(float dt) { }
 }

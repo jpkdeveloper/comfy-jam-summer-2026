@@ -72,10 +72,10 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 131072
+    m_Bits: 16908288
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 2705326647
+    m_Bits: 2697724471
   m_ImplicitCom: 0
   m_ImplicitTensor: 0
   m_UseGravity: 0
@@ -102,11 +102,11 @@ MonoBehaviour:
   <ManaCost>k__BackingField: 0
   _recipe: 020000000200000002000000020000000000000002000000000000000000000000000000
   castDistance: 1
-  drenchInterval: 0.5
+  drenchInterval: 0.25
   catalystFlags: 272
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 16777728
 --- !u!1001 &2908150553312456043
 PrefabInstance:
   m_ObjectHideFlags: 0

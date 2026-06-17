@@ -11,7 +11,9 @@ public class Rain : Spell
     [SerializeField] private LayerMask obstacleMask;
 
     private readonly List<IEntity> _entities = new();
-    private readonly Dictionary<IEntity, float> _nextHitTime = new();
+    private readonly Dictionary<IEntity, float> _nextEntityTime = new();
+    private readonly List<Triggerable> _triggerables = new();
+    private readonly Dictionary<Triggerable, float> _nextTriggerTime = new();
 
     public override void Init(GameObject source)
     {
@@ -30,34 +32,50 @@ public class Rain : Spell
         if (other.TryGetComponent<IEntity>(out var entity))
         {
             _entities.Add(entity);
-            if (!_nextHitTime.ContainsKey(entity))
-                _nextHitTime[entity] = 0f;
+            if (!_nextEntityTime.ContainsKey(entity))
+                _nextEntityTime[entity] = 0f;
         }
 
         if (other.TryGetComponent<Triggerable>(out var triggerable))
-            triggerable.TryTrigger(catalystFlags);
+        {
+            _triggerables.Add(triggerable);
+            if (!_nextTriggerTime.ContainsKey(triggerable))
+                _nextTriggerTime[triggerable] = 0f;
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.TryGetComponent<IEntity>(out var entity))
             _entities.Remove(entity);
+
+        if (other.TryGetComponent<Triggerable>(out var triggerable))
+            _triggerables.Remove(triggerable);
     }
 
     protected override void OnUpdate(float dt)
     {
         foreach (var entity in _entities)
         {
-            if (Time.time < _nextHitTime[entity]) continue;
-            _nextHitTime[entity] = Time.time + drenchInterval;
+            if (Time.time < _nextEntityTime[entity]) continue;
+            _nextEntityTime[entity] = Time.time + drenchInterval;
             entity.StatusEffectsHandler.Add(new Drench(entity));
+        }
+
+        foreach (var triggerable in _triggerables)
+        {
+            if (Time.time < _nextTriggerTime[triggerable]) continue;
+            _nextTriggerTime[triggerable] = Time.time + drenchInterval;
+            triggerable.TryTrigger(catalystFlags);
         }
     }
 
     protected override void OnSpellEnd()
     {
         _entities.Clear();
-        _nextHitTime.Clear();
+        _nextEntityTime.Clear();
+        _triggerables.Clear();
+        _nextTriggerTime.Clear();
 
         foreach (var ps in GetComponentsInChildren<ParticleSystem>())
         {
