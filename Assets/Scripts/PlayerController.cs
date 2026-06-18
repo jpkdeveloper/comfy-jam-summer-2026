@@ -84,8 +84,11 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         get { return _IsCrafting; }
         set 
         {
-            if (IsReading && !_IsCrafting)
-                return;
+            if (IsReading && value)
+            {
+                IsReading = false;
+                PlayerHud.CloseNote();
+            }
 
             _IsCrafting = value;
 
@@ -112,17 +115,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
 
 
     private bool _IsReading = false;
-    public bool IsReading
-    {
-        get { return _IsReading; }
-        set
-        {
-            _IsReading = value;
-
-            if (IsCrafting)
-                IsCrafting = false;
-        }
-    }
+    public bool IsReading {get; set;}
 
     private MoveState _MovementState = MoveState.None;
 
@@ -131,6 +124,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
 
     [SerializeField]
     private IInteractionHandler _SelectedInteractable;
+    public IInteractionHandler CurrentInteractable => _SelectedInteractable;
 
     protected override void Awake()
     {

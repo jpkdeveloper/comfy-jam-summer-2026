@@ -9,24 +9,21 @@ public class Note : MonoBehaviour, IInteractionHandler
     [TextArea(20, 10)]
     public string NoteContent;
 
-
-    public void OnInteract(IPlayer interactor)
-    {
-
-    }
+    public void OnInteract(IPlayer interactor) { }
 
     public void OnSelect()
     {
-        PlayerHud.OpenNote(NoteContent);
-        if(PlayerController.Instance)
+        if (!PlayerController.Instance.IsCrafting)
+        {
+            PlayerHud.OpenNote(NoteContent);
             PlayerController.Instance.IsReading = true;
+        }
     }
 
     public void OnDeselect()
     {
         PlayerHud.CloseNote();
-        if (PlayerController.Instance)
-            PlayerController.Instance.IsReading = false;
+        PlayerController.Instance.IsReading = false;
     }
 
     public string GetInteractionOverrideText()

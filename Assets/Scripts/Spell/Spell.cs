@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class Spell : MonoBehaviour
@@ -8,6 +9,8 @@ public abstract class Spell : MonoBehaviour
     [field: SerializeField] public float Duration { get; private set; }
     [field: SerializeField] public float ManaCost { get; private set; }
     [SerializeField][HideInInspector] private Element[] _recipe = new Element[SpellGrid.Size];
+
+    public IReadOnlyList<Element> Recipe => _recipe;
 
     private float _elapsed;
     public float RemainingDuration => Mathf.Max(0f, Duration - _elapsed);

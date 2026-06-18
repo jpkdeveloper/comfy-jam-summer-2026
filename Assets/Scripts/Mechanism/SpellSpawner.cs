@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class WallTrap : MonoBehaviour
+public class SpellSpawner : MonoBehaviour
 {
     [SerializeField] private Spell spell;
     [SerializeField] private Transform spawnPoint;
@@ -23,6 +23,7 @@ public class WallTrap : MonoBehaviour
 
     private void OnValidate()
     {
+        return; 
         if (!Application.isPlaying) return;
         if (isActive) StartTrap();
         else StopTrap();

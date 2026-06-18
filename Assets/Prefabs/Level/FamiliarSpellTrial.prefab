@@ -1290,6 +1290,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5588700585674872429}
     m_Modifications:
+    - target: {fileID: 4899705441939873733, guid: 1670854dfb1cf2b4f9023cf7dd35a5d5, type: 3}
+      propertyPath: NoteContent
+      value: A Familiar Spell
+      objectReference: {fileID: 0}
     - target: {fileID: 5026386741446619510, guid: 1670854dfb1cf2b4f9023cf7dd35a5d5, type: 3}
       propertyPath: m_Name
       value: SignBackDrop
