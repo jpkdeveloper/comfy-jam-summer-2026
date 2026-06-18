@@ -96,7 +96,7 @@ public class Burn : StatusEffect
     private const float DamageInterval = 2.5f;
     private const int DamagePerTick = 1;
     private const int NumTicks = 4;
-    private const float IgniteRadius = 2.5f;
+    private const float IgniteRadius = 3f;
     private const float IgniteInterval = 0.1f;
     private static readonly Collider[] OverlapBuffer = new Collider[16];
     private float _damageElapsed;
@@ -153,7 +153,7 @@ public class Burn : StatusEffect
 
 public class Drench : StatusEffect
 {
-    private const float DouseRadius = 2.5f;
+    private const float DouseRadius = 3f;
     private const float DouseInterval = 0.1f;
     private static readonly Collider[] OverlapBuffer = new Collider[16];
     private float _douseElapsed;
