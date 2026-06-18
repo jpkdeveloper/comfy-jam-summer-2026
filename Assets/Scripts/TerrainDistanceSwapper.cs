@@ -71,6 +71,9 @@ public class TerrainDistanceSwapper : MonoBehaviour
 
         pairs = tempPairs.ToArray();
         currentlyFar = new bool[pairs.Length];
+
+        if (pairs.Length == 0)
+            Debug.LogWarning("[TerrainDistanceSwapper] Built 0 pairs — check that Terrain Layer and TerrainMesh Layer are set correctly in the inspector.");
     }
 
     private void Update()
@@ -97,6 +100,9 @@ public class TerrainDistanceSwapper : MonoBehaviour
             Vector3 samplePoint = GetSamplePoint(pair);
             Vector3 origin = distanceOrigin != null ? distanceOrigin.position : transform.position;
             float dist = Vector3.Distance(origin, samplePoint);
+
+            if (i == 0 && Time.frameCount % 60 == 0)
+                Debug.Log($"[TerrainDistanceSwapper] origin={origin} dist={dist:F0} threshold={swapDistance} currentlyFar={currentlyFar[i]}");
 
             float threshold = currentlyFar[i]
                 ? swapDistance - bufferZone
