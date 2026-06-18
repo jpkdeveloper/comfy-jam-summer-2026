@@ -49,7 +49,7 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 1
-  <ManaCost>k__BackingField: 0
+  <ManaCost>k__BackingField: 10
   _recipe: 000000000200000000000000000000000000000000000000000000000000000000000000
   range: 2
   radius: 1.5

@@ -6,6 +6,7 @@ public class Fireball : Spell
 {
     [SerializeField] private float speed = 20f;
     [SerializeField] private float forwardOffset = 0.5f;
+    [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Burn;
     [SerializeField] private Hit hit = new();
 
     [Header("Particles")]
@@ -40,9 +41,10 @@ public class Fireball : Spell
         if (other.gameObject == _source || other.transform.IsChildOf(_source.transform)) return;
 
         if (other.TryGetComponent<IEntity>(out var entity))
-        {   
             hit.Apply(entity, _direction);
-        }
+
+        if (other.TryGetComponent<Triggerable>(out var triggerable))
+            triggerable.TryTrigger(catalystFlags);
 
         if (trailParticles != null)
         {

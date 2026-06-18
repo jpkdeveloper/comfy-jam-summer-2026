@@ -110,10 +110,10 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 131584
+    m_Bits: 16908800
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 2714501175
+    m_Bits: 2697723959
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -159,7 +159,7 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 25
-  _recipe: 000000000100000000000000000000000100000000000000000000000800000000000000
+  _recipe: 000000000400000000000000000000000100000000000000000000000100000000000000
   speed: 10
   forwardOffset: 0.5
   hit:

@@ -9,7 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7407841982393028850}
-  m_Layer: 0
+  - component: {fileID: 6189241582632498212}
+  - component: {fileID: 7956686181262600801}
+  m_Layer: 31
   m_Name: EarthCatalyst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32,6 +34,40 @@ Transform:
   - {fileID: 4623973348642093876}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &6189241582632498212
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621510010215069466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.05
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7956686181262600801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621510010215069466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9928156e62eeef644af363b3b2fc6837, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementPickup
+  element: 4
 --- !u!1 &5243676453524425430
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,7 +79,7 @@ GameObject:
   - component: {fileID: 4623973348642093876}
   - component: {fileID: 7077228751812401511}
   - component: {fileID: 898790993241082309}
-  m_Layer: 0
+  m_Layer: 31
   m_Name: EarthGem
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -37,6 +37,7 @@ public class MovingPlatform : MonoBehaviour, IMoverController
 
     public PathMode Mode = PathMode.Stop;
     public bool PlayOnAwake = false;
+    public bool UseNodeRotation = false;
     private bool _IsPlaying = false;
     public List<Transform> PathNodes;
 
@@ -98,8 +99,11 @@ public class MovingPlatform : MonoBehaviour, IMoverController
         }
 
         _TimeElapse += deltaTime;
-        goalPosition = Vector3.Lerp(_PrevPosition, _TargetPosition, _TimeElapse / Duration);
-        goalRotation = Quaternion.Lerp(_PrevRotation, _TargetRotation, _TimeElapse / Duration);
+        float t = _TimeElapse / Duration;
+        goalPosition = Vector3.Lerp(_PrevPosition, _TargetPosition, t);
+        goalRotation = UseNodeRotation
+            ? Quaternion.Lerp(_PrevRotation, _TargetRotation, t)
+            : transform.rotation;
 
         // Reach to the next node
         if (_TimeElapse >= Duration)
@@ -173,6 +177,16 @@ public class MovingPlatform : MonoBehaviour, IMoverController
         _TargetRotation = PathNodes[CurrntPathIndex].rotation;
     }
 
+    public void PausePath()
+    {
+        _IsPlaying = false;
+    }
+
+    public void ResumePath()
+    {
+        _IsPlaying = true;
+    }
+
     public void StopPath()
     {
         _IsPlaying = false;
@@ -211,14 +225,16 @@ public class MovingPlatformEditor : Editor
 
 
         if (GUILayout.Button("Start Path"))
-        {
             platform.StartPath();
-        }
+
+        if (GUILayout.Button("Pause Path"))
+            platform.PausePath();
+
+        if (GUILayout.Button("Resume Path"))
+            platform.ResumePath();
 
         if (GUILayout.Button("Reset Path"))
-        {
             platform.ResetPath();
-        }
     }
 }
 #endif

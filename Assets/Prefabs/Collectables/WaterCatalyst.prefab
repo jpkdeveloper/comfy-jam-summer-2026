@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 6037102427511456419}
   - component: {fileID: 4133833939556226994}
   - component: {fileID: 903307029593829848}
-  m_Layer: 0
+  m_Layer: 31
   m_Name: WaterCatalyst
   m_TagString: Untagged
   m_Icon: {fileID: 0}

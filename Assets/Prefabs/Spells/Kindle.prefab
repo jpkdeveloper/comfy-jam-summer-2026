@@ -49,9 +49,9 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 1
-  <ManaCost>k__BackingField: 0
+  <ManaCost>k__BackingField: 20
   _recipe: 000000000100000000000000000000000000000000000000000000000000000000000000
-  range: 2
+  range: 1.5
   radius: 2
   catalystFlags: 1
   obstacleMask:
