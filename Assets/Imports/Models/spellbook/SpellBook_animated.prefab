@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5681427774444639501}
   - component: {fileID: 7155027602315365588}
   - component: {fileID: 1882351622254347806}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: HotkeyPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   - component: {fileID: 9028295720315387967}
   - component: {fileID: 8082057030552608874}
   - component: {fileID: 5976758772019544566}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: SpellGridWorldUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187,7 +187,7 @@ GameObject:
   - component: {fileID: 949455307812480642}
   - component: {fileID: 5461521437442072227}
   - component: {fileID: 9153549716169635884}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -306,7 +306,7 @@ GameObject:
   - component: {fileID: 8968660605142684125}
   - component: {fileID: 6172971382793845464}
   - component: {fileID: 1444970392081179791}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,7 @@ GameObject:
   - component: {fileID: 6741419898349571891}
   - component: {fileID: 7933681007424207884}
   - component: {fileID: 3441993245264785794}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: CatalystArrayWorldUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 4108680292255606372}
   - component: {fileID: 3542720026476507318}
   - component: {fileID: 1325919232273424554}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -650,7 +650,7 @@ GameObject:
   - component: {fileID: 2438702713698206250}
   - component: {fileID: 5923311402214117940}
   - component: {fileID: 3989637635778071705}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -770,7 +770,7 @@ GameObject:
   - component: {fileID: 7663750379578721167}
   - component: {fileID: 4362714267050438706}
   - component: {fileID: 5916218741369520686}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -890,7 +890,7 @@ GameObject:
   - component: {fileID: 4562252793481030350}
   - component: {fileID: 1668781506821718600}
   - component: {fileID: 7291411760307233839}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Clear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1009,7 +1009,7 @@ GameObject:
   - component: {fileID: 2823022641317373293}
   - component: {fileID: 5157454496224770947}
   - component: {fileID: 2293086399491876468}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1087,7 +1087,7 @@ GameObject:
   - component: {fileID: 6435692937581501044}
   - component: {fileID: 5297070237432058814}
   - component: {fileID: 289243811410209272}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1163,7 +1163,7 @@ GameObject:
   - component: {fileID: 4465602662255366404}
   - component: {fileID: 3423346185240718447}
   - component: {fileID: 4032255926403013037}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1239,7 +1239,7 @@ GameObject:
   - component: {fileID: 3591890607187287529}
   - component: {fileID: 9169812586821519004}
   - component: {fileID: 3522457090500542831}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1359,7 +1359,7 @@ GameObject:
   - component: {fileID: 1891069767828838458}
   - component: {fileID: 8650198879857366508}
   - component: {fileID: 5661369033497413571}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: CatalystArrayPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1462,7 +1462,7 @@ GameObject:
   - component: {fileID: 6509975845169327643}
   - component: {fileID: 3828880866657596440}
   - component: {fileID: 3606496938494011831}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP) (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1600,7 +1600,7 @@ GameObject:
   - component: {fileID: 9100404946598495868}
   - component: {fileID: 4388316491854088512}
   - component: {fileID: 9011513194912460730}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1720,7 +1720,7 @@ GameObject:
   - component: {fileID: 8121473220581323151}
   - component: {fileID: 8104794298552244725}
   - component: {fileID: 7789081516517552347}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1840,7 +1840,7 @@ GameObject:
   - component: {fileID: 4454309240540961090}
   - component: {fileID: 8453846548390009880}
   - component: {fileID: 904596442538190961}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1959,7 +1959,7 @@ GameObject:
   - component: {fileID: 8255260376005399575}
   - component: {fileID: 1488036345682707219}
   - component: {fileID: 5995355620081739318}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2036,7 +2036,7 @@ GameObject:
   - component: {fileID: 2443556122945486128}
   - component: {fileID: 8841655010195555315}
   - component: {fileID: 1642193743623085462}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2156,7 +2156,7 @@ GameObject:
   - component: {fileID: 3769696586775873458}
   - component: {fileID: 372061494101389567}
   - component: {fileID: 1718944638136992916}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2275,7 +2275,7 @@ GameObject:
   - component: {fileID: 6684616866841735299}
   - component: {fileID: 2017887120535698923}
   - component: {fileID: 6979797672645670448}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2351,7 +2351,7 @@ GameObject:
   - component: {fileID: 6213946676887120340}
   - component: {fileID: 8015916236783697811}
   - component: {fileID: 6247368584366686827}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2429,7 +2429,7 @@ GameObject:
   - component: {fileID: 1715790427097765174}
   - component: {fileID: 2452931111801118024}
   - component: {fileID: 8358520339362464410}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: SpellNameUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2557,7 +2557,7 @@ GameObject:
   - component: {fileID: 5283437665390424982}
   - component: {fileID: 5972312038942732338}
   - component: {fileID: 9053212404207659990}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2633,7 +2633,7 @@ GameObject:
   - component: {fileID: 5574652841312170457}
   - component: {fileID: 9018036709304705810}
   - component: {fileID: 2439449579820270060}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2770,7 +2770,7 @@ GameObject:
   - component: {fileID: 7796304602997182399}
   - component: {fileID: 682446372353975603}
   - component: {fileID: 6803258010760914264}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2908,7 +2908,7 @@ GameObject:
   - component: {fileID: 7325533560410007794}
   - component: {fileID: 7290849080469041979}
   - component: {fileID: 1871420370426450524}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3027,7 +3027,7 @@ GameObject:
   - component: {fileID: 4193028975839270232}
   - component: {fileID: 988336589796607860}
   - component: {fileID: 7411667442329713363}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3164,7 +3164,7 @@ GameObject:
   - component: {fileID: 4820654599481894540}
   - component: {fileID: 338979446588808747}
   - component: {fileID: 5601561593139670378}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3240,7 +3240,7 @@ GameObject:
   - component: {fileID: 8889922338221517243}
   - component: {fileID: 1983118510326289639}
   - component: {fileID: 3608789208599364706}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3316,7 +3316,7 @@ GameObject:
   - component: {fileID: 1096766590493883399}
   - component: {fileID: 3604443790700518140}
   - component: {fileID: 80650752155046926}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: SpellGrid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3394,7 +3394,7 @@ GameObject:
   - component: {fileID: 2571917785589234948}
   - component: {fileID: 4472252485147376951}
   - component: {fileID: 1893015207041773340}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3515,7 +3515,7 @@ GameObject:
   - component: {fileID: 187874936663010445}
   - component: {fileID: 3914886645692897149}
   - component: {fileID: 6163810331157583342}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: CatalystNameWorldUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3643,7 +3643,7 @@ GameObject:
   - component: {fileID: 4239201594162686385}
   - component: {fileID: 6752846922801697200}
   - component: {fileID: 1711223159235728514}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3780,7 +3780,7 @@ GameObject:
   - component: {fileID: 7882831812138153518}
   - component: {fileID: 8781145440061878309}
   - component: {fileID: 1531312715020276109}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3856,7 +3856,7 @@ GameObject:
   - component: {fileID: 6867781537319586722}
   - component: {fileID: 712345554895032821}
   - component: {fileID: 3000965941455600274}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3975,7 +3975,7 @@ GameObject:
   - component: {fileID: 1596265083946586387}
   - component: {fileID: 8211402743076932275}
   - component: {fileID: 6257862781487763594}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Image (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4052,7 +4052,7 @@ GameObject:
   - component: {fileID: 1977719809792617250}
   - component: {fileID: 3737905114420931744}
   - component: {fileID: 4393930424676316406}
-  m_Layer: 5
+  m_Layer: 30
   m_Name: Button (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4220,6 +4220,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6070900075407532760, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -5666905242903267930, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -3596919048445910968, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -3472257788196660656, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: -3398691605347531318, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4244,6 +4260,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90.00001
       objectReference: {fileID: 0}
+    - target: {fileID: -916654726144254998, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -726517329540994371, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: -658153044649054373, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -1.8022038
@@ -4256,9 +4280,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: -572482953117471753, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_Name
       value: SpellBook_animated
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 1112400134004705940, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4296,6 +4328,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 2.3093712e-12
       objectReference: {fileID: 0}
+    - target: {fileID: 2124898950968502024, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2852385801732064547, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 3389936962155584588, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 3789720546063912259, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 4104998818644684556, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 4206638316609659493, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.14
@@ -4320,6 +4372,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 179.99998
       objectReference: {fileID: 0}
+    - target: {fileID: 4299901466802140116, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fce8fdbc5697ba45b7ef9baaf29cd7d, type: 2}
+    - target: {fileID: 4299901466802140116, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0e390450041db2947b29e7ac693e07b8, type: 2}
     - target: {fileID: 4756802362269459247, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -0.3382783
@@ -4356,6 +4416,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.000024978164
       objectReference: {fileID: 0}
+    - target: {fileID: 7036213049465896255, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 7510485227930615640, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0.00003073585
@@ -4368,9 +4432,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.99999
       objectReference: {fileID: 0}
+    - target: {fileID: 7582776287204002798, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8879528566716807029, guid: c2c389acff983844c9c26dec695013f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -89.98021
+      objectReference: {fileID: 0}
+    - target: {fileID: 8975422908112564411, guid: c2c389acff983844c9c26dec695013f5, type: 3}
+      propertyPath: m_Layer
+      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4440,8 +4512,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38def6595f368da4e9b085cb5184d66f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellBook
-  unlockedElements: -1
-  <SpellGrid>k__BackingField: {fileID: 2152777613011431467}
 --- !u!114 &2152777613011431467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4467,7 +4537,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellGridUI
   spellGrid: {fileID: 2152777613011431467}
-  spellBook: {fileID: 3722754448019114262}
   cells:
   - {fileID: 1718944638136992916}
   - {fileID: 5916218741369520686}
