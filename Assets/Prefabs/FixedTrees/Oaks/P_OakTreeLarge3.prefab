@@ -58,19 +58,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[0].fadeTransitionWidth
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[1].fadeTransitionWidth
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[2].fadeTransitionWidth
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[3].fadeTransitionWidth
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[0].screenRelativeHeight
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[2].screenRelativeHeight
-      value: 0.15264465
+      value: 0.13321924
       objectReference: {fileID: 0}
     - target: {fileID: 4742473837712756890, guid: e427b572ab6b3fd4f8e67e014fd1485c, type: 3}
       propertyPath: m_LODs.Array.data[3].screenRelativeHeight

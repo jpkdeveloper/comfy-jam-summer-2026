@@ -13,12 +13,23 @@ public class TerrainDistanceSwapper : MonoBehaviour
     [SerializeField] private float bufferZone = 10f;
     [SerializeField] private float updateInterval = 0.3f;
 
+    [Header("Layers")]
+    [SerializeField] private LayerMask terrainLayer = 1 << 0;
+    [SerializeField] private LayerMask terrainMeshLayer = 1 << 0;
+
+    [Header("References")]
+    [SerializeField] private GameObject terrainMeshesParent;
+    [SerializeField] private Transform distanceOrigin;
+
     private TerrainPair[] pairs;
     private bool[] currentlyFar;
     private float timer;
 
     private void Awake()
     {
+        if (terrainMeshesParent != null)
+            terrainMeshesParent.SetActive(true);
+
         BuildPairs();
     }
 
@@ -29,16 +40,7 @@ public class TerrainDistanceSwapper : MonoBehaviour
 
     private void BuildPairs()
     {
-        int terrainLayer = LayerMask.NameToLayer("Terrain");
-        int meshLayer = LayerMask.NameToLayer("TerrainMesh");
-
-        if (terrainLayer < 0)
-        {
-            pairs = new TerrainPair[0];
-            currentlyFar = new bool[0];
-            return;
-        }
-        if (meshLayer < 0)
+        if (terrainLayer.value == 0 || terrainMeshLayer.value == 0)
         {
             pairs = new TerrainPair[0];
             currentlyFar = new bool[0];
@@ -50,13 +52,13 @@ public class TerrainDistanceSwapper : MonoBehaviour
 
         foreach (Terrain terrain in allTerrains)
         {
-            if (terrain.gameObject.layer != terrainLayer)
+            if ((terrainLayer.value & (1 << terrain.gameObject.layer)) == 0)
                 continue;
 
             string meshName = terrain.name + "_Mesh";
             GameObject mesh = GameObject.Find(meshName);
 
-            if (mesh == null || mesh.layer != meshLayer)
+            if (mesh == null || (terrainMeshLayer.value & (1 << mesh.layer)) == 0)
             {
                 continue;
             }
@@ -93,7 +95,8 @@ public class TerrainDistanceSwapper : MonoBehaviour
                 continue;
 
             Vector3 samplePoint = GetSamplePoint(pair);
-            float dist = Vector3.Distance(transform.position, samplePoint);
+            Vector3 origin = distanceOrigin != null ? distanceOrigin.position : transform.position;
+            float dist = Vector3.Distance(origin, samplePoint);
 
             float threshold = currentlyFar[i]
                 ? swapDistance - bufferZone
