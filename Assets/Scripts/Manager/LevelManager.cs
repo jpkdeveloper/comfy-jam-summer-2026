@@ -8,19 +8,23 @@ public class LevelManager : StaticInstance<LevelManager>
 
     [SerializeField] private SpawnPoint startingCheckpoint;
     [SerializeField] private int musicTrackIndex;
+    [field: SerializeField] public Transform TeleportDestination { get; set; }
 
     private SpawnPoint spawnPoint;
 
     protected override void Awake()
     {
         base.Awake();
-        spawnPoint = startingCheckpoint;
         //AudioManager.Instance.PrepareLevel(musicTrackIndex);
     }
 
     private void Start()
     {
         PlayerController.OnPlayerDied += OnPlayerDied;
+        if (startingCheckpoint != null)
+        {
+            startingCheckpoint.Activate();
+        }
     }
 
     private void OnDestroy()

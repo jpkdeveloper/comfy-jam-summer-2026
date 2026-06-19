@@ -7,6 +7,6 @@ public class Teleport : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.TryGetComponent<PlayerController>(out var player)) return;
-        player.Teleport(target.transform.position);
+        player.Teleport(target.transform.position, target.transform.rotation);
     }
 }

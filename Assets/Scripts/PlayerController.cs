@@ -50,6 +50,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     [SerializeField] private float _baseMoveSpeed = 200.0f;
     public float Defense { get => _playerHealth.Defense; set => _playerHealth.Defense = value; }
     public float Deceleration = 0.5f;
+    public float ImpulseDecay = 50f;
 
     public float JumpForce = 30.0f;
     public float FallAcceleration = 18.0f;
@@ -168,6 +169,12 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     [SerializeField] private float _deathFadeDuration = 1f;
     [SerializeField] private float _deathPauseDuration = 1f;
     [SerializeField] private float _respawnFadeDuration = 1f;
+
+    public void TriggerDeath()
+    {
+        if (IsDead) return;
+        HandleDeath();
+    }
 
     private void HandleDeath()
     {
@@ -512,8 +519,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
 
         _VelocityLastFrame = currentVelocity;
 
-
-        _PendingImpulse = Vector3.Lerp(_PendingImpulse, Vector3.zero, Deceleration);
+        _PendingImpulse = Vector3.MoveTowards(_PendingImpulse, Vector3.zero, ImpulseDecay * deltaTime);
     }
     #endregion
 
@@ -531,7 +537,8 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public void Teleport(Vector3 worldPosition, Quaternion faceRotation)
     {
         _Motor.SetPosition(worldPosition);
-        _Motor.SetRotation(faceRotation);
+        _Motor.SetRotation(Quaternion.Euler(0f, faceRotation.eulerAngles.y, 0f));
+        PlayerCamera.transform.localRotation = Quaternion.Euler(faceRotation.eulerAngles.x, 0f, 0f);
     }
 
     public void ApplyForce(Vector3 force)
@@ -542,6 +549,8 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public void ApplyImpulse(Vector3 impulse)
     {
         _PendingImpulse = impulse;
+        if (_Motor.GroundingStatus.IsStableOnGround)
+            _Motor.ForceUnground();
     }
 
     public void SetMoveState(int state)

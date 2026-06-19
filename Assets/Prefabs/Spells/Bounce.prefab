@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41910d0b773ef8a4b91eaa31e754ae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpPad
-  Impulse: 40
+  Impulse: 50
   DestroyOnUse: 1
   _IsActive: 1
 --- !u!135 &5612863843449332200

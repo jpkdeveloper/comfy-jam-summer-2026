@@ -64,12 +64,12 @@ public abstract class StatusEffect
 
 public class Chill : StatusEffect
 {
-    private const float SpeedMultiplier = 0.25f;
+    private const float SpeedMultiplier = 0.15f;
 
     public Chill(IEntity entity) : base(entity) { }
 
     public override StatusEffectTypes Type => StatusEffectTypes.Chill;
-    protected override float Duration => 5f;
+    protected override float Duration => 10f;
     protected override ParticleType Particles => ParticleType.Chill;
 
     public override bool ShouldCancel(StatusEffectHandler handler)

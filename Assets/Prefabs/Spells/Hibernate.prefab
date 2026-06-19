@@ -47,6 +47,8 @@ MonoBehaviour:
   <SpellName>k__BackingField: Hibernate
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
-  <Duration>k__BackingField: 1
+  <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 25
-  _recipe: 020000000000000002000000000000000000000000000000020000000000000002000000
+  _recipe: 000000000200000000000000020000000400000002000000000000000200000000000000
+  manaInterval: 0.25
+  manaAmount: 4
