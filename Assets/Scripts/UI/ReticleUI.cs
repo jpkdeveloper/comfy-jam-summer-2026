@@ -28,7 +28,7 @@ public class ReticleUI : MonoBehaviour
         while (true)
         {
             _reticle.position = (Vector3)Mouse.current.position.ReadValue();
-            yield return null;
+            yield return new WaitForEndOfFrame();
         }
     }
 }
