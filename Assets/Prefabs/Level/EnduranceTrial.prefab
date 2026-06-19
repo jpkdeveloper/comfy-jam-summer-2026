@@ -941,7 +941,7 @@ MonoBehaviour:
         m_CallState: 2
   acceptFlags: 128
   closeDelay: 0
-  holdDuration: 5
+  holdDuration: 30
 --- !u!1001 &6789791020497037965
 PrefabInstance:
   m_ObjectHideFlags: 0

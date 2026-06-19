@@ -64,7 +64,8 @@ public abstract class StatusEffect
 
 public class Chill : StatusEffect
 {
-    private const float SpeedMultiplier = 0.15f;
+    private const float SpeedMultiplier = 0.2f;
+    private const float JumpMultiplier  = 0.5f;
 
     public Chill(IEntity entity) : base(entity) { }
 
@@ -83,11 +84,13 @@ public class Chill : StatusEffect
     {
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Feather);
         entity.StatusEffectsHandler.AddSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.AddJumpMultiplier(JumpMultiplier);
     }
 
     protected override void OnRemove()
     {
         entity.StatusEffectsHandler.RemoveSpeedMultiplier(SpeedMultiplier);
+        entity.StatusEffectsHandler.RemoveJumpMultiplier(JumpMultiplier);
     }
 }
 
@@ -118,7 +121,6 @@ public class Burn : StatusEffect
     protected override void OnApply()
     {
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Drench);
-        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Regeneration);
         if (entity.Transform.TryGetComponent<TriggerSource>(out var src))
             src.flags |= TriggerFlags.Burn;
     }
@@ -221,9 +223,9 @@ public class Poison : StatusEffect
 
 public class Regeneration : StatusEffect
 {
-    private const float HealInterval = 2f;
+    private const float HealInterval = 3f;
     private const float HealPerTick = 1f;
-    private const int NumTicks = 4;
+    private const int NumTicks = 10;
     private float _healElapsed;
 
     public Regeneration(IEntity entity) : base(entity) { }
@@ -231,9 +233,6 @@ public class Regeneration : StatusEffect
     public override StatusEffectTypes Type => StatusEffectTypes.Regeneration;
     protected override float Duration => HealInterval * NumTicks;
     protected override ParticleType Particles => ParticleType.Regeneration;
-
-    public override bool ShouldCancel(StatusEffectHandler handler) =>
-        handler.Has(StatusEffectTypes.Burn);
 
     protected override void OnApply()
     {
@@ -253,22 +252,24 @@ public class Regeneration : StatusEffect
 
 public class Feather : StatusEffect
 {
-    private const float SpeedMultiplier = 1.5f;
+    private const float SpeedMultiplier = 1.15f;
+    private const float GravityMultiplier = 1.3f;
     private float _originalGravity;
 
     public Feather(IEntity entity) : base(entity) { }
 
     public override StatusEffectTypes Type => StatusEffectTypes.Feather;
     public override bool CanRefresh => false;
-    protected override float Duration => 8f;
+    protected override float Duration => 20f;
     protected override ParticleType Particles => ParticleType.Feather;
 
     protected override void OnApply()
     {
         entity.StatusEffectsHandler.Remove(StatusEffectTypes.Fortified);
+        entity.StatusEffectsHandler.Remove(StatusEffectTypes.Chill);
         entity.StatusEffectsHandler.AddSpeedMultiplier(SpeedMultiplier);
         _originalGravity = entity.Gravity;
-        entity.Gravity = 20f;
+        entity.Gravity *= GravityMultiplier;
     }
 
     protected override void OnRemove()

@@ -5,9 +5,11 @@ public class StatusEffectHandler : MonoBehaviour
 {
     public StatusEffectTypes ActiveFlags { get; private set; }
     public float SpeedMultiplier { get; private set; } = 1f;
+    public float JumpMultiplier { get; private set; } = 1f;
 
     private readonly List<StatusEffect> _active = new();
     private readonly List<float> _speedMultipliers = new();
+    private readonly List<float> _jumpMultipliers = new();
 
     public void Add(StatusEffect effect)
     {
@@ -42,8 +44,10 @@ public class StatusEffectHandler : MonoBehaviour
             _active[i].Remove(instant: true);
         _active.Clear();
         _speedMultipliers.Clear();
+        _jumpMultipliers.Clear();
         RebuildFlags();
         RebuildSpeedMultiplier();
+        RebuildJumpMultiplier();
     }
 
     public bool Has(StatusEffectTypes type) => (ActiveFlags & type) != 0;
@@ -58,6 +62,18 @@ public class StatusEffectHandler : MonoBehaviour
     {
         _speedMultipliers.Remove(multiplier);
         RebuildSpeedMultiplier();
+    }
+
+    public void AddJumpMultiplier(float multiplier)
+    {
+        _jumpMultipliers.Add(multiplier);
+        RebuildJumpMultiplier();
+    }
+
+    public void RemoveJumpMultiplier(float multiplier)
+    {
+        _jumpMultipliers.Remove(multiplier);
+        RebuildJumpMultiplier();
     }
 
     private void Update()
@@ -83,5 +99,12 @@ public class StatusEffectHandler : MonoBehaviour
         SpeedMultiplier = 1f;
         foreach (var m in _speedMultipliers)
             SpeedMultiplier *= m;
+    }
+
+    private void RebuildJumpMultiplier()
+    {
+        JumpMultiplier = 1f;
+        foreach (var m in _jumpMultipliers)
+            JumpMultiplier *= m;
     }
 }

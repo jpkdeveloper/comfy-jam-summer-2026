@@ -51,8 +51,8 @@ MonoBehaviour:
   <Duration>k__BackingField: 1
   <ManaCost>k__BackingField: 10
   _recipe: 000000000100000000000000000000000100000000000000000000000100000000000000
-  force: 30
-  upwardForce: 10
+  force: 5
+  upwardForce: 15
   healthCost: 1
 --- !u!1001 &6351135370940752849
 PrefabInstance:

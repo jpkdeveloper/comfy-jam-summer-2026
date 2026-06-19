@@ -2,23 +2,27 @@ using UnityEngine;
 
 public class Gust : Spell
 {
+    [SerializeField] private float range = 5f;
     [SerializeField] private float radius = 3f;
     [SerializeField] private float knockbackForce = 15f;
     [SerializeField] private float rigidbodyForce = 10f;
     [SerializeField] private TriggerFlags catalystFlags = TriggerFlags.Force | TriggerFlags.Douse;
+    [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private LayerMask affectedLayers;
 
-    [Header("Particles")]
-    [SerializeField] private ParticleSystem burstParticles;
-    [SerializeField] private float burstFadeTime = 1f;
 
     private static readonly Collider[] Buffer = new Collider[32];
 
     public override void Init(GameObject source)
     {
+        Vector3 origin  = transform.position;
         Vector3 direction = transform.forward;
 
-        int count = Physics.OverlapSphereNonAlloc(transform.position, radius, Buffer, affectedLayers);
+        Vector3 center = Physics.Raycast(origin, direction, out RaycastHit hit, range, obstacleMask)
+            ? hit.point
+            : origin + direction * range;
+
+        int count = Physics.OverlapSphereNonAlloc(center, radius, Buffer, affectedLayers);
         for (int i = 0; i < count; i++)
         {
             if (Buffer[i].TryGetComponent<IEntity>(out var entity))
@@ -31,14 +35,15 @@ public class Gust : Spell
                 Buffer[i].attachedRigidbody.AddForce(direction * rigidbodyForce, ForceMode.Impulse);
         }
 
-        if (burstParticles != null)
-        {
-            ParticleSystem burst = Instantiate(burstParticles, transform.position, transform.rotation);
-            burst.Play();
-            Destroy(burst.gameObject, burstFadeTime);
-        }
-
         Destroy(gameObject);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(0.5f, 1f, 0.5f, 0.3f);
+        Gizmos.DrawSphere(transform.position + transform.forward * range, radius);
+        Gizmos.color = new Color(0.5f, 1f, 0.5f, 0.8f);
+        Gizmos.DrawWireSphere(transform.position + transform.forward * range, radius);
     }
 
     protected override void OnUpdate(float dt) { }

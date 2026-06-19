@@ -26,6 +26,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _BUILTIN_SURFACE_TYPE_TRANSPARENT
+  - _DEPTHFADE
   - _LUT
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords:
@@ -131,19 +132,19 @@ Material:
     - _Blend: 0
     - _BumpScale: 1
     - _CastShadows: 0
-    - _Cull: 2
+    - _Cull: 0
     - _Cutoff: 0.5
-    - _DEPTHFADE: 0
+    - _DEPTHFADE: 1
     - _DepthFade: 0.88
-    - _DepthFadeMax: 0.209
+    - _DepthFadeMax: 0.246
     - _DepthFadeMin: 0
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
     - _DstBlendAlpha: 10
     - _EDGEFADE: 0
     - _EdgeFade: 0.652
-    - _EdgeFadeMax: 1
-    - _EdgeFadeMin: 0.066
+    - _EdgeFadeMax: 0.479
+    - _EdgeFadeMin: 0.368
     - _Fade: 2
     - _GlossMapScale: 1
     - _Glossiness: 0.5

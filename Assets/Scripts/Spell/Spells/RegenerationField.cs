@@ -5,12 +5,11 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class RegenerationField : Spell
 {
-    [SerializeField] private float healPerTick = 1f;
-    [SerializeField] private float healInterval = 1f;
     [SerializeField] private float groundOffset = 0.05f;
+    [SerializeField] private float reapplyInterval = 0.25f;
 
     private readonly List<IEntity> _entities = new();
-    private readonly Dictionary<IEntity, float> _nextHealTime = new();
+    private float _reapplyElapsed;
 
     public override void Init(GameObject source)
     {
@@ -22,30 +21,31 @@ public class RegenerationField : Spell
     {
         if (!other.TryGetComponent<IEntity>(out var entity)) return;
         _entities.Add(entity);
-        if (!_nextHealTime.ContainsKey(entity))
-            _nextHealTime[entity] = 0f;
+        entity.StatusEffectsHandler.Add(new Regeneration(entity));
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.TryGetComponent<IEntity>(out var entity))
-            _entities.Remove(entity);
+        if (!other.TryGetComponent<IEntity>(out var entity)) return;
+        _entities.Remove(entity);
     }
 
     protected override void OnUpdate(float dt)
     {
+        _reapplyElapsed += dt;
+        if (_reapplyElapsed < reapplyInterval) return;
+        _reapplyElapsed = 0f;
+
         foreach (var entity in _entities)
         {
-            if (Time.time < _nextHealTime[entity]) continue;
-            _nextHealTime[entity] = Time.time + healInterval;
-            entity.ApplyHeal(healPerTick);
+            if (!entity.StatusEffectsHandler.Has(StatusEffectTypes.Regeneration))
+                entity.StatusEffectsHandler.Add(new Regeneration(entity));
         }
     }
 
     protected override void OnSpellEnd()
     {
         _entities.Clear();
-        _nextHealTime.Clear();
 
         foreach (var ps in GetComponentsInChildren<ParticleSystem>())
         {

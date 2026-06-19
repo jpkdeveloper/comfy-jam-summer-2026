@@ -48,12 +48,12 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
 
     [Header("Movement")]
     [SerializeField] private float _baseMoveSpeed = 200.0f;
+    [SerializeField] private float _responsiveness = 15f;
     public float Defense { get => _playerHealth.Defense; set => _playerHealth.Defense = value; }
-    public float Deceleration = 0.5f;
     public float ImpulseDecay = 50f;
 
     public float JumpForce = 30.0f;
-    public float FallAcceleration = 18.0f;
+    public float JumpHorizontalBoost = 1.3f;
     public float AirAcceleration = 1.0f;
     [field: SerializeField] public float Gravity { get; set; } = 180.0f;
     private bool _IsJumping = false;
@@ -63,7 +63,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     private Vector2 _LookVector = Vector3.zero;
     private Vector3 _PendingVelocity = Vector3.zero;
     private Vector3 _PendingImpulse = Vector3.zero;
-    private Vector3 _JumpForce = Vector3.zero;
+    private float _verticalVelocity = 0f;
     private Vector3 _VelocityLastFrame = Vector3.zero;
 
     [Header("Camera")]
@@ -182,7 +182,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         _MovementVector = Vector3.zero;
         _PendingVelocity = Vector3.zero;
         _PendingImpulse = Vector3.zero;
-        _JumpForce     = Vector3.zero;
+        _verticalVelocity = 0f;
         StartCoroutine(DeathSequence());
     }
 
@@ -347,7 +347,9 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         {
             if (_Motor.GroundingStatus.IsStableOnGround)
             {
-                _JumpForce = transform.up * JumpForce;
+                _verticalVelocity = JumpForce * StatusManager.JumpMultiplier;
+                _VelocityLastFrame.x *= JumpHorizontalBoost;
+                _VelocityLastFrame.z *= JumpHorizontalBoost;
                 _Motor.ForceUnground();
             }
             yield return new WaitForEndOfFrame();
@@ -482,36 +484,44 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
             return;
         }
 
+        float speed = _baseMoveSpeed * StatusManager.SpeedMultiplier;
+        Vector3 inputDir = transform.forward * _MovementVector.x + transform.right * _MovementVector.z;
+        Vector3 prevHorizontal = new(_VelocityLastFrame.x, 0f, _VelocityLastFrame.z);
+        Vector3 horizontal;
 
-        //currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.99f);
-        currentVelocity = Vector3.Lerp(_VelocityLastFrame, Vector3.zero, 0.9f);
-
-        // Apply input movement
         if (_Motor.GroundingStatus.IsStableOnGround)
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * _baseMoveSpeed * StatusManager.SpeedMultiplier * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * _baseMoveSpeed * StatusManager.SpeedMultiplier * deltaTime;
+            float lerpT = 1f - Mathf.Exp(-_responsiveness * deltaTime);
+            horizontal = Vector3.Lerp(prevHorizontal, inputDir * speed, lerpT);
         }
         else
         {
-            _PendingVelocity += transform.forward * _MovementVector.x * _baseMoveSpeed * StatusManager.SpeedMultiplier * AirAcceleration * deltaTime;
-            _PendingVelocity += transform.right * _MovementVector.z * _baseMoveSpeed * StatusManager.SpeedMultiplier * AirAcceleration * deltaTime;
+            horizontal = prevHorizontal + inputDir * (speed * AirAcceleration * deltaTime);
+            horizontal = Vector3.ClampMagnitude(horizontal, Mathf.Max(prevHorizontal.magnitude, speed));
         }
 
-        // Apply gravity
-        _PendingVelocity += new Vector3(0, -(Gravity), 0) * deltaTime;
-
-
-        // I dont know how this work but it feels ok so i am not touching it
-        if(_MovementState != MoveState.Floating)
+        float vertical;
+        if (_Motor.GroundingStatus.IsStableOnGround)
         {
-            _JumpForce = Vector3.Lerp(_JumpForce, (new Vector3(0, -(FallAcceleration), 0) * AirTime), Deceleration);
-            _PendingVelocity += _JumpForce;
+            _verticalVelocity = 0f;
+            vertical = 0f;
         }
+        else if (_MovementState == MoveState.Floating)
+        {
+            vertical = _verticalVelocity;
+        }
+        else
+        {
+            _verticalVelocity -= Gravity * deltaTime;
+            vertical = _verticalVelocity;
+        }
+
+        currentVelocity = new Vector3(horizontal.x, vertical, horizontal.z);
 
         if (_PendingVelocity != Vector3.zero)
         {
-            currentVelocity += _PendingVelocity;
+            currentVelocity += new Vector3(_PendingVelocity.x, 0f, _PendingVelocity.z);
+            _verticalVelocity += _PendingVelocity.y;
             _PendingVelocity = Vector3.zero;
         }
 
@@ -548,7 +558,8 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
 
     public void ApplyImpulse(Vector3 impulse)
     {
-        _PendingImpulse = impulse;
+        _PendingImpulse = new Vector3(impulse.x, 0f, impulse.z);
+        _verticalVelocity += impulse.y;
         if (_Motor.GroundingStatus.IsStableOnGround)
             _Motor.ForceUnground();
     }
@@ -569,6 +580,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         if (newState == MoveState.Floating)
         {
             AirTime = 0;
+            _verticalVelocity = 0f;
             _MovementState = MoveState.Floating;
             _Motor.ForceUnground();
             return;
