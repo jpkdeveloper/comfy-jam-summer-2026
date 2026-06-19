@@ -182,14 +182,35 @@ MonoBehaviour:
   BookPosition1: {fileID: 771653768970057909}
   BookPosition2: {fileID: 396624080064040938}
   _baseMoveSpeed: 300
-  Deceleration: 0.15
+  _responsiveness: 15
+  ImpulseDecay: 50
   JumpForce: 30
-  FallAcceleration: 3
+  JumpHorizontalBoost: 1.3
   AirAcceleration: 1.5
   <Gravity>k__BackingField: 180
+  _controlDelay: 4
   _MouseSensitivity: {x: 15, y: 10}
   _IsCrafting: 0
   InteractionDetectionDistance: 2
+  FootStepDelay: 0.25
+  FootStepSounds:
+  - {fileID: 8300000, guid: ec908c5a3ee232747a9feddf9a454002, type: 3}
+  - {fileID: 8300000, guid: e882900987b3d584893ef456ea53f7b9, type: 3}
+  - {fileID: 8300000, guid: 19011ac3853234c42aff156683413e6d, type: 3}
+  - {fileID: 8300000, guid: 0235787fe8c137446bd6f72e1f205c1f, type: 3}
+  JumpSound:
+  - {fileID: 8300000, guid: 0597cf520ed99284ab7967adea02df30, type: 3}
+  - {fileID: 8300000, guid: c7a3aa858ac96bd42b63c8c3b1a8227b, type: 3}
+  - {fileID: 8300000, guid: 12610fb55d6a4794cb2c6aa979076eab, type: 3}
+  BookOpenSound: {fileID: 8300000, guid: 17863966cc89eb442a8ea6645e266619, type: 3}
+  BookCloseSound: {fileID: 8300000, guid: f1f80d8b6ae43bd4abfa73b109a4abdd, type: 3}
+  DeathSound: {fileID: 8300000, guid: eb06192173f4f314eafaf69f363d5a49, type: 3}
+  HurtSound: {fileID: 8300000, guid: 89005f3e4833ed14bafab2addbe0afd6, type: 3}
+  _deathFadeDuration: 1
+  _deathPauseDuration: 1
+  _respawnFadeDuration: 1
+  _deathRollAmplitude: 20
+  _deathRollSpeed: 2.5
 --- !u!114 &302398307596045344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +258,7 @@ MonoBehaviour:
   <SpellBook>k__BackingField: {fileID: 8590109005917595056}
   <SpellGrid>k__BackingField: {fileID: 6449119516050906253}
   castCooldown: 0.5
+  audioDistance: 20
   MaxMana: 100
   manaRegen: 2.5
 --- !u!114 &4019937690485943872

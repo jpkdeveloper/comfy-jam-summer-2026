@@ -146,4 +146,4 @@ MonoBehaviour:
   healAmount: 2
   respawnTime: 10
   fadeDuration: 0.5
-  Audio: {fileID: 8300000, guid: e4a55492913f89c48a65f0e05942e2e5, type: 3}
+  Audio: {fileID: 8300000, guid: 356ea8a7559952541bf830802fc033c8, type: 3}

@@ -51,6 +51,7 @@ MonoBehaviour:
   <Duration>k__BackingField: 1
   <ManaCost>k__BackingField: 15
   _recipe: 000000000100000000000000000000000100000000000000000000000100000000000000
+  CastSound: {fileID: 8300000, guid: 98772b9edf655224eaf0ea4ca68d419d, type: 3}
   force: 5
   upwardForce: 15
   healthCost: 1

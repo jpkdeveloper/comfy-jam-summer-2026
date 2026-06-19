@@ -80,6 +80,7 @@ MonoBehaviour:
   <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 50
   _recipe: 000000000400000000000000040000000200000004000000000000000400000000000000
+  CastSound: {fileID: 8300000, guid: 0fe7b019d3d9ecb4aba2e4a214533a6d, type: 3}
   groundOffset: 0.05
   reapplyInterval: 0.25
 --- !u!135 &5516948358324510738

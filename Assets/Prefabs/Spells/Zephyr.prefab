@@ -51,6 +51,7 @@ MonoBehaviour:
   <Duration>k__BackingField: 1
   <ManaCost>k__BackingField: 50
   _recipe: 000000000800000000000000080000000000000008000000000000000800000000000000
+  CastSound: {fileID: 8300000, guid: dc8524a12880eed4d8c6354c127137a7, type: 3}
 --- !u!1001 &6351135370940752849
 PrefabInstance:
   m_ObjectHideFlags: 0
