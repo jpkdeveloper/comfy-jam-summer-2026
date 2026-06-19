@@ -3581,8 +3581,7 @@ PrefabInstance:
     - target: {fileID: 5113907111678827998, guid: 7ee4719417fb40f42bd720ffdee93b23, type: 3}
       propertyPath: NoteContent
       value: "~ Book Controls ~\n\nWith Book Open:\nKeys (1,2,3,4) -  Select\nLeft
-        Click - Select/Insert \nRight Click - Remove\n\nCombine elements in your
-        grid to cast powerful magic!"
+        Click - Select/Insert \nRight Click - Remove "
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2699850479523462707, guid: 7ee4719417fb40f42bd720ffdee93b23, type: 3}

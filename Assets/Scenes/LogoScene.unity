@@ -921,6 +921,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7503139775858300038, guid: e66fdb2345c7af9408d454c0068d78fe, type: 3}
+      propertyPath: epilogueTrack
+      value: 
+      objectReference: {fileID: 8300000, guid: 7e5b49a047cb8364da02cecf6c4eae7e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
