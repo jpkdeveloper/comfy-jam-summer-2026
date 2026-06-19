@@ -15,8 +15,14 @@ public class AudioManager : Singleton<AudioManager>
 
     [SerializeField] private float zoneCrossfadeDuration = 1f;
 
+    [Header("Level Playlist")]
+    [SerializeField] private Vector2 intermissionRange = new Vector2(120f, 180f);
+    [SerializeField] private float playlistFadeIn = 2f;
+
     private Coroutine _fade;
     private Coroutine _crossfade;
+    private Coroutine _playlist;
+    private int _playlistIndex;
 
 
     [SerializeField]
@@ -65,8 +71,45 @@ public class AudioManager : Singleton<AudioManager>
         _crossfade = StartCoroutine(Crossfade(clip));
     }
 
+    public void StartLevelPlaylist()
+    {
+        if (levelTracks == null || levelTracks.Length == 0) return;
+        if (_playlist != null) StopCoroutine(_playlist);
+        _playlistIndex = 0;
+        _playlist = StartCoroutine(PlaylistLoop());
+    }
+
+    public void StopLevelPlaylist()
+    {
+        if (_playlist == null) return;
+        StopCoroutine(_playlist);
+        _playlist = null;
+        FadeOut(1f);
+    }
+
+    private IEnumerator PlaylistLoop()
+    {
+        while (true)
+        {
+            AudioClip clip = levelTracks[_playlistIndex % levelTracks.Length];
+            _music.clip = clip;
+            _music.loop = false;
+            _music.volume = 0f;
+            _music.Play();
+            FadeIn(playlistFadeIn);
+
+            yield return new WaitUntil(() => !_music.isPlaying);
+
+            float wait = Random.Range(intermissionRange.x, intermissionRange.y);
+            yield return new WaitForSeconds(wait);
+
+            _playlistIndex = (_playlistIndex + 1) % levelTracks.Length;
+        }
+    }
+
     private void PrepareTrack(AudioClip clip)
     {
+        if (_playlist != null) { StopCoroutine(_playlist); _playlist = null; }
         if (_crossfade != null) { StopCoroutine(_crossfade); _crossfade = null; }
         if (_fade != null) { StopCoroutine(_fade); _fade = null; }
         _music.clip = clip;

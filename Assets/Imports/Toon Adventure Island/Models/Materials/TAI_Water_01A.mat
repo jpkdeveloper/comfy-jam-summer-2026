@@ -12,10 +12,12 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _ENVIRONMENTREFLECTIONS_OFF
   - _RECEIVE_SHADOWS_OFF
+  - _SPECULARHIGHLIGHTS_OFF
   m_InvalidKeywords: []
   m_LightmapFlags: 0
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -62,7 +64,7 @@ Material:
     - _EdgeOpacity: 0.403
     - _EdgeScale: 0.2
     - _EdgeSpeed: 0.125
-    - _EnvironmentReflections: 1
+    - _EnvironmentReflections: 0
     - _FoamCutoffScale: 0.8
     - _FoamDistance: 0.03
     - _FoamHardness: 0
@@ -94,7 +96,7 @@ Material:
     - _RimSize: 8.07
     - _Rimfalloff: 2.4
     - _ShallowColorDepth: 35.7
-    - _SpecularHighlights: 1
+    - _SpecularHighlights: 0
     - _SurfaceFoamColorRange: 0.05
     - _SurfaceFoamIntensity: -0.094
     - _SurfaceFoamScale: 15.3

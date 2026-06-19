@@ -16,7 +16,7 @@ public class MainMenuScene : MonoBehaviour
         optionsPanel.gameObject.SetActive(false);
     }
 
-    public void OnStart() => GameManager.Instance?.GoToIntro();
+    public void OnStart() => GameManager.Instance.GoToLoad();
 
     public void OnOptions()
     {

@@ -15,11 +15,11 @@ public class LevelManager : StaticInstance<LevelManager>
     protected override void Awake()
     {
         base.Awake();
-        //AudioManager.Instance.PrepareLevel(musicTrackIndex);
     }
 
     private void Start()
     {
+        AudioManager.Instance.PrepareLevel(musicTrackIndex);
         PlayerController.OnPlayerDied += OnPlayerDied;
         if (startingCheckpoint != null)
         {

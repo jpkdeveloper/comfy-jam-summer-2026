@@ -9,6 +9,7 @@ public class GameManager : Singleton<GameManager>
         public const string Logo = "LogoScene";
         public const string MainMenu = "MainMenuScene";
         public const string Intro = "IntroScene";
+        public const string Load = "LoadScene";
         public const string Game = "GameScene";
         public const string Epilogue = "EpilogueScene";
     }
@@ -40,6 +41,7 @@ public class GameManager : Singleton<GameManager>
 
     public void GoToMainMenu() => GoTo(Scenes.MainMenu);
     public void GoToIntro() => GoTo(Scenes.Intro);
+    public void GoToLoad() => GoTo(Scenes.Load);
     public void GoToGame() => GoTo(Scenes.Game);
     public void GoToEpilogue() => GoTo(Scenes.Epilogue);
 
