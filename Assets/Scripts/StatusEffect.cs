@@ -252,8 +252,8 @@ public class Regeneration : StatusEffect
 
 public class Feather : StatusEffect
 {
-    private const float SpeedMultiplier = 1.15f;
-    private const float GravityMultiplier = 1.3f;
+    private const float SpeedMultiplier = 1.25f;
+    private const float GravityMultiplier = 0.8f;
     private float _originalGravity;
 
     public Feather(IEntity entity) : base(entity) { }

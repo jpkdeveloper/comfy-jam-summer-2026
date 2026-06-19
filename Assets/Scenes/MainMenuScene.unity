@@ -155,9 +155,9 @@ RectTransform:
   - {fileID: 1818163124}
   m_Father: {fileID: 153960585}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 156.63278, y: -265.27756}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 170, y: -41}
   m_SizeDelta: {x: 182.6791, y: 165.4833}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &124071577
@@ -778,7 +778,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -1867,10 +1867,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 153960585}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -243.36719, y: 107.67671}
-  m_SizeDelta: {x: -492.0435, y: -276.7745}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 162, y: 92}
+  m_SizeDelta: {x: 307.9565, y: 173.2255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1514379649
 MonoBehaviour:
