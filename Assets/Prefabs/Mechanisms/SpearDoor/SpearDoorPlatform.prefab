@@ -134,6 +134,8 @@ MonoBehaviour:
   onDeactivate:
     m_PersistentCalls:
       m_Calls: []
+  ActivateSound: {fileID: 8300000, guid: 62c87bda56237ca449f86164e696f3e9, type: 3}
+  DeactivateSound: {fileID: 8300000, guid: 62c87bda56237ca449f86164e696f3e9, type: 3}
 --- !u!1 &2408107244427350506
 GameObject:
   m_ObjectHideFlags: 0

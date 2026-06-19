@@ -293,6 +293,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  ActivateSound: {fileID: 8300000, guid: 1bd56d7bf45a7eb4fa441a82365c7e9c, type: 3}
+  DeactivateSound: {fileID: 8300000, guid: 2a6035c8c62105b4bbaaa654c058d7a3, type: 3}
 --- !u!114 &460157514895343500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,4 +337,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
   acceptFlags: 128
+  closeDelay: 0
+  holdDuration: 0

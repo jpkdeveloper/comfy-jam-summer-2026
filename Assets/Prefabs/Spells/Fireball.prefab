@@ -160,8 +160,10 @@ MonoBehaviour:
   <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 25
   _recipe: 000000000400000000000000000000000100000000000000000000000100000000000000
+  CastSound: {fileID: 8300000, guid: 89a4700099bca5842be9656538208896, type: 3}
   speed: 10
   forwardOffset: 0.5
+  catalystFlags: 1
   hit:
     HealthChange: 2
     KnockbackForce: 0

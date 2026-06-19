@@ -12,6 +12,10 @@ public class Mechanism : MonoBehaviour
     private Animator _animator;
     private static readonly int ActiveHash = Animator.StringToHash("Activate");
 
+    public AudioClip ActivateSound;
+    public AudioClip DeactivateSound;
+
+
     private void Awake()
     {
         _animator = GetComponent<Animator>();
@@ -32,7 +36,21 @@ public class Mechanism : MonoBehaviour
         IsActive = active;
         if (_animator != null && _animator.runtimeAnimatorController != null)
             _animator.SetBool(ActiveHash, active);
-        if (active) onActivate.Invoke();
-        else        onDeactivate.Invoke();
+
+        if (active)
+        {
+            onActivate.Invoke();
+            AudioManager.PlayAudio(ActivateSound);
+        }
+        else
+        {
+            onDeactivate.Invoke();
+            AudioManager.PlayAudio(DeactivateSound);
+        }
+    }
+
+    public void PlaySound(AudioClip audio)
+    {
+        AudioManager.PlayAudio(audio);
     }
 }

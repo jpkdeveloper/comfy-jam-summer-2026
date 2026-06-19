@@ -275,6 +275,8 @@ MonoBehaviour:
   onDeactivate:
     m_PersistentCalls:
       m_Calls: []
+  ActivateSound: {fileID: 8300000, guid: 1bd56d7bf45a7eb4fa441a82365c7e9c, type: 3}
+  DeactivateSound: {fileID: 8300000, guid: 2a6035c8c62105b4bbaaa654c058d7a3, type: 3}
 --- !u!114 &3544807863192911569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +351,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 3045809689351475025}
+        m_TargetAssemblyTypeName: Mechanism, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 6d34252a814c5824c9faf025104beafe, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

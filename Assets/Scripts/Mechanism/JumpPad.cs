@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class JumpPad : MonoBehaviour
 {
+    public AudioClip Audio;
     public float Impulse = 40.0f;
     public bool DestroyOnUse = false;
 
@@ -24,6 +25,7 @@ public class JumpPad : MonoBehaviour
 
         collision.gameObject.TryGetComponent<IPlayer>(out var player);
         player?.ApplyImpulse(transform.up * Impulse);
+        AudioManager.PlayAudio(Audio);
 
         if(DestroyOnUse)
         Destroy(gameObject);

@@ -127,6 +127,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41910d0b773ef8a4b91eaa31e754ae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpPad
+  Audio: {fileID: 8300000, guid: 1bd56d7bf45a7eb4fa441a82365c7e9c, type: 3}
+  Impulse: 40
+  DestroyOnUse: 0
   _IsActive: 1
 --- !u!1001 &6251096946005634772
 PrefabInstance:

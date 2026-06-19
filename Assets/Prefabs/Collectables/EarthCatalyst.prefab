@@ -68,6 +68,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementPickup
   element: 4
+  Audio: {fileID: 8300000, guid: 815369fd3d272574ab4ee7cef21ab40b, type: 3}
 --- !u!1 &5243676453524425430
 GameObject:
   m_ObjectHideFlags: 0

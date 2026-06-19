@@ -6,6 +6,7 @@ public class Lever : InteractiveTriggerable
     public Animator Animator;
 
     public bool IsOn = false;
+    public AudioClip Audio;
 
     private void Awake()
     {
@@ -16,6 +17,8 @@ public class Lever : InteractiveTriggerable
     {
         IsOn = !IsOn;
         Animator.SetBool("IsOn", IsOn);
+
+        AudioManager.PlayAudio(Audio);
 
         if (IsOn)
         {

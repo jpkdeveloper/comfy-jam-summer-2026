@@ -197,6 +197,7 @@ MonoBehaviour:
   InteractionTextOverride: 
   Animator: {fileID: 0}
   IsOn: 0
+  Audio: {fileID: 8300000, guid: 795c233ce21712e47a3913b11011f51b, type: 3}
 --- !u!95 &2900445586131813685
 Animator:
   serializedVersion: 7

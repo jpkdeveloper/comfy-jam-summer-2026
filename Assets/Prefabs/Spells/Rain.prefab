@@ -101,6 +101,7 @@ MonoBehaviour:
   <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 0
   _recipe: 020000000200000002000000020000000000000002000000000000000000000000000000
+  CastSound: {fileID: 8300000, guid: 0fe6590de2d8d544c89aa307f43195bd, type: 3}
   castDistance: 1
   drenchInterval: 0.25
   catalystFlags: 272

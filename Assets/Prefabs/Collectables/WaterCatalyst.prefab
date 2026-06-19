@@ -137,6 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementPickup
   element: 2
+  Audio: {fileID: 8300000, guid: 815369fd3d272574ab4ee7cef21ab40b, type: 3}
 --- !u!135 &903307029593829848
 SphereCollider:
   m_ObjectHideFlags: 0
