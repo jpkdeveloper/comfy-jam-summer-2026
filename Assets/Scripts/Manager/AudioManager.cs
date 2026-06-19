@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(AudioSource))]
@@ -17,10 +18,24 @@ public class AudioManager : Singleton<AudioManager>
     private Coroutine _fade;
     private Coroutine _crossfade;
 
+
+    [SerializeField]
+    private int _audioChannel = 24;
+
+    [SerializeField]
+    private List<AudioSource> _channels = new List<AudioSource>();
+
     protected override void Awake()
     {
         base.Awake();
         _music = GetComponent<AudioSource>();
+
+        for (int i = 0; i < _audioChannel; i++)
+        {
+            var channel = new GameObject("Channel " + i.ToString());
+            channel.transform.parent = this.transform;
+            _channels.Add(channel.AddComponent<AudioSource>());
+        }
     }
 
     public void SetVolume(float value) => AudioListener.volume = value;
@@ -95,5 +110,35 @@ public class AudioManager : Singleton<AudioManager>
         }
         _music.volume = 1f;
         _crossfade = null;
+    }
+
+
+    private bool _PlayAudio(AudioClip Clip, float Volume = 1.0f)
+    {
+        foreach (var channel in _channels)
+        {
+            if (!channel.isPlaying)
+            {
+                float volume;
+                if (OptionsManager.Instance)
+                {
+                    volume = OptionsManager.Instance.GetVolume();
+                }
+                else
+                {
+                    volume = 1;
+                }
+
+                channel.volume = volume * Volume;
+                channel.clip = Clip;
+                channel.Play();
+                return true;
+            }
+        }
+        return false;
+    }
+    static public void PlayAudio(AudioClip Clip, float Volume = 1.0f)
+    {
+        Instance?._PlayAudio(Clip, Volume);
     }
 }

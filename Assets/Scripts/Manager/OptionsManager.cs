@@ -24,9 +24,16 @@ public class OptionsManager : Singleton<OptionsManager>
         AudioManager.Instance.SetVolume(value);
     }
 
+    public float GetVolume()
+    {
+        return PlayerPrefs.GetFloat(VolumeKey, 1f);
+    }
+
+
     public void SetSensitivity(float value)
     {
         Sensitivity = value;
         PlayerPrefs.SetFloat(SensitivityKey, value);
     }
+
 }
