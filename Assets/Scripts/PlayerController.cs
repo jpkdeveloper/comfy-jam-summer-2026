@@ -56,6 +56,8 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public float JumpForce = 30.0f;
     public float JumpHorizontalBoost = 1.3f;
     public float AirAcceleration = 1.0f;
+
+
     [field: SerializeField] public float Gravity { get; set; } = 180.0f;
     private bool _IsJumping = false;
     private float AirTime = 0f;
@@ -76,9 +78,6 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     private Vector2 _MouseSensitivity = new Vector2(10.0f, 10.0f);
 
     private Vector2 _StoreCursorPositon;
-    //public float CameraTiltAngle = 0.25f;
-    //public float CameraTiltSpeed = 20.0f;
-    //private float _LastCameraTilt;
 
     [Header("Flag")]
     public bool IsDead => _playerHealth.IsDead;
@@ -111,12 +110,14 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
                 Cursor.lockState = CursorLockMode.None;
                 Mouse.current.WarpCursorPosition(_StoreCursorPositon);
                 _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition1, 0.5f));
+                AudioManager.PlayAudio(BookOpenSound);
                 return;
             }
 
             _StoreCursorPositon = Mouse.current.position.value;
             Cursor.lockState = CursorLockMode.Locked;
             _BookUpdateHandle = StartCoroutine(UpdateBookPosition(BookPosition2, 0.5f));
+            AudioManager.PlayAudio(BookCloseSound);
             return;
         }
     }
@@ -133,6 +134,18 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     [SerializeField]
     private IInteractionHandler _SelectedInteractable;
     public IInteractionHandler CurrentInteractable => _SelectedInteractable;
+
+    [Header("SFX")]
+    public float FootStepDelay = 0.25f;
+    public AudioClip[] FootStepSounds;
+    public AudioClip[] JumpSound;
+
+    public AudioClip BookOpenSound;
+    public AudioClip BookCloseSound;
+    public AudioClip DeathSound;
+    public AudioClip HurtSound;
+
+    Coroutine FootStepCoroutine;
 
     protected override void Awake()
     {
@@ -183,6 +196,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public void TriggerDeath()
     {
         if (IsDead) return;
+        AudioManager.PlayAudio(DeathSound);
         HandleDeath();
     }
 
@@ -335,11 +349,23 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     {
         var inputVector = ctx.ReadValue<Vector2>();
         _MovementVector = new Vector3(inputVector.y, 0, inputVector.x);
+        FootStepCoroutine = StartCoroutine(PlayFootStep());
+
     }
 
     private void StopMove(InputAction.CallbackContext ctx)
     {
         _MovementVector = new Vector3();
+        StopCoroutine(FootStepCoroutine);
+    }
+
+    private IEnumerator PlayFootStep()
+    {
+        do
+        {
+            AudioManager.PlayAudio(FootStepSounds[UnityEngine.Random.Range(0, FootStepSounds.Length - 1)]);
+            yield return new WaitForSeconds(FootStepDelay);
+        } while (true);
     }
 
     private void Look(InputAction.CallbackContext ctx)
@@ -374,6 +400,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
                 _VelocityLastFrame.x = boosted.x;
                 _VelocityLastFrame.z = boosted.z;
                 _Motor.ForceUnground();
+                AudioManager.PlayAudio(JumpSound[UnityEngine.Random.Range(0, JumpSound.Length - 1)]);
             }
             yield return new WaitForEndOfFrame();
         }
@@ -577,7 +604,10 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public void ApplyHeal(int amount) => _playerHealth.ApplyHeal(amount);
 
     public void ApplyDamage(int damage, Vector3 knockbackDir)
-        => _playerHealth.ApplyDamage(damage, knockbackDir);
+    {
+        _playerHealth.ApplyDamage(damage, knockbackDir);
+        AudioManager.PlayAudio(HurtSound);
+    }
 
     public void Teleport(Vector3 worldPosition)
     {

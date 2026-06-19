@@ -238,6 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainPanel
   SelectionSound: {fileID: 8300000, guid: 634f77950df804f4d897aa618b5d18eb, type: 3}
   ClickSound: {fileID: 8300000, guid: e4a55492913f89c48a65f0e05942e2e5, type: 3}
+  StartSound: {fileID: 8300000, guid: 4c1ff7d56ed9ad44695988b808ae8973, type: 3}
 --- !u!1 &153960584
 GameObject:
   m_ObjectHideFlags: 0
@@ -1376,7 +1377,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 124071580}
         m_TargetAssemblyTypeName: MainPanel, Assembly-CSharp
-        m_MethodName: PlayClickSound
+        m_MethodName: PlayStartSound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

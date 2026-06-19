@@ -11,6 +11,8 @@ public class SpellSpawner : MonoBehaviour
 
     private Coroutine _routine;
 
+    AudioClip CastSound;
+
     private void OnEnable()
     {
         if (isActive) StartTrap();
