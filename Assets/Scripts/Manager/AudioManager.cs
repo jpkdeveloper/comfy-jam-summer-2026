@@ -55,7 +55,9 @@ public class AudioManager : Singleton<AudioManager>
     public void FadeIn(float duration)
     {
         if (_fade != null) StopCoroutine(_fade);
-        _fade = StartCoroutine(FadeTo(1f, duration));
+
+        //float vol = OptionsManager.Instance ? OptionsManager.Instance.GetVolume() : 1f;
+        _fade = StartCoroutine(FadeTo(0.5f, duration));
     }
 
     public void FadeOut(float duration)
