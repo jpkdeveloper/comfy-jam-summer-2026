@@ -3,14 +3,16 @@ using UnityEngine.UI;
 
 public class MainPanel : MonoBehaviour 
 {
-    Button PlayButton;
-    Button OptionsButton;
+    public AudioClip SelectionSound;
+    public AudioClip ClickSound;
 
-    private void Start()
+    public void PlaySelectionSound()
     {
-        //PlayButton.OnPointerDown
+        AudioManager.PlayAudio(SelectionSound, 0.5f);
     }
 
-
-
+    public void PlayClickSound()
+    {
+        AudioManager.PlayAudio(ClickSound, 0.5f);
+    }
 }
