@@ -8974,8 +8974,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   InteractionTextOverride: 
-  requiredTokens: 0
-  requiredElements: 0
+  requiredTokens: 20
+  requiredElements: -1
 --- !u!65 &760734379
 BoxCollider:
   m_ObjectHideFlags: 0
