@@ -99,7 +99,7 @@ public class AudioManager : Singleton<AudioManager>
             _music.Play();
             FadeIn(playlistFadeIn);
 
-            yield return new WaitUntil(() => !_music.isPlaying);
+            yield return new WaitForSeconds(clip.length);
 
             float wait = Random.Range(intermissionRange.x, intermissionRange.y);
             yield return new WaitForSeconds(wait);

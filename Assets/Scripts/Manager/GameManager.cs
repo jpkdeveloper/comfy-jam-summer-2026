@@ -11,7 +11,7 @@ public class GameManager : Singleton<GameManager>
         public const string Intro    = "IntroScene";
         public const string Load     = "LoadScene";
         public const string Game     = "GameScene";
-        public const string Epilogue = "EpilogueScene";
+        public const string Epilogue = "EndScene";
     }
 
     [SerializeField] private float fadeTime     = 0.5f;
