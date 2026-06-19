@@ -184,7 +184,7 @@ MonoBehaviour:
   StatusManager: {fileID: 4019937690485943872}
   BookPosition1: {fileID: 771653768970057909}
   BookPosition2: {fileID: 396624080064040938}
-  _baseMoveSpeed: 8
+  _baseMoveSpeed: 8.5
   _responsiveness: 15
   ImpulseDecay: 50
   JumpForce: 20
@@ -194,6 +194,7 @@ MonoBehaviour:
   _controlDelay: 4
   _MouseSensitivity: {x: 10, y: 10}
   _IsCrafting: 1
+  IsWalking: 0
   InteractionDetectionDistance: 2
   FootStepDelay: 0.25
   FootStepSounds:
