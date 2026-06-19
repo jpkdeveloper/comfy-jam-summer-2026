@@ -5161,7 +5161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c388cacb1e5206b4398333b70434397c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TokenPickup
-  fadeDuration: 0.5
+  Audio: {fileID: 8300000, guid: 815369fd3d272574ab4ee7cef21ab40b, type: 3}
 --- !u!1 &8219901718830533072
 GameObject:
   m_ObjectHideFlags: 0

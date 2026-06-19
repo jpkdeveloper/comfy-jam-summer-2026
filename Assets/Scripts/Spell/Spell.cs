@@ -10,6 +10,8 @@ public abstract class Spell : MonoBehaviour
     [field: SerializeField] public float ManaCost { get; private set; }
     [SerializeField][HideInInspector] private Element[] _recipe = new Element[SpellGrid.Size];
 
+    [field: SerializeField] public AudioClip CastSound;
+
     public IReadOnlyList<Element> Recipe => _recipe;
 
     private float _elapsed;

@@ -68,4 +68,9 @@ public class Triggerable : MonoBehaviour
 
         return false;
     }
+
+    public void PlaySound(AudioClip audio)
+    {
+        AudioManager.PlayAudio(audio);
+    }
 }

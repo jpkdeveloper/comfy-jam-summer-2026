@@ -50,5 +50,6 @@ MonoBehaviour:
   <Duration>k__BackingField: 10
   <ManaCost>k__BackingField: 25
   _recipe: 000000000200000000000000020000000400000002000000000000000200000000000000
+  CastSound: {fileID: 8300000, guid: 709b81dc877e96948858588f77885e82, type: 3}
   manaInterval: 0.25
   manaAmount: 4

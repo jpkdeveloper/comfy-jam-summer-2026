@@ -13,12 +13,15 @@ public class HeartPickup : MonoBehaviour
 
     private void Awake() => _sprite = GetComponent<SpriteRenderer>();
 
+    public AudioClip Audio;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!_available) return;
         if (!other.TryGetComponent<IPlayer>(out var player)) return;
         player.Resource.ApplyHeal(healAmount);
         _available = false;
+        AudioManager.PlayAudio(Audio);
         StartCoroutine(RespawnRoutine());
     }
 

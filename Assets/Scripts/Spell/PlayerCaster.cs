@@ -49,6 +49,7 @@ public class PlayerCaster : Caster
         _cooldownTimer = castCooldown;
         castingHand.SetTrigger(CastHash);
         Spell instance = Instantiate(spell, castOrigin.position, castOrigin.rotation);
+        AudioManager.PlayAudio(spell.CastSound);
         instance.Init(gameObject);
     }
 }
