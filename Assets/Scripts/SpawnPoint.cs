@@ -45,6 +45,8 @@ public class SpawnPoint : MonoBehaviour
     {
         LevelManager.Instance.SetCheckpoint(this);
         OnCheckpointSet?.Invoke(this);
+        PlayerController.Instance.Resource.ApplyHeal(PlayerController.Instance.Resource.MaxHealth);
+        PlayerController.Instance.Caster.RestoreMana();
     }
 
     private void HandleCheckpointSet(SpawnPoint active)

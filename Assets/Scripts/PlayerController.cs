@@ -31,6 +31,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public Transform Transform => transform;
     public StatusEffectHandler StatusEffectsHandler => StatusManager;
     public EntityHealth Resource => _playerHealth;
+    public PlayerCaster Caster => _playerCaster;
     public SpellBook SpellBook => _playerCaster.SpellBook;
     public PlayerCollectables Collectables { get; private set; }
 
@@ -59,6 +60,10 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     private bool _IsJumping = false;
     private float AirTime = 0f;
 
+    [Header("Spawn")]
+    [SerializeField] private float _controlDelay = 4f;
+    private float _controlDelayElapsed;
+
     private Vector3 _MovementVector = Vector3.zero;
     private Vector2 _LookVector = Vector3.zero;
     private Vector3 _PendingVelocity = Vector3.zero;
@@ -78,6 +83,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     [Header("Flag")]
     public bool IsDead => _playerHealth.IsDead;
 
+    public static event Action<bool> OnCraftingChanged;
     [SerializeField]
     private bool _IsCrafting = false;
     public bool IsCrafting
@@ -92,6 +98,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
             }
 
             _IsCrafting = value;
+            OnCraftingChanged?.Invoke(_IsCrafting);
 
             _playerCaster.SpellBook.SetOpen(_IsCrafting);
 
@@ -169,6 +176,9 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     [SerializeField] private float _deathFadeDuration = 1f;
     [SerializeField] private float _deathPauseDuration = 1f;
     [SerializeField] private float _respawnFadeDuration = 1f;
+    [SerializeField] private float _deathRollAmplitude = 20f;
+    [SerializeField] private float _deathRollSpeed = 2.5f;
+    private float _deathRoll;
 
     public void TriggerDeath()
     {
@@ -183,7 +193,18 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         _PendingVelocity = Vector3.zero;
         _PendingImpulse = Vector3.zero;
         _verticalVelocity = 0f;
+        StartCoroutine(DeathRollRoutine());
         StartCoroutine(DeathSequence());
+    }
+
+    private IEnumerator DeathRollRoutine()
+    {
+        for (float t = 0f; IsDead; t += Time.deltaTime)
+        {
+            _deathRoll = Mathf.Sin(t * _deathRollSpeed) * _deathRollAmplitude;
+            yield return null;
+        }
+        _deathRoll = 0f;
     }
 
     private IEnumerator DeathSequence()
@@ -432,10 +453,15 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     public void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
     {
 
-        if (IsDead || _IsCrafting)
+        if (IsDead)
         {
+            float pitch = PlayerCamera.transform.localEulerAngles.x;
+            if (pitch >= 180f) pitch -= 360f;
+            PlayerCamera.transform.localRotation = Quaternion.Euler(pitch, 0, _deathRoll);
             return;
         }
+
+        if (_IsCrafting || _controlDelayElapsed < _controlDelay) return;
 
         Vector2 inputVector;
 
@@ -465,7 +491,7 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         // Uncomment this to use camera tilt
         //var cameraRotation = Quaternion.Euler(lookDirection.x, 0, targetCameraTiltAngle);
 
-        var cameraRotation = Quaternion.Euler(lookDirection.x, 0, lookDirection.y);
+        var cameraRotation = Quaternion.Euler(lookDirection.x, 0, lookDirection.y + _deathRoll);
         PlayerCamera.transform.localRotation = cameraRotation;
 
 
@@ -483,6 +509,13 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         if (IsDead)
         {
             currentVelocity = Vector2.zero;
+            return;
+        }
+
+        if (_controlDelayElapsed < _controlDelay)
+        {
+            _controlDelayElapsed += deltaTime;
+            currentVelocity = Vector3.zero;
             return;
         }
 
@@ -541,9 +574,9 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     #endregion
 
 
-    public void ApplyHeal(float amount) => _playerHealth.ApplyHeal(amount);
+    public void ApplyHeal(int amount) => _playerHealth.ApplyHeal(amount);
 
-    public void ApplyDamage(float damage, Vector3 knockbackDir)
+    public void ApplyDamage(int damage, Vector3 knockbackDir)
         => _playerHealth.ApplyDamage(damage, knockbackDir);
 
     public void Teleport(Vector3 worldPosition)

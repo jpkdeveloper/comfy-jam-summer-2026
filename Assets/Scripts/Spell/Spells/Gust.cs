@@ -26,7 +26,7 @@ public class Gust : Spell
         for (int i = 0; i < count; i++)
         {
             if (Buffer[i].TryGetComponent<IEntity>(out var entity))
-                entity.ApplyDamage(0f, direction * knockbackForce);
+                entity.ApplyDamage(0, direction * knockbackForce);
 
             if (Buffer[i].TryGetComponent<Triggerable>(out var triggerable))
                 triggerable.TryTrigger(catalystFlags);

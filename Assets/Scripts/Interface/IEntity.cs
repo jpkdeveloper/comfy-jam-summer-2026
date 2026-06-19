@@ -6,8 +6,8 @@ public interface IEntity
     public StatusEffectHandler StatusEffectsHandler { get; }
     public float Gravity { get; set; }
     public float Defense { get; set; }
-    public void ApplyDamage(float damage, Vector3 knockbackVelocity);
-    public void ApplyHeal(float amount);
+    public void ApplyDamage(int damage, Vector3 knockbackVelocity);
+    public void ApplyHeal(int amount);
 }
 
 public interface IEntity<TResource> : IEntity where TResource : EntityHealth

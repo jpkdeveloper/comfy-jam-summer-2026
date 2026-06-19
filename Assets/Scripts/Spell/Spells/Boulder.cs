@@ -27,7 +27,7 @@ public class Boulder : Spell
         if (!_hit.Add(collision.collider)) return;
 
         if (collision.collider.TryGetComponent<IEntity>(out var entity))
-            entity.ApplyDamage(0f, transform.forward * knockbackForce);
+            entity.ApplyDamage(0, transform.forward * knockbackForce);
 
         if (collision.collider.TryGetComponent<Triggerable>(out var triggerable))
             triggerable.TryTrigger(catalystFlags);

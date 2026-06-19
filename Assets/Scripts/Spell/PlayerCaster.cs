@@ -40,6 +40,9 @@ public class PlayerCaster : Caster
         return true;
     }
 
+    public void RestoreMana() => Mana = MaxMana;
+    public void RestoreMana(float amount) => Mana = Mathf.Min(Mana + amount, MaxMana);
+
     public override void TryCast()
     {
         if (_cooldownTimer > 0f) return;

@@ -53,7 +53,7 @@ Material:
     - _WaveHeight: 0.04
     - _WaveSpeed: 3.15
     m_Colors:
-    - _DeepColor: {r: 0, g: 0.72156864, b: 0.80392164, a: 0.75686276}
+    - _DeepColor: {r: 0, g: 0.72156864, b: 0.80392164, a: 0.8627451}
     - _FoamColor: {r: 0.92, g: 1, b: 1, a: 1}
     - _HighlightColor: {r: 0, g: 0.5301665, b: 0.6754716, a: 1}
     - _ShallowColor: {r: 0.7584905, g: 0.7584905, b: 0.7584905, a: 0.75}

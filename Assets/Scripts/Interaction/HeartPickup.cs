@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class HeartPickup : MonoBehaviour
 {
-    [SerializeField] private float healAmount = 2f;
+    [SerializeField] private int healAmount = 2;
     [SerializeField] private float respawnTime = 10f;
     [SerializeField] private float fadeDuration = 0.5f;
 

@@ -46,6 +46,7 @@ public class AudioManager : Singleton<AudioManager>
 
     public void SetVolume(float value) => AudioListener.volume = value;
 
+
     public void PrepareMainMenu() => PrepareTrack(mainMenuTrack);
     public void PrepareIntro() => PrepareTrack(introTrack);
     public void PrepareEpilogue() => PrepareTrack(epilogueTrack);

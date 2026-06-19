@@ -224,7 +224,7 @@ public class Poison : StatusEffect
 public class Regeneration : StatusEffect
 {
     private const float HealInterval = 3f;
-    private const float HealPerTick = 1f;
+    private const int HealPerTick = 1;
     private const int NumTicks = 10;
     private float _healElapsed;
 

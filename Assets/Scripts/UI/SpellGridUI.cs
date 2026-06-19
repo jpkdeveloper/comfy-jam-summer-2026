@@ -91,6 +91,7 @@ public class SpellGridUI : MonoBehaviour
         RefreshElementButtons();
         RefreshElementVisibility();
         RefreshLabel();
+        RefreshSpellName();
     }
 
     private void AddRightClickClear(Button btn, int index)

@@ -6,7 +6,7 @@ public class Hibernate : Spell
     [SerializeField] private float manaAmount   = 3f;
 
     private PlayerCaster _caster;
-    private float _elapsed;
+    private float _manaElapsed;
 
     public override void Init(GameObject source)
     {
@@ -18,9 +18,9 @@ public class Hibernate : Spell
     protected override void OnUpdate(float dt)
     {
         if (_caster == null) return;
-        _elapsed += dt;
-        if (_elapsed < manaInterval) return;
-        _elapsed -= manaInterval;
-        _caster.UseMana(-manaAmount);
+        _manaElapsed += dt;
+        if (_manaElapsed < manaInterval) return;
+        _manaElapsed -= manaInterval;
+        _caster.RestoreMana(manaAmount);
     }
 }

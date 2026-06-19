@@ -868,8 +868,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f630ebf3fb7394daba2393c572eae8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  <SceneFadeTime>k__BackingField: 3
-  sceneFadeDuration: 2
+  fadeTime: 1
+  holdLogo: 2
+  holdMainMenu: 2
+  holdIntro: 0
+  holdLoad: 0
+  holdGame: 3
+  holdEpilogue: 0
 --- !u!1 &4611714497240902943
 GameObject:
   m_ObjectHideFlags: 0

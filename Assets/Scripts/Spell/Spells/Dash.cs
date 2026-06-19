@@ -4,7 +4,7 @@ public class Dash : Spell
 {
     [SerializeField] private float force       = 20f;
     [SerializeField] private float upwardForce = 5f;
-    [SerializeField] private float healthCost  = 1f;
+    [SerializeField] private int healthCost = 1;
 
     public override void Init(GameObject source)
     {
