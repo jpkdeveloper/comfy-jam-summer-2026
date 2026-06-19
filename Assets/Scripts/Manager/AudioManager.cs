@@ -157,32 +157,42 @@ public class AudioManager : Singleton<AudioManager>
     }
 
 
-    private bool _PlayAudio(AudioClip Clip, float Volume = 1.0f)
+    private bool PlayAudioInternal(AudioClip clip, float volume = 1f)
+    {
+        return PlayAtPosition(clip, Vector3.zero, false, 0f, volume);
+    }
+
+    private bool PlayAudioInternal(AudioClip clip, Vector3 position, float maxDistance, float volume = 1f)
+    {
+        if (AudioListenerInstance.Instance != null && Vector3.Distance(AudioListenerInstance.Instance.transform.position, position) > maxDistance)
+            return false;
+        return PlayAtPosition(clip, position, true, maxDistance, volume);
+    }
+
+    private bool PlayAtPosition(AudioClip clip, Vector3 position, bool spatial, float maxDistance, float volume)
     {
         foreach (var channel in _channels)
         {
-            if (!channel.isPlaying)
-            {
-                float volume;
-                if (OptionsManager.Instance)
-                {
-                    volume = OptionsManager.Instance.GetVolume();
-                }
-                else
-                {
-                    volume = 1;
-                }
-
-                channel.volume = volume * Volume;
-                channel.clip = Clip;
-                channel.Play();
-                return true;
-            }
+            if (channel.isPlaying) continue;
+            float vol = OptionsManager.Instance ? OptionsManager.Instance.GetVolume() : 1f;
+            channel.volume = vol * volume;
+            channel.clip = clip;
+            channel.spatialBlend = spatial ? 1f : 0f;
+            channel.maxDistance = spatial ? maxDistance : 500f;
+            if (spatial) channel.transform.position = position;
+            channel.Play();
+            return true;
         }
         return false;
     }
-    static public void PlayAudio(AudioClip Clip, float Volume = 1.0f)
+
+    public static void PlayAudio(AudioClip clip, float volume = 1f)
     {
-        Instance?._PlayAudio(Clip, Volume);
+        if (Instance != null) Instance.PlayAudioInternal(clip, volume);
+    }
+
+    public static void PlayAudio(AudioClip clip, Vector3 position, float maxDistance, float volume = 1f)
+    {
+        if (Instance != null) Instance.PlayAudioInternal(clip, position, maxDistance, volume);
     }
 }

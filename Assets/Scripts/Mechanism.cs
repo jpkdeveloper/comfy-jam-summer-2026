@@ -14,6 +14,7 @@ public class Mechanism : MonoBehaviour
 
     public AudioClip ActivateSound;
     public AudioClip DeactivateSound;
+    [SerializeField] private float audioDistance = 20f;
 
 
     private void Awake()
@@ -40,17 +41,17 @@ public class Mechanism : MonoBehaviour
         if (active)
         {
             onActivate.Invoke();
-            AudioManager.PlayAudio(ActivateSound);
+            AudioManager.PlayAudio(ActivateSound, transform.position, audioDistance);
         }
         else
         {
             onDeactivate.Invoke();
-            AudioManager.PlayAudio(DeactivateSound);
+            AudioManager.PlayAudio(DeactivateSound, transform.position, audioDistance);
         }
     }
 
     public void PlaySound(AudioClip audio)
     {
-        AudioManager.PlayAudio(audio);
+        AudioManager.PlayAudio(audio, transform.position, audioDistance);
     }
 }

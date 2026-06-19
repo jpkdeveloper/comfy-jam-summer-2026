@@ -9,6 +9,8 @@ public class Triggerable : MonoBehaviour
     [SerializeField] private TriggerFlags activateFlags;
     [SerializeField] private TriggerFlags deactivateFlags;
     [SerializeField] private float duration = 0f;
+    [SerializeField] private float _audioDistance = 20f;
+    public float AudioDistance => _audioDistance;
 
     [SerializeField] private UnityEvent onActivate;
     [SerializeField] private UnityEvent onDeactivate;
@@ -71,6 +73,6 @@ public class Triggerable : MonoBehaviour
 
     public void PlaySound(AudioClip audio)
     {
-        AudioManager.PlayAudio(audio);
+        AudioManager.PlayAudio(audio, transform.position, _audioDistance);
     }
 }

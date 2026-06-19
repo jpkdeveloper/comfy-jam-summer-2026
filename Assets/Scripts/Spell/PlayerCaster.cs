@@ -13,6 +13,7 @@ public class PlayerCaster : Caster
     [field: SerializeField] public SpellBook SpellBook { get; private set; }
     [field: SerializeField] public SpellGrid SpellGrid { get; private set; }
     [SerializeField] private float castCooldown = 0.5f;
+    [SerializeField] private float audioDistance = 20f;
 
     [Header("Mana")]
     public float MaxMana = 100f;
@@ -52,7 +53,7 @@ public class PlayerCaster : Caster
         _cooldownTimer = castCooldown;
         castingHand.SetTrigger(CastHash);
         Spell instance = Instantiate(spell, castOrigin.position, castOrigin.rotation);
-        AudioManager.PlayAudio(spell.CastSound);
+        AudioManager.PlayAudio(spell.CastSound, castOrigin.position, audioDistance);
         instance.Init(gameObject);
     }
 }

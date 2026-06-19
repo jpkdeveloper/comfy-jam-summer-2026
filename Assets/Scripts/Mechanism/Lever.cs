@@ -18,7 +18,7 @@ public class Lever : InteractiveTriggerable
         IsOn = !IsOn;
         Animator.SetBool("IsOn", IsOn);
 
-        AudioManager.PlayAudio(Audio);
+        AudioManager.PlayAudio(Audio, transform.position, AudioDistance);
 
         if (IsOn)
         {
