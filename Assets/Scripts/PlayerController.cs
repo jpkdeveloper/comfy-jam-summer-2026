@@ -123,8 +123,11 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     }
 
 
+
     private bool _IsReading = false;
     public bool IsReading {get; set;}
+
+    public bool IsWalking;
 
     private MoveState _MovementState = MoveState.None;
 
@@ -349,23 +352,34 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
     {
         var inputVector = ctx.ReadValue<Vector2>();
         _MovementVector = new Vector3(inputVector.y, 0, inputVector.x);
-        FootStepCoroutine = StartCoroutine(PlayFootStep());
+        IsWalking = true;
+        if (FootStepCoroutine == null)
+            FootStepCoroutine = StartCoroutine(PlayFootStep());
 
     }
 
     private void StopMove(InputAction.CallbackContext ctx)
     {
         _MovementVector = new Vector3();
-        StopCoroutine(FootStepCoroutine);
+        IsWalking = false;
+        if (FootStepCoroutine != null)
+        {
+            StopCoroutine(FootStepCoroutine);
+        }
+        FootStepCoroutine = null;
     }
 
     private IEnumerator PlayFootStep()
     {
         do
         {
-            AudioManager.PlayAudio(FootStepSounds[UnityEngine.Random.Range(0, FootStepSounds.Length - 1)]);
+            if (_Motor.GroundingStatus.IsStableOnGround)
+            {
+                AudioManager.PlayAudio(FootStepSounds[UnityEngine.Random.Range(0, FootStepSounds.Length - 1)]);
+            }
+                //Debug.Log("Play sound");
             yield return new WaitForSeconds(FootStepDelay);
-        } while (true);
+        } while (IsWalking);
     }
 
     private void Look(InputAction.CallbackContext ctx)
