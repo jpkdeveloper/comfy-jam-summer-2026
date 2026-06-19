@@ -78,11 +78,10 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 10
-  <ManaCost>k__BackingField: 75
+  <ManaCost>k__BackingField: 50
   _recipe: 000000000400000000000000040000000200000004000000000000000400000000000000
-  healPerTick: 1
-  healInterval: 1
   groundOffset: 0.05
+  reapplyInterval: 0.25
 --- !u!135 &5516948358324510738
 SphereCollider:
   m_ObjectHideFlags: 0

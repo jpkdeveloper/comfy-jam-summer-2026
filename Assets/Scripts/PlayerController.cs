@@ -348,8 +348,10 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
             if (_Motor.GroundingStatus.IsStableOnGround)
             {
                 _verticalVelocity = JumpForce * StatusManager.JumpMultiplier;
-                _VelocityLastFrame.x *= JumpHorizontalBoost;
-                _VelocityLastFrame.z *= JumpHorizontalBoost;
+                float jumpSpeedCap = _baseMoveSpeed * StatusManager.SpeedMultiplier * JumpHorizontalBoost;
+                Vector3 boosted = Vector3.ClampMagnitude(new Vector3(_VelocityLastFrame.x, 0f, _VelocityLastFrame.z) * JumpHorizontalBoost, jumpSpeedCap);
+                _VelocityLastFrame.x = boosted.x;
+                _VelocityLastFrame.z = boosted.z;
                 _Motor.ForceUnground();
             }
             yield return new WaitForEndOfFrame();
@@ -521,7 +523,12 @@ public class PlayerController : StaticInstance<PlayerController> , ICharacterCon
         if (_PendingVelocity != Vector3.zero)
         {
             currentVelocity += new Vector3(_PendingVelocity.x, 0f, _PendingVelocity.z);
-            _verticalVelocity += _PendingVelocity.y;
+
+            if (_MovementState == MoveState.Floating)
+                currentVelocity.y = _PendingVelocity.y; // direct override, keeps _verticalVelocity at 0
+            else
+                _verticalVelocity += _PendingVelocity.y;
+
             _PendingVelocity = Vector3.zero;
         }
 

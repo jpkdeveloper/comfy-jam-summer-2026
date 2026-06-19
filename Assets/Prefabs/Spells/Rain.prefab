@@ -99,14 +99,14 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 10
-  <ManaCost>k__BackingField: 0
+  <ManaCost>k__BackingField: 30
   _recipe: 020000000200000002000000020000000000000002000000000000000000000000000000
   castDistance: 1
   drenchInterval: 0.25
   catalystFlags: 272
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 16777728
+    m_Bits: 16777729
 --- !u!1001 &2908150553312456043
 PrefabInstance:
   m_ObjectHideFlags: 0

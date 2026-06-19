@@ -48,9 +48,9 @@ MonoBehaviour:
   <SpellName>k__BackingField: Zephyr
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
-  <Duration>k__BackingField: 15
+  <Duration>k__BackingField: 1
   <ManaCost>k__BackingField: 50
-  _recipe: 000000000800000000000000080000000100000008000000000000000800000000000000
+  _recipe: 000000000800000000000000080000000000000008000000000000000800000000000000
 --- !u!1001 &6351135370940752849
 PrefabInstance:
   m_ObjectHideFlags: 0

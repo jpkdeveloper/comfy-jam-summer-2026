@@ -49,14 +49,14 @@ MonoBehaviour:
   <Description>k__BackingField: 
   <Icon>k__BackingField: {fileID: 0}
   <Duration>k__BackingField: 1
-  <ManaCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 15
   _recipe: 000000000200000000000000000000000000000000000000000000000000000000000000
   range: 2
   radius: 1.5
   catalystFlags: 18
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 16777728
+    m_Bits: 16777729
   targetMask:
     serializedVersion: 2
     m_Bits: 16777216
