@@ -5,7 +5,6 @@ public class EpilogueTrigger : InteractiveTriggerable
 {
     [SerializeField] private int requiredTokens;
     [SerializeField] private Element requiredElements;
-    [SerializeField] private UnityEvent onConditionsNotMet;
 
     public override string GetInteractionOverrideText()
     {
@@ -15,19 +14,22 @@ public class EpilogueTrigger : InteractiveTriggerable
         return (tokensOk && elementsOk) ? "Press E To Enter" : BuildHint(col);
     }
 
+    private bool _triggered;
+
     public override void OnInteract(IPlayer interactor)
     {
+        if (_triggered) return;
+
         var col = PlayerCollectables.Instance;
         bool tokensOk   = col.Tokens >= requiredTokens;
         bool elementsOk = (col.UnlockedElements & requiredElements) == requiredElements;
 
         if (tokensOk && elementsOk)
         {
-            Activate();
-            return;
+            _triggered = true;
+            PlayerController.Instance.enabled = false;
+            GameManager.Instance.GoToEpilogue();
         }
-
-        onConditionsNotMet.Invoke();
     }
 
     private const string RainbowElements =
