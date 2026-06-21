@@ -56,8 +56,7 @@ public class AudioManager : Singleton<AudioManager>
     {
         if (_fade != null) StopCoroutine(_fade);
 
-        //float vol = OptionsManager.Instance ? OptionsManager.Instance.GetVolume() : 1f;
-        _fade = StartCoroutine(FadeTo(0.5f, duration));
+        _fade = StartCoroutine(FadeTo(1f, duration));
     }
 
     public void FadeOut(float duration)
@@ -93,7 +92,7 @@ public class AudioManager : Singleton<AudioManager>
     private IEnumerator PlaylistLoop()
     {
         while (true)
-        {
+        {   
             AudioClip clip = levelTracks[_playlistIndex % levelTracks.Length];
             _music.clip = clip;
             _music.loop = false;
@@ -101,10 +100,7 @@ public class AudioManager : Singleton<AudioManager>
             _music.Play();
             FadeIn(playlistFadeIn);
 
-            yield return new WaitForSeconds(clip.length);
-
-            float wait = Random.Range(intermissionRange.x, intermissionRange.y);
-            yield return new WaitForSeconds(wait);
+            yield return new WaitForSeconds(clip.length + 5);
 
             _playlistIndex = (_playlistIndex + 1) % levelTracks.Length;
         }

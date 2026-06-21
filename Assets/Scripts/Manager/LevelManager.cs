@@ -19,7 +19,7 @@ public class LevelManager : StaticInstance<LevelManager>
 
     private void Start()
     {
-        AudioManager.Instance.PrepareLevel(musicTrackIndex);
+        AudioManager.Instance.StartLevelPlaylist();
         PlayerController.OnPlayerDied += OnPlayerDied;
         if (startingCheckpoint != null)
         {

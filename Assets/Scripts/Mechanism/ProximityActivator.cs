@@ -33,7 +33,7 @@ public class ProximityActivator : MonoBehaviour
         }
     }
 
-    private void Awake()
+    private void Start()
     {
         float dist = Vector3.Distance(transform.position, PlayerController.Instance.Transform.position);
         _isActive = dist <= activationRadius;
